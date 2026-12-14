@@ -561,7 +561,6 @@
 
   <main class="main-wrap">
 
-    <!-- ==================== PAGE 1: CITY ==================== -->
     <section class="page-view active" id="page-city">
       <div class="lux-card">
         <div class="section-head">
@@ -584,7 +583,6 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 2: WALLET ==================== -->
     <section class="page-view" id="page-wallet">
       <div class="wallet-grid">
         <div class="lux-card">
@@ -666,7 +664,6 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 3: GUIDE & ROADMAP ==================== -->
     <section class="page-view" id="page-guide">
       <div class="lux-card">
         <div class="section-head">
@@ -718,7 +715,6 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 4: LOGS ==================== -->
     <section class="page-view" id="page-cases">
       <div class="lux-card">
         <div class="section-head">
@@ -729,7 +725,6 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 5: SECRET ADMIN PANEL ==================== -->
     <section class="page-view" id="page-admin">
       <div class="lux-card" id="admin-lock-box">
         <div class="section-head">
@@ -798,7 +793,6 @@
 
   </main>
 
-  <!-- Support Modal -->
   <div class="modal-backdrop" id="support-modal">
     <div class="modal-card">
       <div class="section-head">
@@ -810,7 +804,6 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
   <nav class="nav-bar">
     <div class="nav-inner">
       <button class="nav-btn active" data-page="page-city" onclick="switchPage('page-city', this)">
@@ -838,7 +831,7 @@
 
   <script>
     const STORAGE_KEY = "care_city_bilingual_admin_v3";
-    const ADMIN_PIN = "2026"; // يمكنك تغيير الرمز السري للإدارة من هنا
+    const ADMIN_PIN = "2026";
 
     const BUILDINGS_SEED = [
       {
@@ -1473,6 +1466,24 @@
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
+    }
+
+    try {
+      if (window.TON_CONNECT_UI && location.protocol.startsWith("http")) {
+        const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+          manifestUrl: `${location.origin}/Care-Aid-Trade/tonconnect-manifest.json`,
+          buttonRootId: "ton-connect-btn"
+        });
+        tonConnectUI.onStatusChange(wallet => {
+          if (wallet && wallet.account) {
+            state.walletAddress = wallet.account.address;
+            renderAll();
+            saveState();
+          }
+        });
+      }
+    } catch (e) {
+      console.log("TON Connect fallback mode active");
     }
 
     applyI18n();
