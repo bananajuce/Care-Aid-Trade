@@ -1,2 +1,8 @@
-# Care-Aid-Trade
-CARE Aid Trade (CARE City) — A bilingual Telegram Mini App and simulation game combining real-world humanitarian aid (orphan care, healthcare, education) with a structured 7-year token mining, staking, liquidity, and roadmap ecosystem.
+# CARE Aid Trade — مدينة الخير والعطاء (CARE City)
+
+منظومة إنسانية واقتصادية وتطبيق مصغر (**Telegram Mini App**) ثنائي اللغة (**العربية / الإنجليزية**) يجمع بين **الدعم الخيري والمجتمعي القائم على أرض الواقع** وبين **نموذج اقتصادي وتعديني منظم على مدى 7 سنوات**.
+
+- **الرابط المباشر:** `https://bananajuce.github.io/Care-Aid-Trade/`
+- **المباني والأنشطة:** مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة، مصاريف الجامعة، المعهد التقني والمهني، وتطوير البوت.
+- **المحفظة وربط TON:** دعم ربط محفظة **TON** عبر `TON Connect` مع عرض عناوين المساهمة المعتمدة على شبكتي **TON** و**TRON**.
+- **طريقة اللعب والإدارة:** واجهة ثنائية اللغة (`AR | EN`)، تتبع التعدين والمراحل، ولوحة إدارة لإضافة الحالات الجديدة.
