@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CARE City | مدينة الخير والعطاء</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #090c12;
+      --bg-elevated: #111622;
+      --bg-card: #161d2c;
+      --gold: #f5b942;
+      --gold-light: #ffd97d;
+      --gold-dark: #c78b1e;
+      --gold-glow: rgba(245, 185, 66, 0.22);
+      --green: #10b981;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(245, 185, 66, 0.18);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(245, 185, 66, 0.12), transparent 40%),
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .app-header {
+      background: rgba(11, 15, 24, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090c12;
+      font-size: 20px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 18px var(--gold-glow);
+    }
+
+    .logo-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 10px;
+      min-width: 92px;
+    }
+
+    .stat-badge span { display: block; }
+    .stat-lbl { font-size: 10px; color: var(--text-muted); }
+    .stat-val { font-size: 13px; font-weight: 800; margin-top: 1px; }
+
+    .c-gold { color: var(--gold); }
+    .c-green { color: var(--green); }
+    .c-cyan { color: var(--cyan); }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 15, 24, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 7px 8px;
+      z-index: 60;
+    }
+
+    .nav-inner {
+      max-width: 760px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--text-muted);
+      padding: 6px 2px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn .ico { font-size: 17px; }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, rgba(245, 185, 66, 0.18), rgba(245, 185, 66, 0.05));
+      border-color: var(--border);
+      color: var(--gold-light);
+    }
+
+    .main-wrap {
+      max-width: 1200px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .page-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lux-card {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-elevated));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #090c12;
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+    .btn-green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-cyan {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .buildings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
+    }
+
+    .b-card {
+      background: rgba(17, 22, 34, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .b-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .b-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .b-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .b-name { margin: 0; font-size: 14px; font-weight: 800; }
+    .b-desc { margin: 2px 0 0; font-size: 11px; color: var(--text-muted); }
+
+    .lvl-pill {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .prog-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .b-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .b-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .citizens-box {
+      margin-top: 14px;
+      background: rgba(9, 12, 18, 0.65);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .citizens-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .citizen-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .citizen-tag.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .wallet-grid { grid-template-columns: 1fr; }
+    }
+
+    .addr-box {
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .addr-code {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--gold-light);
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px;
+      border-radius: 8px;
+      margin: 6px 0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #090c12;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 10px;
+    }
+
+    .guide-table th {
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--gold-light);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      background: #0b101a;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: linear-gradient(160deg, #182032, #0f1420);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .case-option {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .case-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #162136;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 120;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-emblem">🕊️</div>
+        <div>
+          <h1 class="logo-title" id="t-app-title">مدينة الخير والعطاء — CARE City</h1>
+          <p class="logo-sub" id="user-greeting">منظومة إنسانية واقتصادية متكاملة</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn btn-gold" onclick="toggleLang()" id="lang-btn">🌐 EN</button>
+        <div class="stat-badge">
+          <span class="stat-lbl" id="t-lbl-funds">رصيد الصندوق</span>
+          <span class="stat-val c-gold" id="hdr-funds">$450</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-lbl" id="t-lbl-tokens">رصيد CARE</span>
+          <span class="stat-val c-cyan" id="hdr-tokens">1,000</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-lbl" id="t-lbl-helped">المستفيدون</span>
+          <span class="stat-val c-green" id="hdr-helped">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================== PAGE 1: CITY ==================== -->
+    <section class="page-view active" id="page-city">
+      <div class="lux-card">
+        <div class="section-head">
+          <h2 class="section-title" id="t-city-title">🏙️ خريطة المدينة والمباني الخيرية</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="collectBoost()" id="t-btn-collect">💰 تحصيل عوائد المدينة</button>
+            <button class="btn btn-cyan" onclick="spawnCitizen()" id="t-btn-spawn">🧑 استقبال حالة جديدة</button>
+          </div>
+        </div>
+
+        <div class="buildings-grid" id="buildings-grid"></div>
+
+        <div class="citizens-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+            <strong class="c-gold" id="t-citizens-hdr">👥 سكان وحالات المدينة (اضغط على أي حالة لدعمها مباشرة)</strong>
+            <span id="citizens-count" style="color:var(--text-muted);"></span>
+          </div>
+          <div class="citizens-list" id="citizens-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: WALLET ==================== -->
+    <section class="page-view" id="page-wallet">
+      <div class="wallet-grid">
+        <div class="lux-card">
+          <div class="section-head">
+            <h2 class="section-title" id="t-wallet-title">🔗 ربط محفظة TON الرقمية</h2>
+            <span class="lvl-pill" id="wallet-status-badge">غير متصل</span>
+          </div>
+
+          <p style="font-size:13px; color:var(--text-muted); line-height:1.6;" id="t-wallet-desc">
+            اربط محفظتك على شبكة TON (مثل Tonkeeper أو Telegram Wallet) لتفعيل حسابك، تتبع رصيد التعدين، وتأهيل محفظتك للسحب والإيردروب.
+          </p>
+
+          <div id="ton-connect-btn" style="margin: 12px 0;"></div>
+
+          <div class="addr-box">
+            <div style="font-size:12px; font-weight:700; color:var(--cyan);" id="t-manual-lbl">أو أدخل عنوان محفظة TON يدوياً:</div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <input id="manual-wallet-input" type="text" placeholder="UQ..." class="field-input" style="direction:ltr;" />
+              <button class="btn btn-gold" onclick="connectManualWallet()" id="t-btn-connect">حفظ وربط</button>
+            </div>
+            <div id="connected-wallet-display" style="margin-top:8px; font-size:11px; color:var(--green);"></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <h3 style="font-size:14px; color:var(--gold-light); margin-bottom:8px;" id="t-steps-hdr">📌 خطوات ربط وتفعيل المحفظة:</h3>
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div style="font-size:12px;" id="t-step-1">اضغط على زر Connect Wallet واختر محفظة Tonkeeper أو محفظة تليجرام.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div style="font-size:12px;" id="t-step-2">أكمل التفعيل بإيداع 3$ بعملة TON لفتح مسار التعدين (1,000 قطعة يومياً).</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div style="font-size:12px;" id="t-step-3">عند المساهمة بـ 35$ إلى 2,000$، تدخل شريحة الـ 15,000 مساهم وتحصل على مضاعفة الرصيد + إيردروب من 5 إلى 500 قطعة.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lux-card">
+          <div class="section-head">
+            <h2 class="section-title" id="t-contrib-title">💎 المساهمة في الخير وتطوير البوت</h2>
+          </div>
+
+          <p style="font-size:13px; color:var(--text-muted); line-height:1.6;" id="t-contrib-desc">
+            مشروعنا قائم على أرض الواقع بالفعل في رعاية الأيتام، الرعاية الصحية، والتكافل. يمكنك المساهمة في العمل الخيري أو دعم استكمال وتطوير البوت عبر العناوين الرسمية المعتمدة:
+          </p>
+
+          <div class="addr-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong class="c-cyan" style="font-size:13px;">🔹 TON Network</strong>
+              <button class="btn btn-cyan" style="padding:5px 10px; font-size:11px;" onclick="copyText('UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8')">📋 Copy</button>
+            </div>
+            <div class="addr-code">UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8</div>
+          </div>
+
+          <div class="addr-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong class="c-gold" style="font-size:13px;">🔸 TRON Network</strong>
+              <button class="btn btn-gold" style="padding:5px 10px; font-size:11px;" onclick="copyText('TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE')">📋 Copy</button>
+            </div>
+            <div class="addr-code">TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE</div>
+          </div>
+
+          <div class="addr-box" style="border-color: rgba(16,185,129,0.35);">
+            <strong class="c-green" style="font-size:13px;" id="t-my-wallet-hdr">📊 ملخص محفظتك داخل اللعبة:</strong>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; font-size:12px;">
+              <div><span id="t-w-bal-lbl">الرصيد:</span> <strong id="w-tokens" class="c-gold">1,000</strong></div>
+              <div><span id="t-w-val-lbl">القيمة الداخلية:</span> <strong id="w-inbot-val">$0.0018</strong></div>
+              <div><span id="t-w-min-lbl">الحد الأدنى:</span> <strong>150,000</strong></div>
+              <div><span id="t-w-tier-lbl">الرتبة:</span> <strong id="w-tier" class="c-cyan">Active</strong></div>
+            </div>
+            <button class="btn btn-green" style="width:100%; margin-top:10px;" onclick="mineDailyBonus()" id="t-btn-mine">⛏️ مطالبة بتعدين اليوم (+1,000 CARE)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: GUIDE & ROADMAP ==================== -->
+    <section class="page-view" id="page-guide">
+      <div class="lux-card">
+        <div class="section-head">
+          <h2 class="section-title" id="t-guide-title">📖 طريقة اللعب وخارطة الطريق الاقتصادية</h2>
+        </div>
+
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong class="c-gold" id="t-g1-t">إدارة مباني المدينة الخيرية:</strong>
+              <p style="margin:4px 0 0; font-size:12px; color:var(--text-muted); line-height:1.6;" id="t-g1-d">
+                ادخل إلى المدينة واضغط على (دعم حالة) في أي مبنى لاختيار حالة إنسانية وتمويلها، مما يرفع مستوى المبنى ويزيد عائد المدينة.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong class="c-cyan" id="t-g2-t">الجدول الزمني والتعدين:</strong>
+              <p style="margin:4px 0 0; font-size:12px; color:var(--text-muted); line-height:1.6;" id="t-g2-d">
+                الشهر 1–2 تعليم وتفعيل بـ 3$ TON، الشهر 3 انطلاق التعدين (1,000 قطعة/يوم بسعر $0.0000018) حتى 150,000 قطعة، والسحب الرسمي من الشهر 8 عند الإدراج ($1.8).
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong class="c-green" id="t-g3-t">امتيازات المساهمين (15,000 مساهم):</strong>
+              <p style="margin:4px 0 0; font-size:12px; color:var(--text-muted); line-height:1.6;" id="t-g3-d">
+                المساهمة من 35$ إلى 2,000$ بعملة TON تحتسب 150,000 قطعة كـ 16.2 قطعة (= $29.16 عند $1.8) بالإضافة إلى إيردروب من 5 إلى 500 قطعة.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th id="t-th-stage">المرحلة</th>
+              <th id="t-th-fig">الكمية / السعر</th>
+              <th id="t-th-goal">الهدف والآلية</th>
+            </tr>
+          </thead>
+          <tbody id="roadmap-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: LOGS ==================== -->
+    <section class="page-view" id="page-cases">
+      <div class="lux-card">
+        <div class="section-head">
+          <h2 class="section-title" id="t-logs-title">📜 سجل العمليات والإنجازات الإنسانية</h2>
+          <button class="btn btn-dark" onclick="resetGame()" id="t-btn-reset">🔄 إعادة ضبط</button>
+        </div>
+        <div id="logs-container" class="step-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: SECRET ADMIN PANEL ==================== -->
+    <section class="page-view" id="page-admin">
+      <div class="lux-card" id="admin-lock-box">
+        <div class="section-head">
+          <h2 class="section-title" id="t-admin-lock-title">🔐 لوحة الإدارة السرية — Admin Panel</h2>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted);" id="t-admin-lock-desc">
+          أدخل رمز الإدارة السري لإضافة حالات إنسانية حقيقية بالصور والتفاصيل لتظهر للمستخدمين داخل التطبيق. (الرمز الافتراضي: 2026)
+        </p>
+        <div style="display:flex; gap:8px; max-width:340px;">
+          <input type="password" id="admin-pin-input" placeholder="PIN (2026)" class="field-input" />
+          <button class="btn btn-gold" onclick="unlockAdmin()" id="t-btn-unlock">دخول</button>
+        </div>
+      </div>
+
+      <div class="lux-card" id="admin-panel-box" style="display:none;">
+        <div class="section-head">
+          <h2 class="section-title" id="t-admin-add-title">➕ إضافة حالة إنسانية حقيقية جديدة</h2>
+          <span class="lvl-pill">ADMIN ACTIVE</span>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">عنوان الحالة (عربي)</label>
+            <input type="text" id="adm-title-ar" placeholder="مثال: عملية قلب لمريض محتاج" class="field-input" />
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">Case Title (English)</label>
+            <input type="text" id="adm-title-en" placeholder="Ex: Urgent heart surgery for patient" class="field-input" />
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">المبنى / القسم</label>
+            <select id="adm-building" class="field-select">
+              <option value="patients">🏥 مساعدة المرضى / Patients Aid</option>
+              <option value="heart">❤️‍🩹 عمليات القلب والجراحة / Heart & Surgery</option>
+              <option value="school">🏫 مصروفات المدرسة / School Fees</option>
+              <option value="university">🎓 مصاريف الجامعة / University Fees</option>
+              <option value="institute">🏛️ المعهد التقني / Technical Institute</option>
+              <option value="bot_dev">🤖 تطوير البوت / Bot Development</option>
+            </select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label style="font-size:11px; color:var(--text-muted);">التكلفة ($)</label>
+              <input type="number" id="adm-cost" value="80" min="5" class="field-input" />
+            </div>
+            <div>
+              <label style="font-size:11px; color:var(--text-muted);">مكافأة الصندوق ($)</label>
+              <input type="number" id="adm-reward" value="120" min="5" class="field-input" />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">رابط صورة (اختياري)</label>
+            <input type="text" id="adm-img-url" placeholder="https://..." class="field-input" />
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">أو اختر صورة من جهازك</label>
+            <input type="file" id="adm-img-file" accept="image/*" class="field-input" onchange="handleAdminImageFile(this)" />
+          </div>
+        </div>
+
+        <button class="btn btn-green" style="margin-top:12px; width:100%;" onclick="addAdminCase()" id="t-btn-publish-case">
+          🚀 نشر الحالة داخل اللعبة فوراً
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Support Modal -->
+  <div class="modal-backdrop" id="support-modal">
+    <div class="modal-card">
+      <div class="section-head">
+        <h3 class="section-title" id="modal-title">🤝 دعم حالة إنسانية</h3>
+        <button class="btn btn-dark" style="padding:4px 10px;" onclick="closeModal()">✕</button>
+      </div>
+      <p id="modal-desc" style="font-size:12px; color:var(--text-muted); margin-top:0;"></p>
+      <div id="modal-cases-list"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-page="page-city" onclick="switchPage('page-city', this)">
+        <span class="ico">🏙️</span>
+        <span id="t-nav-city">المدينة</span>
+      </button>
+      <button class="nav-btn" data-page="page-wallet" onclick="switchPage('page-wallet', this)">
+        <span class="ico">💎</span>
+        <span id="t-nav-wallet">المحفظة</span>
+      </button>
+      <button class="nav-btn" data-page="page-guide" onclick="switchPage('page-guide', this)">
+        <span class="ico">📖</span>
+        <span id="t-nav-guide">الخطة</span>
+      </button>
+      <button class="nav-btn" data-page="page-cases" onclick="switchPage('page-cases', this)">
+        <span class="ico">📜</span>
+        <span id="t-nav-logs">السجل</span>
+      </button>
+      <button class="nav-btn" data-page="page-admin" onclick="switchPage('page-admin', this)">
+        <span class="ico">⚙️</span>
+        <span id="t-nav-admin">الإدارة</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "care_city_bilingual_admin_v3";
+    const ADMIN_PIN = "2026"; // يمكنك تغيير الرمز السري للإدارة من هنا
+
+    const BUILDINGS_SEED = [
+      {
+        id: "patients",
+        nameAr: "مساعدة المرضى",
+        nameEn: "Patients Aid",
+        descAr: "توفير الأدوية والعلاج الشهري للمحتاجين",
+        descEn: "Monthly medicines and medical aid for those in need",
+        icon: "🏥",
+        level: 1,
+        upgradeCost: 140,
+        incomePerSec: 12,
+        progress: 20,
+        cases: [
+          { titleAr: "توفير علاج شهري لـ 3 مرضى", titleEn: "Monthly medicine for 3 patients", cost: 45, reward: 65, img: "" },
+          { titleAr: "فحوصات وتحاليل طبية عاجلة", titleEn: "Urgent medical tests & checkups", cost: 70, reward: 105, img: "" }
+        ]
+      },
+      {
+        id: "heart",
+        nameAr: "عمليات القلب والجراحة",
+        nameEn: "Heart & Surgery",
+        descAr: "تمويل الجراحات الدقيقة وإنقاذ الأرواح",
+        descEn: "Funding critical surgeries and saving lives",
+        icon: "❤️‍🩹",
+        level: 1,
+        upgradeCost: 260,
+        incomePerSec: 22,
+        progress: 10,
+        cases: [
+          { titleAr: "المساهمة في قسطرة قلبية عاجلة", titleEn: "Urgent cardiac catheterization support", cost: 90, reward: 135, img: "" },
+          { titleAr: "جراحة قلب مفتوح لطفل محتاج", titleEn: "Open-heart surgery for a child in need", cost: 160, reward: 245, img: "" }
+        ]
+      },
+      {
+        id: "school",
+        nameAr: "مصروفات المدرسة",
+        nameEn: "School Tuition",
+        descAr: "كفالة تعليم الأطفال والكتب والزي المدرسي",
+        descEn: "Supporting children's schooling, books & uniforms",
+        icon: "🏫",
+        level: 1,
+        upgradeCost: 130,
+        incomePerSec: 11,
+        progress: 30,
+        cases: [
+          { titleAr: "سداد مصروفات دراسية لطالبين", titleEn: "School tuition for two students", cost: 40, reward: 60, img: "" }
+        ]
+      },
+      {
+        id: "university",
+        nameAr: "مصاريف الجامعة",
+        nameEn: "University Tuition",
+        descAr: "منح جامعية لدعم المتفوقين غير القادرين",
+        descEn: "University grants for talented students in need",
+        icon: "🎓",
+        level: 1,
+        upgradeCost: 240,
+        incomePerSec: 20,
+        progress: 15,
+        cases: [
+          { titleAr: "سداد رسوم فصل دراسي لطالب جامعي", titleEn: "Semester tuition for a university student", cost: 80, reward: 120, img: "" }
+        ]
+      },
+      {
+        id: "institute",
+        nameAr: "المعهد التقني والمهني",
+        nameEn: "Technical Institute",
+        descAr: "تأهيل الشباب لسوق العمل والحرف المنتجة",
+        descEn: "Vocational & technical training for youth",
+        icon: "🏛️",
+        level: 1,
+        upgradeCost: 190,
+        incomePerSec: 16,
+        progress: 25,
+        cases: [
+          { titleAr: "دورة برمجة وتصميم جرافيك للشباب", titleEn: "Coding & graphic design youth track", cost: 55, reward: 85, img: "" }
+        ]
+      },
+      {
+        id: "bot_dev",
+        name: "تطوير البوت والمنصة",
+        nameEn: "Bot & Platform Dev",
+        descAr: "تطوير النظام البرمجي وربط البلوكشين",
+        descEn: "Bot engineering, scaling & blockchain integration",
+        icon: "🤖",
+        level: 1,
+        upgradeCost: 220,
+        incomePerSec: 19,
+        progress: 40,
+        cases: [
+          { titleAr: "تطوير لوحة تتبع التبرعات والشفافية", titleEn: "Donation transparency & tracking module", cost: 100, reward: 155, img: "" }
+        ]
+      }
+    ];
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        langBtn: "🌐 EN",
+        appTitle: "مدينة الخير والعطاء — CARE City",
+        greeting: "منظومة إنسانية واقتصادية متكاملة",
+        lblFunds: "رصيد الصندوق",
+        lblTokens: "رصيد CARE",
+        lblHelped: "المستفيدون",
+        cityTitle: "🏙️ خريطة المدينة والمباني الخيرية",
+        btnCollect: "💰 تحصيل عوائد المدينة",
+        btnSpawn: "🧑 استقبال حالة جديدة",
+        citizensHdr: "👥 سكان وحالات المدينة (اضغط على أي حالة لدعمها مباشرة)",
+        walletTitle: "🔗 ربط محفظة TON الرقمية",
+        walletDesc: "اربط محفظتك على شبكة TON (مثل Tonkeeper أو Telegram Wallet) لتفعيل حسابك، تتبع رصيد التعدين، وتأهيل محفظتك للسحب والإيردروب.",
+        manualLbl: "أو أدخل عنوان محفظة TON يدوياً:",
+        btnConnect: "حفظ وربط",
+        stepsHdr: "📌 خطوات ربط وتفعيل المحفظة:",
+        step1: "اضغط على زر Connect Wallet واختر محفظة Tonkeeper أو محفظة تليجرام.",
+        step2: "أكمل التفعيل بإيداع 3$ بعملة TON لفتح مسار التعدين (1,000 قطعة يومياً).",
+        step3: "عند المساهمة بـ 35$ إلى 2,000$، تدخل شريحة الـ 15,000 مساهم وتحصل على مضاعفة الرصيد + إيردروب من 5 إلى 500 قطعة.",
+        contribTitle: "💎 المساهمة في الخير وتطوير البوت",
+        contribDesc: "مشروعنا قائم على أرض الواقع بالفعل في رعاية الأيتام، الرعاية الصحية، والتكافل. يمكنك المساهمة في العمل الخيري أو دعم استكمال وتطوير البوت عبر العناوين الرسمية المعتمدة:",
+        myWalletHdr: "📊 ملخص محفظتك داخل اللعبة:",
+        wBalLbl: "الرصيد:",
+        wValLbl: "القيمة الداخلية:",
+        wMinLbl: "الحد الأدنى:",
+        wTierLbl: "الرتبة:",
+        btnMine: "⛏️ مطالبة بتعدين اليوم (+1,000 CARE)",
+        guideTitle: "📖 طريقة اللعب وخارطة الطريق الاقتصادية",
+        g1T: "إدارة مباني المدينة الخيرية:",
+        g1D: "ادخل إلى المدينة واضغط على (دعم حالة) في أي مبنى لاختيار حالة إنسانية وتمويلها، مما يرفع مستوى المبنى ويزيد عائد المدينة.",
+        g2T: "الجدول الزمني والتعدين:",
+        g2D: "الشهر 1–2 تعليم وتفعيل بـ 3$ TON، الشهر 3 انطلاق التعدين (1,000 قطعة/يوم بسعر $0.0000018) حتى 150,000 قطعة، والسحب الرسمي من الشهر 8 عند الإدراج ($1.8).",
+        g3T: "امتيازات المساهمين (15,000 مساهم):",
+        g3D: "المساهمة من 35$ إلى 2,000$ بعملة TON تحتسب 150,000 قطعة كـ 16.2 قطعة (= $29.16 عند $1.8) بالإضافة إلى إيردروب من 5 إلى 500 قطعة.",
+        thStage: "المرحلة",
+        thFig: "الكمية / السعر",
+        thGoal: "الهدف والآلية",
+        logsTitle: "📜 سجل العمليات والإنجازات الإنسانية",
+        btnReset: "🔄 إعادة ضبط",
+        adminLockTitle: "🔐 لوحة الإدارة السرية — Admin Panel",
+        adminLockDesc: "أدخل رمز الإدارة السري لإضافة حالات إنسانية حقيقية بالصور والتفاصيل لتظهر للمستخدمين داخل التطبيق. (الرمز الافتراضي: 2026)",
+        btnUnlock: "دخول",
+        adminAddTitle: "➕ إضافة حالة إنسانية حقيقية جديدة",
+        btnPublishCase: "🚀 نشر الحالة داخل اللعبة فوراً",
+        navCity: "المدينة",
+        navWallet: "المحفظة",
+        navGuide: "الخطة",
+        navLogs: "السجل",
+        navAdmin: "الإدارة",
+        btnSupport: "🤝 دعم حالة",
+        btnUpgrade: "⬆️ تطوير",
+        costTxt: "التكلفة",
+        rewardTxt: "المكافأة",
+        execBtn: "تنفيذ",
+        roadmapRows: [
+          ["يوم الإدراج", "100,000 قطعة بسعر $1.8", "انطلاق التداول الرسمي على المنصات"],
+          ["خلال 30 يوماً", "إضافة 277,000 قطعة ($1.8 – $2.7)", "تغذية السيولة وحرق جزء من المعروض مع كل سيولة جديدة"],
+          ["السنة الأولى (4 أشهر)", "نطاق $18 إلى $35", "تحقيق الهدف الأول ($18) والهدف الثاني ($35)"],
+          ["خطة الـ 7 سنوات", "$80 ← $120 ← $160 ← $190 ← $250", "هدف عائد إجمالي 180 مليون دولار واستدامة الوقف الخيري"]
+        ]
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "🌐 AR",
+        appTitle: "CARE City — Humanitarian & Economic Hub",
+        greeting: "Real-world charity & structured digital economy",
+        lblFunds: "City Fund",
+        lblTokens: "CARE Balance",
+        lblHelped: "Helped",
+        cityTitle: "🏙️ Charity City Map & Buildings",
+        btnCollect: "💰 Collect City Yield",
+        btnSpawn: "🧑 New Citizen Case",
+        citizensHdr: "👥 Citizens & Cases (Tap any case to fund it directly)",
+        walletTitle: "🔗 Connect TON Digital Wallet",
+        walletDesc: "Connect your TON wallet (Tonkeeper or Telegram Wallet) to activate your profile, track mining, and prepare for withdrawal & airdrop.",
+        manualLbl: "Or enter a TON wallet address manually:",
+        btnConnect: "Save & Link",
+        stepsHdr: "📌 Wallet Connection & Activation Steps:",
+        step1: "Tap Connect Wallet and select Tonkeeper or Telegram Wallet.",
+        step2: "Activate with a $3 TON deposit to unlock daily mining (1,000 tokens/day).",
+        step3: "Contribute $35–$2,000 (15,000 slots) for balance conversion + 5 to 500 token airdrop.",
+        contribTitle: "💎 Charity & Bot Development Contribution",
+        contribDesc: "Our project is already active on the ground in orphan care, healthcare, and solidarity. Support charitable missions or bot development via official addresses:",
+        myWalletHdr: "📊 Your In-App Wallet Summary:",
+        wBalLbl: "Balance:",
+        wValLbl: "In-Bot Value:",
+        wMinLbl: "Min Withdraw:",
+        wTierLbl: "Tier:",
+        btnMine: "⛏️ Claim Daily Mining (+1,000 CARE)",
+        guideTitle: "📖 How to Play & Economic Roadmap",
+        g1T: "Manage Charity Buildings:",
+        g1D: "Open City, tap Support Case on any building, fund real/simulated cases, level up buildings, and boost passive yields.",
+        g2T: "Timeline & Mining:",
+        g2D: "Months 1–2 education + $3 TON activation; Month 3 mining (1,000/day at $0.0000018) up to 150,000 tokens; official withdrawals from Month 8 at listing ($1.8).",
+        g3T: "Contributor Perks (15,000 slots):",
+        g3D: "$35–$2,000 TON contribution converts 150,000 mined tokens to 16.2 tokens (= $29.16 at $1.8) plus a 5 to 500 token airdrop.",
+        thStage: "Stage",
+        thFig: "Supply / Price",
+        thGoal: "Target & Mechanism",
+        logsTitle: "📜 Activity & Humanitarian Impact Log",
+        btnReset: "🔄 Reset",
+        adminLockTitle: "🔐 Secret Admin Panel",
+        adminLockDesc: "Enter the admin PIN to publish real humanitarian cases with photos and details directly into the app. (Default PIN: 2026)",
+        btnUnlock: "Unlock",
+        adminAddTitle: "➕ Publish New Humanitarian Case",
+        btnPublishCase: "🚀 Publish Case Live in App",
+        navCity: "City",
+        navWallet: "Wallet",
+        navGuide: "Plan",
+        navLogs: "Logs",
+        navAdmin: "Admin",
+        btnSupport: "🤝 Support",
+        btnUpgrade: "⬆️ Upgrade",
+        costTxt: "Cost",
+        rewardTxt: "Reward",
+        execBtn: "Fund",
+        roadmapRows: [
+          ["Listing Day", "100,000 tokens at $1.8", "Official market launch"],
+          ["Within 30 Days", "Add 277,000 tokens ($1.8 – $2.7)", "Liquidity growth + supply burn on incoming liquidity"],
+          ["Year 1 (4 Months)", "$18 to $35 range", "Target 1 ($18) and Target 2 ($35)"],
+          ["7-Year Plan", "$80 ← $120 ← $160 ← $190 ← $250", "$180M cumulative target & long-term endowment"]
+        ]
+      }
+    };
+
+    let state = loadState();
+    let uploadedAdminImgData = "";
+
+    function defaultState() {
+      return {
+        lang: "ar",
+        funds: 450,
+        tokens: 1000,
+        helped: 0,
+        walletAddress: "",
+        lastDailyClaim: "",
+        buildings: JSON.parse(JSON.stringify(BUILDINGS_SEED)),
+        citizens: [
+          { id: 1, name: "أحمد / Ahmed", needKey: "patients", done: false },
+          { id: 2, name: "فاطمة / Fatima", needKey: "heart", done: false },
+          { id: 3, name: "يوسف / Youssef", needKey: "school", done: false },
+          { id: 4, name: "مريم / Mariam", needKey: "university", done: false }
+        ],
+        logs: ["CARE City initialized. Tap Support on any building to start."]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2500);
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      saveState();
+      applyI18n();
+      renderAll();
+    }
+
+    function applyI18n() {
+      const dict = I18N[state.lang] || I18N.ar;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = dict.dir;
+
+      const map = {
+        "lang-btn": dict.langBtn,
+        "t-app-title": dict.appTitle,
+        "user-greeting": dict.greeting,
+        "t-lbl-funds": dict.lblFunds,
+        "t-lbl-tokens": dict.lblTokens,
+        "t-lbl-helped": dict.lblHelped,
+        "t-city-title": dict.cityTitle,
+        "t-btn-collect": dict.btnCollect,
+        "t-btn-spawn": dict.btnSpawn,
+        "t-citizens-hdr": dict.citizensHdr,
+        "t-wallet-title": dict.walletTitle,
+        "t-wallet-desc": dict.walletDesc,
+        "t-manual-lbl": dict.manualLbl,
+        "t-btn-connect": dict.btnConnect,
+        "t-steps-hdr": dict.stepsHdr,
+        "t-step-1": dict.step1,
+        "t-step-2": dict.step2,
+        "t-step-3": dict.step3,
+        "t-contrib-title": dict.contribTitle,
+        "t-contrib-desc": dict.contribDesc,
+        "t-my-wallet-hdr": dict.myWalletHdr,
+        "t-w-bal-lbl": dict.wBalLbl,
+        "t-w-val-lbl": dict.wValLbl,
+        "t-w-min-lbl": dict.wMinLbl,
+        "t-w-tier-lbl": dict.wTierLbl,
+        "t-btn-mine": dict.btnMine,
+        "t-guide-title": dict.guideTitle,
+        "t-g1-t": dict.g1T,
+        "t-g1-d": dict.g1D,
+        "t-g2-t": dict.g2T,
+        "t-g2-d": dict.g2D,
+        "t-g3-t": dict.g3T,
+        "t-g3-d": dict.g3D,
+        "t-th-stage": dict.thStage,
+        "t-th-fig": dict.thFig,
+        "t-th-goal": dict.thGoal,
+        "t-logs-title": dict.logsTitle,
+        "t-btn-reset": dict.btnReset,
+        "t-admin-lock-title": dict.adminLockTitle,
+        "t-admin-lock-desc": dict.adminLockDesc,
+        "t-btn-unlock": dict.btnUnlock,
+        "t-admin-add-title": dict.adminAddTitle,
+        "t-btn-publish-case": dict.btnPublishCase,
+        "t-nav-city": dict.navCity,
+        "t-nav-wallet": dict.navWallet,
+        "t-nav-guide": dict.navGuide,
+        "t-nav-logs": dict.navLogs,
+        "t-nav-admin": dict.navAdmin
+      };
+
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+
+      const tbody = document.getElementById("roadmap-tbody");
+      tbody.innerHTML = "";
+      dict.roadmapRows.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function switchPage(pageId, btn) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function bName(b) { return state.lang === "ar" ? b.nameAr : b.nameEn; }
+    function bDesc(b) { return state.lang === "ar" ? b.descAr : b.descEn; }
+    function cTitle(c) { return state.lang === "ar" ? c.titleAr : c.titleEn; }
+
+    function openSupportModal(buildingId) {
+      const b = state.buildings.find(x => x.id === buildingId);
+      if (!b) return;
+      const dict = I18N[state.lang];
+
+      document.getElementById("modal-title").textContent = `${b.icon} ${bName(b)}`;
+      document.getElementById("modal-desc").textContent = `${dict.lblFunds}: $${Math.floor(state.funds)}`;
+
+      const list = document.getElementById("modal-cases-list");
+      list.innerHTML = "";
+
+      b.cases.forEach((c, idx) => {
+        const div = document.createElement("div");
+        div.className = "case-option";
+        const imgHtml = c.img ? `<img src="${c.img}" class="case-thumb" alt="" />` : "";
+        div.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            ${imgHtml}
+            <div>
+              <div style="font-size:13px; font-weight:700;">${cTitle(c)}</div>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">
+                ${dict.costTxt}: <span class="c-gold">$${c.cost}</span> | ${dict.rewardTxt}: <span class="c-green">+$${c.reward}</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-gold" ${state.funds < c.cost ? "disabled" : ""} onclick="executeSupport('${b.id}', ${idx})">
+            ${dict.execBtn}
+          </button>
+        `;
+        list.appendChild(div);
+      });
+
+      document.getElementById("support-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("support-modal").classList.remove("open");
+    }
+
+    function executeSupport(buildingId, caseIdx) {
+      const b = state.buildings.find(x => x.id === buildingId);
+      if (!b) return;
+      const item = b.cases[caseIdx];
+      if (!item || state.funds < item.cost) return;
+
+      state.funds = state.funds - item.cost + item.reward;
+      state.helped += 1;
+      state.tokens += 150;
+      b.progress += 40;
+
+      const waiting = state.citizens.find(c => !c.done);
+      if (waiting) {
+        waiting.done = true;
+        waiting.needKey = b.id;
+      }
+
+      if (b.progress >= 100) {
+        b.progress = 0;
+        b.level += 1;
+        b.incomePerSec = Math.round(b.incomePerSec * 1.35);
+        b.upgradeCost = Math.round(b.upgradeCost * 1.55);
+      }
+
+      state.logs.unshift(`[${new Date().toTimeString().slice(0, 5)}] ${cTitle(item)} (+150 CARE)`);
+      if (state.logs.length > 30) state.logs.pop();
+
+      closeModal();
+      renderAll();
+      saveState();
+      showToast("✅ +150 CARE");
+    }
+
+    function upgradeBuilding(buildingId) {
+      const b = state.buildings.find(x => x.id === buildingId);
+      if (!b || state.funds < b.upgradeCost) return;
+      state.funds -= b.upgradeCost;
+      b.level += 1;
+      b.incomePerSec = Math.round(b.incomePerSec * 1.4);
+      b.upgradeCost = Math.round(b.upgradeCost * 1.6);
+      renderAll();
+      saveState();
+    }
+
+    function collectBoost() {
+      const totalInc = state.buildings.reduce((s, b) => s + b.incomePerSec, 0);
+      state.funds += Math.max(30, Math.round(totalInc * 2));
+      renderAll();
+      saveState();
+      showToast("💰 +Yield");
+    }
+
+    function spawnCitizen() {
+      const names = ["عمر / Omar", "سلمى / Salma", "خالد / Khaled", "نور / Nour", "هدى / Hoda"];
+      const randomB = state.buildings[Math.floor(Math.random() * state.buildings.length)];
+      state.citizens.unshift({
+        id: Date.now(),
+        name: names[Math.floor(Math.random() * names.length)],
+        needKey: randomB.id,
+        done: false
+      });
+      if (state.citizens.length > 16) state.citizens.pop();
+      renderAll();
+      saveState();
+    }
+
+    function connectManualWallet() {
+      const val = document.getElementById("manual-wallet-input").value.trim();
+      if (val.length < 15) return;
+      state.walletAddress = val;
+      renderAll();
+      saveState();
+      showToast("✅ Wallet Linked");
+    }
+
+    function mineDailyBonus() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDailyClaim === today) {
+        showToast("⏳ Claimed today");
+        return;
+      }
+      state.lastDailyClaim = today;
+      state.tokens += 1000;
+      renderAll();
+      saveState();
+      showToast("⛏️ +1,000 CARE");
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast("📋 Copied"));
+    }
+
+    function resetGame() {
+      const currentLang = state.lang;
+      state = defaultState();
+      state.lang = currentLang;
+      saveState();
+      applyI18n();
+      renderAll();
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("admin-pin-input").value.trim();
+      if (pin === ADMIN_PIN) {
+        document.getElementById("admin-lock-box").style.display = "none";
+        document.getElementById("admin-panel-box").style.display = "block";
+        showToast("🔓 Admin Unlocked");
+      } else {
+        showToast("❌ Invalid PIN");
+      }
+    }
+
+    function handleAdminImageFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { uploadedAdminImgData = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function addAdminCase() {
+      const tAr = document.getElementById("adm-title-ar").value.trim();
+      const tEn = document.getElementById("adm-title-en").value.trim();
+      const bId = document.getElementById("adm-building").value;
+      const cost = Math.max(5, Number(document.getElementById("adm-cost").value) || 50);
+      const reward = Math.max(5, Number(document.getElementById("adm-reward").value) || 80);
+      const urlImg = document.getElementById("adm-img-url").value.trim();
+      const finalImg = uploadedAdminImgData || urlImg || "";
+
+      if (!tAr && !tEn) {
+        showToast("⚠️ Enter case title");
+        return;
+      }
+
+      const b = state.buildings.find(x => x.id === bId);
+      if (!b) return;
+
+      b.cases.unshift({
+        titleAr: tAr || tEn,
+        titleEn: tEn || tAr,
+        cost,
+        reward,
+        img: finalImg
+      });
+
+      document.getElementById("adm-title-ar").value = "";
+      document.getElementById("adm-title-en").value = "";
+      document.getElementById("adm-img-url").value = "";
+      document.getElementById("adm-img-file").value = "";
+      uploadedAdminImgData = "";
+
+      saveState();
+      showToast("🚀 Published!");
+      switchPage("page-city", document.querySelector('[data-page="page-city"]'));
+      openSupportModal(b.id);
+    }
+
+    function renderAll() {
+      const dict = I18N[state.lang];
+      document.getElementById("hdr-funds").textContent = `$${Math.floor(state.funds).toLocaleString()}`;
+      document.getElementById("hdr-tokens").textContent = state.tokens.toLocaleString();
+      document.getElementById("hdr-helped").textContent = state.helped;
+
+      document.getElementById("w-tokens").textContent = state.tokens.toLocaleString();
+      document.getElementById("w-inbot-val").textContent = `$${(state.tokens * 0.0000018).toFixed(4)}`;
+
+      if (state.walletAddress) {
+        document.getElementById("wallet-status-badge").textContent = state.lang === "ar" ? "متصل ✅" : "Connected ✅";
+        document.getElementById("connected-wallet-display").textContent = `${state.walletAddress.slice(0, 8)}...${state.walletAddress.slice(-8)}`;
+      }
+
+      const grid = document.getElementById("buildings-grid");
+      grid.innerHTML = "";
+      state.buildings.forEach(b => {
+        const card = document.createElement("div");
+        card.className = "b-card";
+        card.innerHTML = `
+          <div>
+            <div class="b-head">
+              <div style="display:flex; gap:9px; align-items:center;">
+                <div class="b-ico">${b.icon}</div>
+                <div>
+                  <h3 class="b-name">${bName(b)}</h3>
+                  <p class="b-desc">${bDesc(b)}</p>
+                </div>
+              </div>
+              <span class="lvl-pill">Lv.${b.level}</span>
+            </div>
+            <div class="prog-track" style="margin-top:10px;">
+              <div class="prog-fill" style="width:${b.progress}%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="b-stats" style="margin-bottom:8px;">
+              <span>+$${b.incomePerSec}/s</span>
+              <span>$${b.upgradeCost}</span>
+            </div>
+            <div class="b-btns">
+              <button class="btn btn-green" onclick="openSupportModal('${b.id}')">${dict.btnSupport}</button>
+              <button class="btn btn-gold" ${state.funds < b.upgradeCost ? "disabled" : ""} onclick="upgradeBuilding('${b.id}')">${dict.btnUpgrade}</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const cList = document.getElementById("citizens-list");
+      cList.innerHTML = "";
+      let pending = 0;
+      state.citizens.forEach(c => {
+        if (!c.done) pending++;
+        const bMatch = state.buildings.find(x => x.id === c.needKey) || state.buildings[0];
+        const tag = document.createElement("div");
+        tag.className = `citizen-tag ${c.done ? "done" : ""}`;
+        tag.textContent = `${c.done ? "✅" : "🧍"} ${c.name} — ${bName(bMatch)}`;
+        if (!c.done) tag.onclick = () => openSupportModal(bMatch.id);
+        cList.appendChild(tag);
+      });
+      document.getElementById("citizens-count").textContent = `${pending}`;
+
+      const logsEl = document.getElementById("logs-container");
+      logsEl.innerHTML = "";
+      state.logs.forEach(l => {
+        const div = document.createElement("div");
+        div.className = "step-item";
+        div.style.fontSize = "12px";
+        div.textContent = l;
+        logsEl.appendChild(div);
+      });
+    }
+
+    setInterval(() => {
+      const inc = state.buildings.reduce((s, b) => s + b.incomePerSec, 0);
+      state.funds += inc;
+      document.getElementById("hdr-funds").textContent = `$${Math.floor(state.funds).toLocaleString()}`;
+      saveState();
+    }, 1000);
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    applyI18n();
+    renderAll();
+  </script>
+</body>
+</html>
