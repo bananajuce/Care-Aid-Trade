@@ -511,7 +511,7 @@
       .form-grid { grid-template-columns: 1fr; }
     }
 
-    .field-input, .field-select, .field-textarea {
+    .field-input, .field-select {
       width: 100%;
       background: #0b101a;
       border: 1px solid var(--border);
@@ -525,8 +525,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 14, 0.84);
-      backdrop-filter: blur(6px);
+      background: rgba(5, 8, 14, 0.86);
+      backdrop-filter: blur(7px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -540,7 +540,7 @@
       background: linear-gradient(160deg, #182032, #0f1420);
       border: 1px solid var(--gold);
       border-radius: 18px;
-      max-width: 480px;
+      max-width: 560px;
       width: 100%;
       padding: 18px;
       max-height: 88vh;
@@ -645,7 +645,6 @@
     <!-- ==================== 2: MEMBER LOGIN & PROFILE ==================== -->
     <section class="page-view" id="page-member">
       <div class="two-col-grid">
-        <!-- تسجيل الدخول / تحديث بيانات العضو -->
         <div class="lux-card">
           <div class="section-head">
             <h2 class="section-title" id="t-login-title">🔐 تسجيل الدخول وبيانات العضو</h2>
@@ -658,7 +657,7 @@
 
           <div class="form-grid">
             <div>
-              <label style="font-size:11px; color:var(--text-muted);" id="t-f-name">الاسم الكامل / Full Name</label>
+              <label style="font-size:11px; color:var(--text-muted);" id="t-f-name">الاسم الكامل</label>
               <input type="text" id="inp-member-name" placeholder="مثال: أحمد / Ahmed" class="field-input" />
             </div>
             <div>
@@ -666,11 +665,11 @@
               <input type="text" id="inp-member-handle" placeholder="@username أو 10001" class="field-input" style="direction:ltr;" />
             </div>
             <div>
-              <label style="font-size:11px; color:var(--text-muted);" id="t-f-country">البلد / المدينة</label>
+              <label style="font-size:11px; color:var(--text-muted);" id="t-f-city">البلد / المدينة</label>
               <input type="text" id="inp-member-city" placeholder="مصر / القاهرة" class="field-input" />
             </div>
             <div>
-              <label style="font-size:11px; color:var(--text-muted);" id="t-f-note">نبذة أو دور تطوعي (اختياري)</label>
+              <label style="font-size:11px; color:var(--text-muted);" id="t-f-note">نبذة أو دور تطوعي</label>
               <input type="text" id="inp-member-note" placeholder="دعم الحالات / نشر الفكرة" class="field-input" />
             </div>
           </div>
@@ -681,7 +680,6 @@
           </div>
         </div>
 
-        <!-- بطاقة بيانات العضو الحالية -->
         <div class="lux-card">
           <div class="section-head">
             <h2 class="section-title" id="t-card-title">🪪 بطاقة بيانات العضو</h2>
@@ -702,7 +700,7 @@
               <strong id="kv-role" class="c-gold">—</strong>
             </div>
             <div class="kv-box">
-              <small id="t-kv-mult">مضاعف التعدين والدعم</small>
+              <small id="t-kv-mult">المضاعف</small>
               <strong id="kv-mult" class="c-green">1.0x</strong>
             </div>
             <div class="kv-box">
@@ -722,11 +720,10 @@
         </div>
       </div>
 
-      <!-- رتب العضوية الخمس -->
       <div class="lux-card">
         <div class="section-head">
           <h2 class="section-title" id="t-roles-title">🏅 رتب العضوية داخل المنظومة</h2>
-          <span style="font-size:11px; color:var(--text-muted);" id="t-roles-sub">اختر أو فعّل رتبتك حسب نشاطك ومساهمتك</span>
+          <span style="font-size:11px; color:var(--text-muted);" id="t-roles-sub">اختر رتبتك الحالية لتفعيل مضاعفها اليومي</span>
         </div>
         <div class="roles-grid" id="roles-grid"></div>
       </div>
@@ -737,11 +734,30 @@
       <div class="lux-card">
         <div class="section-head">
           <h2 class="section-title" id="t-about-title">💡 من نحن والفكرة</h2>
-          <span class="lvl-pill">CARE ECOSYSTEM</span>
+          <button class="btn btn-gold" onclick="openWelcomePopup(true)" id="t-btn-reopen-welcome">🕊️ عرض لوحة الترحيب</button>
+        </div>
+
+        <div class="addr-box" style="margin-bottom:14px; border-color: rgba(245, 185, 66, 0.4);">
+          <div style="font-size:13px; font-weight:800; color:var(--gold-light); margin-bottom:6px;">
+            🕊️ CARE CITY — اللوحة العالمية للاستفتاح والترحيب الإنساني
+          </div>
+          <div style="font-size:12px; line-height:1.8; color:var(--text-main);">
+            <div><strong>بسم الله الرحمن الرحيم</strong> | In the name of Allah, the Most Gracious, the Most Merciful</div>
+            <div><strong>باسم الآب والابن والروح القدس، الإله الواحد، آمين</strong> | بمعونة الله (בְּעֶזְרַת הַשֵּׁם) | نامو بوذا | أوم (ॐ) | إك أونكار — سات نام</div>
+            <div style="margin-top:4px; color:var(--gold-light);">
+              بروح السلام والرحمة والمحبة والتعاون الإنساني — أهلاً وسهلاً ومرحباً بكم جميعاً
+            </div>
+            <div style="margin-top:4px; font-size:11px; color:var(--cyan); direction:ltr; text-align:left;">
+              Welcome • Peace be with you • Shalom Aleichem • Baruch Haba • Namaste • Swagatam • Sat Sri Akal • Bienvenidos • Bienvenue • Willkommen
+            </div>
+            <p style="margin:8px 0 0; font-size:12px; color:var(--text-muted);">
+              لأن <strong>CARE City</strong> عملة ومشروع إنساني في المقام الأول؛ نرحب بكل إنسان من كل عقيدة وثقافة ومكان يمد يده للخير، لدعم المرضى والمحتاجين وبناء مستقبل إنساني واقتصادي مشترك.
+            </p>
+          </div>
         </div>
 
         <p style="font-size:13px; line-height:1.75; color:var(--text-main); margin-top:0;" id="t-about-lead">
-          <strong>CARE City (مدينة الخير والعطاء)</strong> هي فكرة ومبادرة تجمع بين <strong>العمل الإنساني والمجتمعي القائم على أرض الواقع</strong> (رعاية الأيتام، الرعاية الصحية، ودعم التعليم والتكافل) وبين <strong>نموذج اقتصادي وتعديني منظم على مدى 7 سنوات</strong>.
+          CARE City (مدينة الخير والعطاء) هي فكرة ومبادرة تجمع بين العمل الإنساني والمجتمعي القائم على أرض الواقع (رعاية الأيتام، الرعاية الصحية، ودعم التعليم والتكافل) وبين نموذج اقتصادي وتعديني منظم على مدى 7 سنوات.
         </p>
 
         <div class="two-col-grid" style="margin-top:10px;">
@@ -989,6 +1005,33 @@
 
   </main>
 
+  <!-- Welcome Popup Modal on App Open -->
+  <div class="modal-backdrop" id="welcome-modal">
+    <div class="modal-card">
+      <div class="section-head">
+        <h3 class="section-title">🕊️ CARE CITY — اللوحة العالمية للاستفتاح والترحيب الإنساني</h3>
+        <button class="btn btn-dark" style="padding:4px 10px;" onclick="closeWelcomePopup(false)">✕</button>
+      </div>
+      <div style="font-size:12px; line-height:1.85; color:var(--text-main);">
+        <div style="margin-bottom:6px;"><strong>بسم الله الرحمن الرحيم</strong> | In the name of Allah, the Most Gracious, the Most Merciful</div>
+        <div style="margin-bottom:6px;"><strong>باسم الآب والابن والروح القدس، الإله الواحد، آمين</strong> | بمعونة الله (בְּעֶזְרַת הַשֵּׁם) | نامو بوذا | أوم (ॐ) | إك أونكار — سات نام</div>
+        <div style="margin-bottom:8px; color:var(--gold-light); font-weight:700;">
+          بروح السلام والرحمة والمحبة والتعاون الإنساني — أهلاً وسهلاً ومرحباً بكم جميعاً
+        </div>
+        <div style="margin-bottom:10px; font-size:11px; color:var(--cyan); direction:ltr; text-align:left;">
+          Welcome • Peace be with you • Shalom Aleichem • Baruch Haba • Namaste • Swagatam • Sat Sri Akal • Bienvenidos • Bienvenue • Willkommen
+        </div>
+        <p style="margin:0 0 14px; font-size:12px; color:var(--text-muted); line-height:1.65;">
+          لأن <strong>CARE City</strong> عملة ومشروع إنساني في المقام الأول؛ نرحب بكل إنسان من كل عقيدة وثقافة ومكان يمد يده للخير، لدعم المرضى والمحتاجين وبناء مستقبل إنساني واقتصادي مشترك.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" style="flex:1;" onclick="closeWelcomePopup(false)" id="t-btn-enter-city">🚀 دخول إلى المدينة</button>
+          <button class="btn btn-dark" onclick="closeWelcomePopup(true)" id="t-btn-hide-welcome">عدم الإظهار مجدداً</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Support Modal -->
   <div class="modal-backdrop" id="support-modal">
     <div class="modal-card">
@@ -1036,7 +1079,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "care_city_full_roles_v4";
+    const STORAGE_KEY = "care_city_welcome_popup_v5";
     const ADMIN_PIN = "2026";
 
     const ROLES_CATALOG = [
@@ -1172,7 +1215,7 @@
       },
       {
         id: "bot_dev",
-        name: "تطوير البوت والمنصة",
+        nameAr: "تطوير البوت والمنصة",
         nameEn: "Bot & Platform Dev",
         descAr: "تطوير النظام البرمجي وربط البلوكشين",
         descEn: "Bot engineering, scaling & blockchain integration",
@@ -1219,6 +1262,7 @@
         rolesTitle: "🏅 رتب العضوية داخل المنظومة",
         rolesSub: "اختر رتبتك الحالية لتفعيل مضاعفها اليومي",
         aboutTitle: "💡 من نحن والفكرة",
+        btnReopenWelcome: "🕊️ عرض لوحة الترحيب",
         aboutLead: "CARE City (مدينة الخير والعطاء) هي فكرة ومبادرة تجمع بين العمل الإنساني والمجتمعي القائم على أرض الواقع (رعاية الأيتام، الرعاية الصحية، ودعم التعليم والتكافل) وبين نموذج اقتصادي وتعديني منظم على مدى 7 سنوات.",
         idea1T: "الأثر الإنساني أولاً:",
         idea1D: "توجيه الدعم عبر مباني المدينة (مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة، مصاريف الجامعة، المعهد التقني، وتطوير البوت) لربط التفاعل التفاعلي بقيم إنسانية واضحة.",
@@ -1270,6 +1314,8 @@
         btnUpgrade: "⬆️ تطوير",
         btnSelectRole: "تفعيل الرتبة",
         activeRoleTxt: "الرتبة الحالية ✓",
+        btnEnterCity: "🚀 دخول إلى المدينة",
+        btnHideWelcome: "عدم الإظهار مجدداً",
         costTxt: "التكلفة",
         rewardTxt: "المكافأة",
         execBtn: "تنفيذ",
@@ -1311,6 +1357,7 @@
         rolesTitle: "🏅 Membership Roles in CARE Ecosystem",
         rolesSub: "Select your role to activate its daily mining multiplier",
         aboutTitle: "💡 About Us & The Idea",
+        btnReopenWelcome: "🕊️ Show Welcome Board",
         aboutLead: "CARE City combines real-world humanitarian action (orphan care, healthcare, education, and solidarity) with a structured 7-year token mining and economic roadmap.",
         idea1T: "Humanitarian Impact First:",
         idea1D: "Direct support across city buildings (Patients Aid, Heart & Surgery, School Tuition, University Tuition, Technical Institute, and Bot Dev) to connect interactive play with tangible values.",
@@ -1362,6 +1409,8 @@
         btnUpgrade: "⬆️ Upgrade",
         btnSelectRole: "Activate Role",
         activeRoleTxt: "Active Role ✓",
+        btnEnterCity: "🚀 Enter City",
+        btnHideWelcome: "Don't Show Again",
         costTxt: "Cost",
         rewardTxt: "Reward",
         execBtn: "Fund",
@@ -1384,6 +1433,7 @@
         tokens: 1000,
         helped: 0,
         roleId: "worker",
+        hideWelcomePopup: false,
         member: {
           name: "عضو المدينة / City Member",
           handle: "@CareAidTradeBot",
@@ -1426,6 +1476,20 @@
 
     function roleDesc(r) {
       return state.lang === "ar" ? r.descAr : r.descEn;
+    }
+
+    function openWelcomePopup(force = false) {
+      if (force || !state.hideWelcomePopup) {
+        document.getElementById("welcome-modal").classList.add("open");
+      }
+    }
+
+    function closeWelcomePopup(permanentlyHide = false) {
+      if (permanentlyHide) {
+        state.hideWelcomePopup = true;
+        saveState();
+      }
+      document.getElementById("welcome-modal").classList.remove("open");
     }
 
     function showToast(msg) {
@@ -1477,6 +1541,7 @@
         "t-roles-title": dict.rolesTitle,
         "t-roles-sub": dict.rolesSub,
         "t-about-title": dict.aboutTitle,
+        "t-btn-reopen-welcome": dict.btnReopenWelcome,
         "t-about-lead": dict.aboutLead,
         "t-idea-1-t": dict.idea1T,
         "t-idea-1-d": dict.idea1D,
@@ -1523,7 +1588,9 @@
         "t-nav-wallet": dict.navWallet,
         "t-nav-guide": dict.navGuide,
         "t-nav-logs": dict.navLogs,
-        "t-nav-admin": dict.navAdmin
+        "t-nav-admin": dict.navAdmin,
+        "t-btn-enter-city": dict.btnEnterCity,
+        "t-btn-hide-welcome": dict.btnHideWelcome
       };
 
       Object.entries(map).forEach(([id, val]) => {
@@ -1809,7 +1876,6 @@
       document.getElementById("hdr-tokens").textContent = state.tokens.toLocaleString();
       document.getElementById("hdr-role").textContent = roleName(role);
 
-      // Member inputs & profile card
       if (!document.activeElement || document.activeElement.id !== "inp-member-name") {
         document.getElementById("inp-member-name").value = state.member.name;
       }
@@ -1834,7 +1900,6 @@
         : (state.lang === "ar" ? "غير مربوط" : "Not linked");
       document.getElementById("kv-city-note").textContent = `${state.member.city} — ${state.member.note}`;
 
-      // Roles cards
       const rolesGrid = document.getElementById("roles-grid");
       rolesGrid.innerHTML = "";
       ROLES_CATALOG.forEach(r => {
@@ -1856,7 +1921,6 @@
         rolesGrid.appendChild(card);
       });
 
-      // Wallet stats
       document.getElementById("w-tokens").textContent = state.tokens.toLocaleString();
       document.getElementById("w-inbot-val").textContent = `$${(state.tokens * 0.0000018).toFixed(4)}`;
       document.getElementById("w-tier").textContent = roleName(role);
@@ -1866,7 +1930,6 @@
         document.getElementById("connected-wallet-display").textContent = `${state.walletAddress.slice(0, 8)}...${state.walletAddress.slice(-8)}`;
       }
 
-      // Buildings
       const grid = document.getElementById("buildings-grid");
       grid.innerHTML = "";
       state.buildings.forEach(b => {
@@ -1902,7 +1965,6 @@
         grid.appendChild(card);
       });
 
-      // Citizens
       const cList = document.getElementById("citizens-list");
       cList.innerHTML = "";
       let pending = 0;
@@ -1917,7 +1979,6 @@
       });
       document.getElementById("citizens-count").textContent = `${pending}`;
 
-      // Logs
       const logsEl = document.getElementById("logs-container");
       logsEl.innerHTML = "";
       state.logs.forEach(l => {
@@ -1966,6 +2027,7 @@
 
     applyI18n();
     renderAll();
+    openWelcomePopup(false);
   </script>
 </body>
 </html>
