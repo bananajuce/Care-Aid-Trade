@@ -2,6 +2,7 @@
   "project": "CARE (Care-Aid-Trade)",
   "secret_passcode": "care1515",
   "game_image": "game1.png",
+  "hide_addresses_until_tx": true,
   "target_members": 15000,
   "total_levels": 114,
   "wallets": [
@@ -14,24 +15,28 @@
   ],
   "contribution_wallets": [
     {
+      "id": "ton",
       "network": "TON (Tonkeeper / TonWallet)",
       "asset": "TON / USDT (TON)",
       "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8"
     },
     {
+      "id": "trc20",
       "network": "TRON (TRC20)",
       "asset": "USDT (TRC20)",
       "address": "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
     },
     {
-      "network": "BNB Smart Chain (BEP20)",
-      "asset": "USDT / BNB",
-      "address": "PUT_YOUR_BEP20_0x_ADDRESS_HERE"
+      "id": "erc20",
+      "network": "Ethereum (ERC20)",
+      "asset": "ETH / ERC20",
+      "address": "0xe82579d9d3abf2f7611b9d0ce6229ca31ae0c830"
     },
     {
-      "network": "Ethereum (ERC20)",
-      "asset": "USDT / ETH",
-      "address": "PUT_YOUR_ERC20_0x_ADDRESS_HERE"
+      "id": "bep20",
+      "network": "BNB Smart Chain (BEP20)",
+      "asset": "BNB / BEP20",
+      "address": "0xe82579d9d3abf2f7611b9d0ce6229ca31ae0c830"
     }
   ],
   "memberships": [
