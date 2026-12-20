@@ -35,46 +35,53 @@
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 9px 15px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      padding: 9px 14px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
+    .btn:hover { border-color: var(--emerald); }
     .btn-primary { background: linear-gradient(135deg, #059669, var(--emerald)); color: #06140f; border: none; }
     .btn-gold { background: linear-gradient(135deg, #d99b1e, var(--gold)); color: #171206; border: none; }
     .btn-secret { border-color: rgba(245, 196, 81, 0.5); color: var(--gold); background: rgba(245, 196, 81, 0.08); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
 
-    .hero { padding: 52px 0 28px; text-align: center; }
-    .hero h1 { margin: 0 0 10px; color: var(--gold); font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    .hero { padding: 48px 0 24px; text-align: center; }
+    .hero h1 { margin: 0 0 10px; color: var(--gold); font-size: clamp(1.7rem, 4vw, 2.4rem); }
     .hero p { max-width: 720px; margin: 0 auto 22px; color: #cbd5e1; }
 
-    .member-box {
-      display: none; background: var(--card); border: 1px solid rgba(245,196,81,0.45);
-      border-radius: 16px; padding: 20px; margin: 20px 0; text-align: right;
+    .member-box, .contrib-section, .game-stage, .vault {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin: 22px 0;
     }
+    .member-box { display: none; border-color: rgba(245,196,81,0.45); text-align: right; }
     .member-box.visible { display: block; }
 
-    .game-stage {
-      display: none; margin: 28px 0; padding: 24px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      text-align: center;
-    }
+    .game-stage { display: none; text-align: center; }
     .game-stage.visible { display: block; }
     .game-stage img {
       display: block; margin: 16px auto; max-width: min(100%, 640px);
       border-radius: 14px; border: 1px solid rgba(245,196,81,0.4);
     }
 
-    .vault { display: none; margin: 32px 0; padding: 24px; background: var(--card); border: 1px solid var(--emerald); border-radius: 18px; }
+    .vault { display: none; border-color: var(--emerald); }
     .vault.unlocked { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
     .tile { background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .addr-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; margin-top: 8px; font-family: monospace; font-size: 0.82rem;
+      word-break: break-all; color: #e2e8f0;
+    }
 
     .backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.8);
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.82);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 560px; background: var(--elevated);
-      border: 1px solid rgba(245,196,81,0.45); border-radius: 18px; padding: 22px;
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      background: var(--elevated); border: 1px solid rgba(245,196,81,0.45);
+      border-radius: 18px; padding: 22px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-head h3 { margin: 0; color: var(--gold); }
@@ -84,11 +91,18 @@
       padding: 12px; color: var(--text); cursor: pointer; text-align: right;
     }
     .option.selected { border-color: var(--gold); background: rgba(245,196,81,0.14); }
+    .option small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
     .input {
       width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: #fff; margin: 10px 0; font-size: 0.95rem;
+      background: var(--card); color: #fff; margin: 8px 0; font-size: 0.95rem;
     }
     .error { color: var(--danger); font-size: 0.86rem; min-height: 20px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--emerald); color: #06140f; font-weight: 800;
+      padding: 10px 18px; border-radius: 999px; display: none; z-index: 200;
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
@@ -96,7 +110,7 @@
     <div class="container nav">
       <div class="brand">CARE • Care-Aid-Trade</div>
       <div class="actions">
-        <button class="btn btn-primary" type="button" onclick="openWalletModal()">تسجيل الدخول بالمحفظة</button>
+        <button class="btn btn-primary" type="button" onclick="openWalletModal()">الربط بالمحفظة</button>
         <button class="btn" type="button" onclick="openMembershipModal('العضوية الزائرة')">العضوية الزائرة</button>
         <button class="btn btn-secret" type="button" onclick="openSecretModal()">🔒 الكود السري</button>
       </div>
@@ -106,9 +120,10 @@
   <main class="container">
     <section class="hero">
       <h1>تحية طيبة، ومرحبًا بك في CARE</h1>
-      <p>اختر محفظتك وأضف عنوانك ثم حدّد نوع عضويتك (بما فيها العضوية الزائرة) لبدء عرض المدينة.</p>
+      <p>اضغط على «الربط بالمحفظة» لاختيار محفظتك وإضافة عنوانك ثم تحديد نوع عضويتك لعرض بوابة المدينة.</p>
       <div class="actions" style="justify-content:center;">
-        <button class="btn btn-gold" type="button" onclick="openWalletModal()">اختر المحفظة وأدخل العنوان</button>
+        <button class="btn btn-gold" type="button" onclick="openWalletModal()">الربط بالمحفظة (قائمة المحافظ)</button>
+        <a class="btn" href="#contribute" style="text-decoration:none;">المساهمة في بناء المشروع</a>
       </div>
     </section>
 
@@ -128,6 +143,16 @@
       <img src="game1.png" alt="CARE Game Graphic" onerror="this.alt='ضع ملف game1.png في نفس مجلد index.html'" />
     </section>
 
+    <!-- قسم عناوين المساهمة الاختيارية في بناء المشروع -->
+    <section class="contrib-section" id="contribute">
+      <h2 style="margin:0 0 6px;color:var(--emerald);">المساهمة الاختيارية في بناء المشروع</h2>
+      <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">
+        لمن أراد دعم تطوير مشروع <strong>CARE</strong>، هذه هي عناوين المحافظ الرسمية حسب الشبكة. تأكد من اختيار الشبكة الصحيحة قبل التحويل.
+      </p>
+      <div class="grid" id="contribution-list"></div>
+    </section>
+
+    <!-- الصفحات المخفية بالكود السري -->
     <section class="vault" id="secret-vault">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <h2 style="margin:0;color:var(--emerald);">🔓 الصفحات المخفية (مفعّلة بالكود السري)</h2>
@@ -138,7 +163,7 @@
     </section>
   </main>
 
-  <!-- 1. نافذة اختيار المحفظة وإدخال العنوان -->
+  <!-- 1. نافذة سلسلة المحافظ + عناوين المساهمة السريعة -->
   <div class="backdrop" id="wallet-modal">
     <div class="modal">
       <div class="modal-head">
@@ -146,12 +171,16 @@
         <button class="btn" type="button" onclick="closeModal('wallet-modal')">إغلاق</button>
       </div>
       <div class="option-list" id="wallet-options"></div>
-      <label for="wallet-address-input" style="font-size:0.9rem;color:#cbd5e1;">عنوان المحفظة</label>
+      <label for="wallet-address-input" style="font-size:0.9rem;color:#cbd5e1;">عنوان محفظتك (لربط حسابك)</label>
       <input id="wallet-address-input" class="input" type="text" placeholder="مثال: EQ... أو 0x..." />
       <div class="error" id="wallet-error"></div>
       <button class="btn btn-primary" style="width:100%;" type="button" onclick="saveWalletAndGoMembership()">
         متابعة إلى نوع العضوية
       </button>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0 12px;" />
+      <div style="font-size:0.9rem;color:var(--gold);font-weight:700;">أو المساهمة الاختيارية في بناء المشروع:</div>
+      <div id="modal-contribution-list" style="margin-top:8px;"></div>
     </div>
   </div>
 
@@ -182,6 +211,8 @@
     </div>
   </div>
 
+  <div class="toast" id="toast">تم نسخ العنوان بنجاح</div>
+
   <script>
     let CONFIG = null;
     let selectedWallet = "Tonkeeper";
@@ -191,9 +222,18 @@
       secret_passcode: "care1515",
       game_image: "game1.png",
       wallets: [
-        { id: "tonkeeper", name: "Tonkeeper", placeholder: "EQ... أو UQ..." },
-        { id: "tonwallet", name: "TonWallet", placeholder: "EQ... أو UQ..." },
-        { id: "metamask", name: "MetaMask", placeholder: "0x..." }
+        { id: "tonkeeper", name: "Tonkeeper", network: "TON", placeholder: "EQ... أو UQ..." },
+        { id: "tonwallet", name: "TonWallet", network: "TON", placeholder: "EQ... أو UQ..." },
+        { id: "mytonwallet", name: "MyTonWallet", network: "TON", placeholder: "EQ... أو UQ..." },
+        { id: "metamask", name: "MetaMask", network: "EVM", placeholder: "0x..." },
+        { id: "trustwallet", name: "Trust Wallet", network: "Multi-Chain", placeholder: "0x... أو T..." },
+        { id: "phantom", name: "Phantom", network: "Solana", placeholder: "عنوان Solana..." }
+      ],
+      contribution_wallets: [
+        { network: "TON (Tonkeeper / TonWallet)", asset: "TON / USDT (TON)", address: "PUT_YOUR_TON_WALLET_ADDRESS_HERE" },
+        { network: "BNB Smart Chain (BEP20)", asset: "USDT / BNB", address: "PUT_YOUR_BEP20_0x_ADDRESS_HERE" },
+        { network: "Ethereum (ERC20)", asset: "USDT / ETH", address: "PUT_YOUR_ERC20_0x_ADDRESS_HERE" },
+        { network: "TRON (TRC20)", asset: "USDT (TRC20)", address: "PUT_YOUR_TRC20_T_ADDRESS_HERE" }
       ],
       memberships: [
         { name: "العضوية الزائرة", price: "$0 (تجريبي)" },
@@ -212,8 +252,54 @@
       } catch {
         CONFIG = FALLBACK_CONFIG;
       }
+      renderContributionWallets();
       renderVaultTiers();
       restoreState();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("تم نسخ العنوان بنجاح"));
+      } else {
+        const el = document.createElement("textarea");
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+        showToast("تم نسخ العنوان بنجاح");
+      }
+    }
+
+    function renderContributionWallets() {
+      const items = CONFIG.contribution_wallets || [];
+      document.getElementById("contribution-list").innerHTML = items.map(c => `
+        <div class="tile">
+          <strong style="color:var(--gold);">${c.network}</strong>
+          <div style="color:var(--emerald);font-size:0.84rem;">${c.asset}</div>
+          <div class="addr-box">
+            <span>${c.address}</span>
+            <button class="btn btn-sm" type="button" onclick="copyText('${c.address}')">نسخ</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("modal-contribution-list").innerHTML = items.map(c => `
+        <div class="addr-box" style="margin-top:6px;">
+          <div>
+            <strong style="color:var(--gold);font-family:system-ui;">${c.network}:</strong>
+            <span>${c.address}</span>
+          </div>
+          <button class="btn btn-sm" type="button" onclick="copyText('${c.address}')">نسخ</button>
+        </div>
+      `).join("");
     }
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
@@ -225,6 +311,7 @@
       list.innerHTML = CONFIG.wallets.map(w => `
         <button type="button" class="option ${w.name === selectedWallet ? "selected" : ""}" onclick="pickWallet('${w.name}')">
           <strong>${w.name}</strong>
+          <small>${w.network || ""}</small>
         </button>
       `).join("");
       const current = CONFIG.wallets.find(w => w.name === selectedWallet) || CONFIG.wallets[0];
