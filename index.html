@@ -73,6 +73,20 @@
       word-break: break-all; color: #e2e8f0;
     }
 
+    .glass-addr {
+      filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.65;
+      transition: 0.25s ease;
+    }
+    .glass-addr.revealed {
+      filter: none;
+      user-select: all;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
     .backdrop {
       position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.82);
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -143,11 +157,11 @@
       <img src="game1.png" alt="CARE Game Graphic" onerror="this.alt='ضع ملف game1.png في نفس مجلد index.html'" />
     </section>
 
-    <!-- قسم عناوين المساهمة الاختيارية في بناء المشروع -->
+    <!-- قسم عناوين المساهمة الاختيارية (إخفاء زجاجي حتى المعاملة) -->
     <section class="contrib-section" id="contribute">
       <h2 style="margin:0 0 6px;color:var(--emerald);">المساهمة الاختيارية في بناء المشروع</h2>
       <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">
-        لمن أراد دعم تطوير مشروع <strong>CARE</strong>، هذه هي عناوين المحافظ الرسمية حسب الشبكة. تأكد من اختيار الشبكة الصحيحة قبل التحويل.
+        العناوين محمية ولا تظهر إلا عند الضغط على <strong>«بدء المعاملة»</strong> وتأكيد الشبكة الصحيحة.
       </p>
       <div class="grid" id="contribution-list"></div>
     </section>
@@ -163,7 +177,7 @@
     </section>
   </main>
 
-  <!-- 1. نافذة سلسلة المحافظ + عناوين المساهمة السريعة -->
+  <!-- 1. نافذة سلسلة المحافظ + عناوين المساهمة المخفية -->
   <div class="backdrop" id="wallet-modal">
     <div class="modal">
       <div class="modal-head">
@@ -179,7 +193,7 @@
       </button>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:18px 0 12px;" />
-      <div style="font-size:0.9rem;color:var(--gold);font-weight:700;">أو المساهمة الاختيارية في بناء المشروع:</div>
+      <div style="font-size:0.9rem;color:var(--gold);font-weight:700;">أو المساهمة الاختيارية في بناء المشروع (مخفية حتى بدء المعاملة):</div>
       <div id="modal-contribution-list" style="margin-top:8px;"></div>
     </div>
   </div>
@@ -211,29 +225,31 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">تم نسخ العنوان بنجاح</div>
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
 
   <script>
     let CONFIG = null;
     let selectedWallet = "Tonkeeper";
     let selectedMembership = "العضوية الزائرة";
+    const unlockedTx = new Set();
 
     const FALLBACK_CONFIG = {
       secret_passcode: "care1515",
       game_image: "game1.png",
+      hide_addresses_until_tx: true,
       wallets: [
         { id: "tonkeeper", name: "Tonkeeper", network: "TON", placeholder: "EQ... أو UQ..." },
         { id: "tonwallet", name: "TonWallet", network: "TON", placeholder: "EQ... أو UQ..." },
         { id: "mytonwallet", name: "MyTonWallet", network: "TON", placeholder: "EQ... أو UQ..." },
-        { id: "metamask", name: "MetaMask", network: "EVM", placeholder: "0x..." },
+        { id: "metamask", name: "MetaMask", network: "EVM (ETH / BNB / USDT)", placeholder: "0x..." },
         { id: "trustwallet", name: "Trust Wallet", network: "Multi-Chain", placeholder: "0x... أو T..." },
         { id: "phantom", name: "Phantom", network: "Solana", placeholder: "عنوان Solana..." }
       ],
       contribution_wallets: [
-        { network: "TON (Tonkeeper / TonWallet)", asset: "TON / USDT (TON)", address: "PUT_YOUR_TON_WALLET_ADDRESS_HERE" },
-        { network: "BNB Smart Chain (BEP20)", asset: "USDT / BNB", address: "PUT_YOUR_BEP20_0x_ADDRESS_HERE" },
-        { network: "Ethereum (ERC20)", asset: "USDT / ETH", address: "PUT_YOUR_ERC20_0x_ADDRESS_HERE" },
-        { network: "TRON (TRC20)", asset: "USDT (TRC20)", address: "PUT_YOUR_TRC20_T_ADDRESS_HERE" }
+        { id: "ton", network: "TON (Tonkeeper / TonWallet)", asset: "TON / USDT (TON)", address: "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8" },
+        { id: "trc20", network: "TRON (TRC20)", asset: "USDT (TRC20)", address: "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE" },
+        { id: "erc20", network: "Ethereum (ERC20)", asset: "ETH / ERC20", address: "0xe82579d9d3abf2f7611b9d0ce6229ca31ae0c830" },
+        { id: "bep20", network: "BNB Smart Chain (BEP20)", asset: "BNB / BEP20", address: "0xe82579d9d3abf2f7611b9d0ce6229ca31ae0c830" }
       ],
       memberships: [
         { name: "العضوية الزائرة", price: "$0 (تجريبي)" },
@@ -280,26 +296,36 @@
 
     function renderContributionWallets() {
       const items = CONFIG.contribution_wallets || [];
-      document.getElementById("contribution-list").innerHTML = items.map(c => `
-        <div class="tile">
-          <strong style="color:var(--gold);">${c.network}</strong>
-          <div style="color:var(--emerald);font-size:0.84rem;">${c.asset}</div>
-          <div class="addr-box">
-            <span>${c.address}</span>
-            <button class="btn btn-sm" type="button" onclick="copyText('${c.address}')">نسخ</button>
+      const html = items.map((c, idx) => {
+        const key = c.id || `net_${idx}`;
+        const isOpen = unlockedTx.has(key);
+        return `
+          <div class="tile" style="margin-top:6px;">
+            <strong style="color:var(--gold);">${c.network}</strong>
+            <div style="color:var(--emerald);font-size:0.84rem;">${c.asset}</div>
+            <div class="addr-box">
+              <span class="glass-addr ${isOpen ? "revealed" : ""}">
+                ${isOpen ? c.address : "••••••••••••••••••••••••••••"}
+              </span>
+              ${
+                isOpen
+                  ? `<button class="btn btn-sm" type="button" onclick="copyText('${c.address}')">نسخ</button>`
+                  : `<button class="btn btn-sm btn-gold" type="button" onclick="startTransaction('${key}')">بدء المعاملة</button>`
+              }
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      document.getElementById("modal-contribution-list").innerHTML = items.map(c => `
-        <div class="addr-box" style="margin-top:6px;">
-          <div>
-            <strong style="color:var(--gold);font-family:system-ui;">${c.network}:</strong>
-            <span>${c.address}</span>
-          </div>
-          <button class="btn btn-sm" type="button" onclick="copyText('${c.address}')">نسخ</button>
-        </div>
-      `).join("");
+      document.getElementById("contribution-list").innerHTML = html;
+      document.getElementById("modal-contribution-list").innerHTML = html;
+    }
+
+    function startTransaction(key) {
+      if (!confirm("تأكيد بدء المعاملة؟ سيتم إظهار عنوان المحفظة لهذه الشبكة فقط.")) return;
+      unlockedTx.add(key);
+      renderContributionWallets();
+      showToast("تم فتح عنوان المعاملة");
     }
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
