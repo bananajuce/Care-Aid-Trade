@@ -3,712 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARE (Care-Aid-Trade) | المدينة الفاضلة واقتصاد العضوية والألقاب</title>
+  <title>CARE (Care-Aid-Trade) | بوابة الدخول والمدينة</title>
   <style>
     :root {
-      --bg-main: #0b0e11;
-      --bg-card: #161a1e;
-      --bg-elevated: #1e242b;
+      --bg: #0b0e11;
+      --card: #161a1e;
+      --elevated: #1e242b;
       --border: #2b3139;
-      --text-main: #eaecef;
-      --text-muted: #9ca3af;
+      --text: #eaecef;
+      --muted: #9ca3af;
       --emerald: #34d399;
-      --emerald-dark: #059669;
       --gold: #f5c451;
-      --gold-soft: rgba(245, 196, 81, 0.14);
-      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --danger: #f87171;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      background: var(--bg-main);
-      color: var(--text-main);
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       line-height: 1.7;
     }
-
-    .care-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
-    .care-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 14, 17, 0.9);
-      backdrop-filter: blur(10px);
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 14, 17, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-
-    .care-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
-    }
-
-    .care-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--gold);
-    }
-
-    .care-brand span.sub {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .care-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { font-weight: 800; color: var(--gold); font-size: 1.15rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-main);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s ease;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 9px 15px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
+    .btn-primary { background: linear-gradient(135deg, #059669, var(--emerald)); color: #06140f; border: none; }
+    .btn-gold { background: linear-gradient(135deg, #d99b1e, var(--gold)); color: #171206; border: none; }
+    .btn-secret { border-color: rgba(245, 196, 81, 0.5); color: var(--gold); background: rgba(245, 196, 81, 0.08); }
 
-    .btn:hover { border-color: var(--emerald); }
+    .hero { padding: 52px 0 28px; text-align: center; }
+    .hero h1 { margin: 0 0 10px; color: var(--gold); font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    .hero p { max-width: 720px; margin: 0 auto 22px; color: #cbd5e1; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: #06140f;
-      border: none;
+    .member-box {
+      display: none; background: var(--card); border: 1px solid rgba(245,196,81,0.45);
+      border-radius: 16px; padding: 20px; margin: 20px 0; text-align: right;
     }
+    .member-box.visible { display: block; }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #d99b1e, var(--gold));
-      color: #171206;
-      border: none;
-    }
-
-    /* Hero & Active Visit Banner */
-    .care-hero {
-      padding: 56px 0 36px;
+    .game-stage {
+      display: none; margin: 28px 0; padding: 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       text-align: center;
     }
-
-    .care-badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--emerald);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .game-stage.visible { display: block; }
+    .game-stage img {
+      display: block; margin: 16px auto; max-width: min(100%, 640px);
+      border-radius: 14px; border: 1px solid rgba(245,196,81,0.4);
     }
 
-    .care-hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      color: var(--gold);
+    .vault { display: none; margin: 32px 0; padding: 24px; background: var(--card); border: 1px solid var(--emerald); border-radius: 18px; }
+    .vault.unlocked { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+    .tile { background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+
+    .backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-
-    .care-hero p {
-      max-width: 780px;
-      margin: 0 auto 24px;
-      color: #cbd5e1;
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; background: var(--elevated);
+      border: 1px solid rgba(245,196,81,0.45); border-radius: 18px; padding: 22px;
     }
-
-    .visit-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.08), rgba(245, 196, 81, 0.08));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
-      margin-top: 24px;
-      text-align: right;
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; color: var(--gold); }
+    .option-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+    .option {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; color: var(--text); cursor: pointer; text-align: right;
     }
-
-    .visit-meta strong { color: var(--gold); }
-    .visit-meta small { display: block; color: var(--text-muted); }
-
-    /* Sections */
-    .care-section {
-      padding: 52px 0;
+    .option.selected { border-color: var(--gold); background: rgba(245,196,81,0.14); }
+    .input {
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: #fff; margin: 10px 0; font-size: 0.95rem;
     }
-
-    .care-section-header {
-      text-align: center;
-      max-width: 780px;
-      margin: 0 auto 32px;
-    }
-
-    .care-section-header h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      color: var(--gold);
-    }
-
-    .care-counters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .care-counter-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .care-counter-label {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .care-counter-value {
-      font-size: 1.5rem;
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .care-tiers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .care-tier-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .care-tier-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--emerald);
-    }
-
-    .care-tier-card.featured {
-      border-color: rgba(52, 211, 153, 0.7);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--bg-card));
-    }
-
-    .care-tier-card.gold {
-      border-color: rgba(245, 196, 81, 0.85);
-      background: linear-gradient(180deg, rgba(245, 196, 81, 0.12), var(--bg-card));
-    }
-
-    .care-tier-card.active-tier {
-      outline: 2px solid var(--gold);
-    }
-
-    .care-tier-top h3 { margin: 0; font-size: 1.1rem; color: #fff; }
-    .care-tier-en { font-size: 0.8rem; color: var(--text-muted); }
-    .care-tier-price { font-size: 1.85rem; font-weight: 800; color: var(--emerald); }
-    .care-tier-card.gold .care-tier-price { color: var(--gold); }
-
-    .care-tier-list {
-      margin: 0;
-      padding-right: 18px;
-      color: #d1d5db;
-      font-size: 0.9rem;
-      flex: 1;
-    }
-
-    .care-tier-share {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    /* City Tour Preview */
-    .city-zones-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .city-zone-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .city-zone-card h3 {
-      margin: 0 0 8px;
-      color: var(--emerald);
-      font-size: 1.05rem;
-    }
-
-    .city-zone-card .zone-status {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-
-    .care-integrity-note {
-      margin-top: 24px;
-      padding: 16px 20px;
-      background: rgba(245, 196, 81, 0.08);
-      border-right: 4px solid var(--gold);
-      border-radius: 10px;
-      color: #e5e7eb;
-    }
-
-    /* Modal (Popup) */
-    .care-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .care-modal-backdrop.open { display: flex; }
-
-    .care-modal {
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .care-modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .care-modal-head h3 { margin: 0; color: var(--gold); font-size: 1.35rem; }
-    .care-modal-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 0.92rem; }
-
-    .modal-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin: 18px 0;
-    }
-
-    .modal-option {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      text-align: right;
-      transition: 0.2s ease;
-    }
-
-    .modal-option:hover { border-color: var(--emerald); }
-
-    .modal-option.selected {
-      border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(245, 196, 81, 0.14), var(--bg-card));
-    }
-
-    .modal-option .price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--emerald);
-    }
-
-    .modal-option .title { font-weight: 700; color: #fff; margin-top: 4px; }
-    .modal-option .desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
-
-    .care-footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .error { color: var(--danger); font-size: 0.86rem; min-height: 20px; }
   </style>
 </head>
 <body>
-  <header class="care-header">
-    <div class="care-container care-nav">
-      <div class="care-brand">
-        <span>CARE</span>
-        <span class="sub">Care-Aid-Trade • المدينة الفاضلة</span>
-      </div>
-      <div class="care-actions">
-        <button class="btn" type="button" onclick="openMembershipModal()">تحديد / تغيير العضوية</button>
-        <button class="btn btn-primary" type="button" onclick="startCityVisit()">ابدأ زيارة المدينة</button>
+  <header>
+    <div class="container nav">
+      <div class="brand">CARE • Care-Aid-Trade</div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="openWalletModal()">تسجيل الدخول بالمحفظة</button>
+        <button class="btn" type="button" onclick="openMembershipModal('العضوية الزائرة')">العضوية الزائرة</button>
+        <button class="btn btn-secret" type="button" onclick="openSecretModal()">🔒 الكود السري</button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="care-hero">
-      <div class="care-container">
-        <span class="care-badge">114 مستوى • 114 سلوكًا • تبادل أدوار</span>
-        <h1>المدينة الفاضلة — رحلة الارتقاء إلى لقب «الفاضل»</h1>
-        <p>
-          منظومة <strong>CARE</strong> تجمع بين البوت، اللعبة، منصة توقع العملات، وعداد المشاركين،
-          حيث تبدأ زيارتك للمدينة وفق نوع عضويتك المختار وتتصاعد عبر 114 موقفًا إنسانيًا.
-        </p>
-
-        <div class="visit-status-bar" id="visit-status-bar">
-          <div class="visit-meta">
-            <strong id="active-tier-label">لم يتم تحديد العضوية بعد</strong>
-            <small id="active-tour-summary">اختر باقتك من القائمة المنبثقة لتخصيص نقطة انطلاق زيارتك ومضاعف الـ XP.</small>
-          </div>
-          <div class="care-actions">
-            <button class="btn btn-gold" type="button" onclick="openMembershipModal()">اختر نوع العضوية</button>
-          </div>
-        </div>
+  <main class="container">
+    <section class="hero">
+      <h1>تحية طيبة، ومرحبًا بك في CARE</h1>
+      <p>اختر محفظتك وأضف عنوانك ثم حدّد نوع عضويتك (بما فيها العضوية الزائرة) لبدء عرض المدينة.</p>
+      <div class="actions" style="justify-content:center;">
+        <button class="btn btn-gold" type="button" onclick="openWalletModal()">اختر المحفظة وأدخل العنوان</button>
       </div>
     </section>
 
-    <!-- محطات زيارة المدينة المخصصة -->
-    <section class="care-section" id="city-tour">
-      <div class="care-container">
-        <div class="care-section-header">
-          <h2>مسار زيارة المدينة حسب عضويتك</h2>
-          <p>تتكيّف بوابات الدخول والمهام المفتوحة تلقائيًا بمجرد تأكيد اختيارك من القائمة المنبثقة.</p>
+    <section class="member-box" id="member-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong id="member-greeting" style="color:var(--gold);font-size:1.15rem;"></strong>
+          <div id="member-details" style="color:#cbd5e1;font-size:0.9rem;"></div>
         </div>
-        <div class="city-zones-grid" id="city-zones-grid"></div>
+        <button class="btn" type="button" onclick="openMembershipModal()">تغيير العضوية</button>
       </div>
     </section>
 
-    <!-- قسم اقتصاد العضوية والألقاب -->
-    <section id="membership-titles" class="care-section">
-      <div class="care-container">
-        <div class="care-section-header">
-          <span class="care-badge">اقتصاد العضوية والألقاب</span>
-          <h2>اختر مرتبة رعايتك.. وارتقِ إلى لقب «الفاضل»</h2>
-          <p>
-            باقات عضوية شفافة تبدأ من <strong>$35</strong> حتى <strong>$2,000+</strong> لـ
-            <strong>15,000 عضو حقيقي</strong>، تموّل بناء المدينة والأثر الطبي والتعليمي،
-            بينما يبقى لقب <strong>«الفاضل»</strong> استحقاقًا حصريًا لمن يُتم الـ
-            <strong>114 مستوى</strong> ويصون الأمان والنزاهة.
-          </p>
-        </div>
+    <section class="game-stage" id="game-stage">
+      <h2 style="margin:0;color:var(--gold);">بوابة المدينة — CARE</h2>
+      <p id="game-stage-caption" style="margin:6px 0 0;color:#cbd5e1;"></p>
+      <img src="game1.png" alt="CARE Game Graphic" onerror="this.alt='ضع ملف game1.png في نفس مجلد index.html'" />
+    </section>
 
-        <div class="care-counters-grid">
-          <div class="care-counter-card">
-            <span class="care-counter-label">الأعضاء الموثّقون</span>
-            <strong class="care-counter-value" id="care-verified-members">0 / 15,000</strong>
-          </div>
-          <div class="care-counter-card">
-            <span class="care-counter-label">إجمالي الأثر المخصّص</span>
-            <strong class="care-counter-value" id="care-total-aid">$0</strong>
-          </div>
-          <div class="care-counter-card">
-            <span class="care-counter-label">أصحاب لقب الفاضل</span>
-            <strong class="care-counter-value" id="care-virtuous-count">0</strong>
-          </div>
-        </div>
-
-        <div class="care-tiers-grid" id="tiers-grid">
-          <article class="care-tier-card" data-tier="supporter">
-            <div class="care-tier-top">
-              <h3>مؤسِّس / داعم</h3>
-              <span class="care-tier-en">Supporter</span>
-            </div>
-            <div class="care-tier-price">$35</div>
-            <ul class="care-tier-list">
-              <li>تفعيل كامل للمستويات الـ 114</li>
-              <li>شارة رسمية في الملف الشخصي</li>
-              <li>دخول جولات توقع العملات</li>
-            </ul>
-            <span class="care-tier-share">النسبة المستهدفة: ~70% (10,500 عضو)</span>
-          </article>
-
-          <article class="care-tier-card" data-tier="builder">
-            <div class="care-tier-top">
-              <h3>باني</h3>
-              <span class="care-tier-en">Builder</span>
-            </div>
-            <div class="care-tier-price">$100</div>
-            <ul class="care-tier-list">
-              <li>كل مزايا باقة داعم</li>
-              <li>أدوات تسريع بناء المدينة</li>
-              <li>تصويت مبدئي على أولوية المبادرات</li>
-            </ul>
-            <span class="care-tier-share">النسبة المستهدفة: ~18% (2,700 عضو)</span>
-          </article>
-
-          <article class="care-tier-card featured" data-tier="patron">
-            <div class="care-tier-top">
-              <h3>راعٍ</h3>
-              <span class="care-tier-en">Patron</span>
-            </div>
-            <div class="care-tier-price">$500</div>
-            <ul class="care-tier-list">
-              <li>كل مزايا باقة باني</li>
-              <li>شارة «راعي الأثر»</li>
-              <li>تقارير ربع سنوية للأثر الطبي والتعليمي</li>
-              <li>أولوية في المواسم</li>
-            </ul>
-            <span class="care-tier-share">النسبة المستهدفة: ~8% (1,200 عضو)</span>
-          </article>
-
-          <article class="care-tier-card" data-tier="ambassador">
-            <div class="care-tier-top">
-              <h3>حكيم / سفير</h3>
-              <span class="care-tier-en">Ambassador</span>
-            </div>
-            <div class="care-tier-price">$1,000</div>
-            <ul class="care-tier-list">
-              <li>كل مزايا باقة راعٍ</li>
-              <li>اقتراح سيناريوهات مجتمعية جديدة</li>
-              <li>تسمية معلم داخل المدينة الفاضلة</li>
-            </ul>
-            <span class="care-tier-share">النسبة المستهدفة: ~3% (450 عضو)</span>
-          </article>
-
-          <article class="care-tier-card gold" data-tier="grand_patron">
-            <div class="care-tier-top">
-              <h3>وليّ الأثر / راعٍ استراتيجي</h3>
-              <span class="care-tier-en">Grand Patron</span>
-            </div>
-            <div class="care-tier-price">$2,000+</div>
-            <ul class="care-tier-list">
-              <li>كل مزايا باقة سفير</li>
-              <li>مقعد في المجلس الاستشاري للمشروع</li>
-              <li>تخصيص أثر موثّق باسمه في حملات CARE</li>
-            </ul>
-            <span class="care-tier-share">النسبة المستهدفة: ~1% (150 عضو)</span>
-          </article>
-        </div>
-
-        <p class="care-integrity-note">
-          <strong>توازن «المال × السلوك»:</strong> الاشتراك يرفع <em>مرتبة الرعاية</em> ويموّل المدينة والأثر الحقيقي،
-          بينما يبقى لقب <strong>«الفاضل»</strong> مرتبطًا بإتمام الـ <strong>114 مستوى</strong> وتبادل الأدوار
-          والالتزام بقواعد الأمان والنزاهة.
-        </p>
+    <section class="vault" id="secret-vault">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h2 style="margin:0;color:var(--emerald);">🔓 الصفحات المخفية (مفعّلة بالكود السري)</h2>
+        <button class="btn" type="button" onclick="lockVault()">إخفاء</button>
       </div>
+      <p style="color:#cbd5e1;">فكرة المشروع الكاملة: المدينة الفاضلة (114 مستوى، تبادل الأدوار، واقتصاد العضوية $35 – $2,000+ لـ 15,000 عضو).</p>
+      <div class="grid" id="vault-tiers"></div>
     </section>
   </main>
 
-  <footer class="care-footer">
-    <div class="care-container">
-      CARE (Care-Aid-Trade) • @Egyptcoiner • @warriorchat • تصميم : ahmed begad
+  <!-- 1. نافذة اختيار المحفظة وإدخال العنوان -->
+  <div class="backdrop" id="wallet-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>اختر محفظتك وأضف العنوان</h3>
+        <button class="btn" type="button" onclick="closeModal('wallet-modal')">إغلاق</button>
+      </div>
+      <div class="option-list" id="wallet-options"></div>
+      <label for="wallet-address-input" style="font-size:0.9rem;color:#cbd5e1;">عنوان المحفظة</label>
+      <input id="wallet-address-input" class="input" type="text" placeholder="مثال: EQ... أو 0x..." />
+      <div class="error" id="wallet-error"></div>
+      <button class="btn btn-primary" style="width:100%;" type="button" onclick="saveWalletAndGoMembership()">
+        متابعة إلى نوع العضوية
+      </button>
     </div>
-  </footer>
+  </div>
 
-  <!-- القائمة المنبثقة لتحديد نوع العضوية وبدء زيارة المدينة -->
-  <div class="care-modal-backdrop" id="membership-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="care-modal">
-      <div class="care-modal-head">
-        <div>
-          <h3 id="modal-title">اختر نوع عضويتك لبدء زيارة المدينة الفاضلة</h3>
-          <p>سيتم ضبط نقطة البداية، مضاعف الخبرة (XP)، والمعالم المتاحة وفق اختيارك.</p>
-        </div>
-        <button class="btn" type="button" onclick="closeMembershipModal()">إغلاق</button>
+  <!-- 2. نافذة اختيار نوع العضوية -->
+  <div class="backdrop" id="membership-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>اختر نوع العضوية</h3>
+        <button class="btn" type="button" onclick="closeModal('membership-modal')">إغلاق</button>
       </div>
+      <div class="option-list" id="membership-options"></div>
+      <button class="btn btn-gold" style="width:100%;" type="button" onclick="confirmMembershipAndShowGame()">
+        تأكيد وعرض المدينة (game1.png)
+      </button>
+    </div>
+  </div>
 
-      <div class="modal-options" id="modal-options"></div>
-
-      <div class="care-actions" style="justify-content: flex-end;">
-        <button class="btn" type="button" onclick="closeMembershipModal()">لاحقًا</button>
-        <button class="btn btn-primary" type="button" id="confirm-visit-btn" onclick="confirmMembershipAndVisit()">
-          تأكيد وبدء زيارة المدينة
-        </button>
+  <!-- 3. نافذة الكود السري -->
+  <div class="backdrop" id="secret-modal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>🔒 إدخال الكود السري</h3>
+        <button class="btn" type="button" onclick="closeModal('secret-modal')">إغلاق</button>
       </div>
+      <input id="secret-input" class="input" type="password" placeholder="أدخل الكود السري" style="text-align:center;letter-spacing:2px;" />
+      <div class="error" id="secret-error"></div>
+      <button class="btn btn-secret" style="width:100%;" type="button" onclick="verifySecret()">فتح الصفحات المخفية</button>
     </div>
   </div>
 
   <script>
-    const CARE_TIERS = [
-      {
-        id: "supporter",
-        name: "مؤسِّس / داعم (Supporter)",
-        price: 35,
-        priceLabel: "$35",
-        xpBoost: "1.0x XP",
-        startZone: "بوابة العتبة والوعي (المستوى 1)",
-        perks: "تفعيل 114 مستوى + جولات توقع العملات",
-        unlockedZones: ["العتبة والوعي", "ساحة التوقعات"]
-      },
-      {
-        id: "builder",
-        name: "باني (Builder)",
-        price: 100,
-        priceLabel: "$100",
-        xpBoost: "1.15x XP",
-        startZone: "حي الإعمار والورش (المستوى 1)",
-        perks: "تسريع البناء + تصويت مبدئي على المبادرات",
-        unlockedZones: ["العتبة والوعي", "ساحة التوقعات", "حي الإعمار والورش"]
-      },
-      {
-        id: "patron",
-        name: "راعٍ (Patron)",
-        price: 500,
-        priceLabel: "$500",
-        xpBoost: "1.3x XP",
-        startZone: "المركز الطبي والتعليمي (المستوى 1)",
-        perks: "شارة راعي الأثر + تقارير ربع سنوية",
-        unlockedZones: ["العتبة والوعي", "ساحة التوقعات", "حي الإعمار والورش", "المركز الطبي والتعليمي"]
-      },
-      {
-        id: "ambassador",
-        name: "حكيم / سفير (Ambassador)",
-        price: 1000,
-        priceLabel: "$1,000",
-        xpBoost: "1.5x XP",
-        startZone: "رواق الحكمة وتسمية المعالم",
-        perks: "اقتراح سيناريوهات + تسمية معلم في المدينة",
-        unlockedZones: ["العتبة والوعي", "ساحة التوقعات", "حي الإعمار والورش", "المركز الطبي والتعليمي", "رواق الحكمة"]
-      },
-      {
-        id: "grand_patron",
-        name: "وليّ الأثر / راعٍ استراتيجي (Grand Patron)",
-        price: 2000,
-        priceLabel: "$2,000+",
-        xpBoost: "1.75x XP",
-        startZone: "المجلس الاستشاري وتخصيص الأثر",
-        perks: "مقعد استشاري + أثر موثّق باسمك في CARE",
-        unlockedZones: ["العتبة والوعي", "ساحة التوقعات", "حي الإعمار والورش", "المركز الطبي والتعليمي", "رواق الحكمة", "المجلس الاستشاري"]
+    let CONFIG = null;
+    let selectedWallet = "Tonkeeper";
+    let selectedMembership = "العضوية الزائرة";
+
+    const FALLBACK_CONFIG = {
+      secret_passcode: "care1515",
+      game_image: "game1.png",
+      wallets: [
+        { id: "tonkeeper", name: "Tonkeeper", placeholder: "EQ... أو UQ..." },
+        { id: "tonwallet", name: "TonWallet", placeholder: "EQ... أو UQ..." },
+        { id: "metamask", name: "MetaMask", placeholder: "0x..." }
+      ],
+      memberships: [
+        { name: "العضوية الزائرة", price: "$0 (تجريبي)" },
+        { name: "مؤسِّس / داعم", price: "$35" },
+        { name: "باني", price: "$100" },
+        { name: "راعٍ", price: "$500" },
+        { name: "حكيم / سفير", price: "$1,000" },
+        { name: "وليّ الأثر", price: "$2,000+" }
+      ]
+    };
+
+    async function loadConfig() {
+      try {
+        const res = await fetch("care_config.json", { cache: "no-store" });
+        CONFIG = res.ok ? await res.json() : FALLBACK_CONFIG;
+      } catch {
+        CONFIG = FALLBACK_CONFIG;
       }
-    ];
+      renderVaultTiers();
+      restoreState();
+    }
 
-    const CITY_ZONES = [
-      { title: "العتبة والوعي", desc: "بداية رحلة الـ 114 مستوى، كشف التصيّد، والتحية الآمنة." },
-      { title: "ساحة التوقعات", desc: "جولات توقع العملات بنظام نقاط ومواسم شفافة." },
-      { title: "حي الإعمار والورش", desc: "بناء وترقية المنشآت وتبادل أدوار المهندس والعامل." },
-      { title: "المركز الطبي والتعليمي", desc: "متابعة أثر العمليات الطبية والمنح التعليمية." },
-      { title: "رواق الحكمة", desc: "مراجعة السيناريوهات الإنسانية وتسمية المعالم." },
-      { title: "المجلس الاستشاري", desc: "حوكمة الأثر الاستراتيجي وتخصيص الحملات." }
-    ];
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-    let selectedTierId = localStorage.getItem("care_selected_tier") || "supporter";
-    let visitStarted = localStorage.getItem("care_visit_started") === "true";
-
-    function renderModalOptions() {
-      const container = document.getElementById("modal-options");
-      container.innerHTML = CARE_TIERS.map((tier) => `
-        <button
-          type="button"
-          class="modal-option ${tier.id === selectedTierId ? "selected" : ""}"
-          onclick="selectTier('${tier.id}')"
-        >
-          <div class="price">${tier.priceLabel}</div>
-          <div class="title">${tier.name}</div>
-          <div class="desc">${tier.xpBoost} • ${tier.startZone}</div>
+    function openWalletModal() {
+      document.getElementById("wallet-error").textContent = "";
+      const list = document.getElementById("wallet-options");
+      list.innerHTML = CONFIG.wallets.map(w => `
+        <button type="button" class="option ${w.name === selectedWallet ? "selected" : ""}" onclick="pickWallet('${w.name}')">
+          <strong>${w.name}</strong>
         </button>
+      `).join("");
+      const current = CONFIG.wallets.find(w => w.name === selectedWallet) || CONFIG.wallets[0];
+      document.getElementById("wallet-address-input").placeholder = current.placeholder;
+      document.getElementById("wallet-address-input").value = localStorage.getItem("care_wallet_addr") || "";
+      openModal("wallet-modal");
+    }
+
+    function pickWallet(name) {
+      selectedWallet = name;
+      openWalletModal();
+    }
+
+    function saveWalletAndGoMembership() {
+      const addr = document.getElementById("wallet-address-input").value.trim();
+      if (addr.length < 6) {
+        document.getElementById("wallet-error").textContent = "يرجى إدخال عنوان محفظة صحيح.";
+        return;
+      }
+      localStorage.setItem("care_wallet_name", selectedWallet);
+      localStorage.setItem("care_wallet_addr", addr);
+      closeModal("wallet-modal");
+      openMembershipModal();
+    }
+
+    function openMembershipModal(presetName) {
+      if (presetName) selectedMembership = presetName;
+      const list = document.getElementById("membership-options");
+      list.innerHTML = CONFIG.memberships.map(m => `
+        <button type="button" class="option ${m.name === selectedMembership ? "selected" : ""}" onclick="pickMembership('${m.name}')">
+          <strong>${m.name}</strong>
+          <div style="color:#34d399;font-size:0.85rem;">${m.price}</div>
+        </button>
+      `).join("");
+      openModal("membership-modal");
+    }
+
+    function pickMembership(name) {
+      selectedMembership = name;
+      openMembershipModal(name);
+    }
+
+    function confirmMembershipAndShowGame() {
+      localStorage.setItem("care_membership", selectedMembership);
+      closeModal("membership-modal");
+      restoreState();
+      document.getElementById("game-stage").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function restoreState() {
+      const wallet = localStorage.getItem("care_wallet_name");
+      const addr = localStorage.getItem("care_wallet_addr");
+      const mem = localStorage.getItem("care_membership") || selectedMembership;
+
+      if (wallet || addr || localStorage.getItem("care_membership")) {
+        document.getElementById("member-box").classList.add("visible");
+        document.getElementById("member-greeting").textContent = `أهلًا بك — العضوية: ${mem}`;
+        document.getElementById("member-details").textContent =
+          wallet && addr ? `المحفظة: ${wallet} | العنوان: ${addr}` : "وضع الزائر بدون محفظة مربوطة";
+
+        const stage = document.getElementById("game-stage");
+        stage.classList.add("visible");
+        stage.querySelector("img").src = CONFIG.game_image || "game1.png";
+        document.getElementById("game-stage-caption").textContent = `عرض المدينة لـ (${mem})`;
+      }
+
+      if (sessionStorage.getItem("care_vault_open") === "true") {
+        document.getElementById("secret-vault").classList.add("unlocked");
+      }
+    }
+
+    function openSecretModal() {
+      document.getElementById("secret-error").textContent = "";
+      document.getElementById("secret-input").value = "";
+      openModal("secret-modal");
+    }
+
+    function verifySecret() {
+      const code = document.getElementById("secret-input").value.trim();
+      if (code === CONFIG.secret_passcode) {
+        sessionStorage.setItem("care_vault_open", "true");
+        document.getElementById("secret-vault").classList.add("unlocked");
+        closeModal("secret-modal");
+      } else {
+        document.getElementById("secret-error").textContent = "الكود السري غير صحيح.";
+      }
+    }
+
+    function lockVault() {
+      sessionStorage.removeItem("care_vault_open");
+      document.getElementById("secret-vault").classList.remove("unlocked");
+    }
+
+    function renderVaultTiers() {
+      document.getElementById("vault-tiers").innerHTML = CONFIG.memberships.map(m => `
+        <div class="tile">
+          <strong style="color:var(--gold);">${m.name}</strong>
+          <div style="color:var(--emerald);">${m.price}</div>
+        </div>
       `).join("");
     }
 
-    function selectTier(id) {
-      selectedTierId = id;
-      renderModalOptions();
-    }
-
-    function openMembershipModal() {
-      renderModalOptions();
-      document.getElementById("membership-modal").classList.add("open");
-    }
-
-    function closeMembershipModal() {
-      document.getElementById("membership-modal").classList.remove("open");
-    }
-
-    function confirmMembershipAndVisit() {
-      localStorage.setItem("care_selected_tier", selectedTierId);
-      localStorage.setItem("care_visit_started", "true");
-      visitStarted = true;
-      closeMembershipModal();
-      updateUI();
-      document.getElementById("city-tour").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function startCityVisit() {
-      if (!localStorage.getItem("care_selected_tier")) {
-        openMembershipModal();
-        return;
-      }
-      visitStarted = true;
-      localStorage.setItem("care_visit_started", "true");
-      updateUI();
-      document.getElementById("city-tour").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function updateUI() {
-      const tier = CARE_TIERS.find((t) => t.id === selectedTierId) || CARE_TIERS[0];
-
-      document.querySelectorAll(".care-tier-card").forEach((card) => {
-        card.classList.toggle("active-tier", card.dataset.tier === tier.id);
-      });
-
-      const statusLabel = document.getElementById("active-tier-label");
-      const statusSummary = document.getElementById("active-tour-summary");
-
-      if (visitStarted) {
-        statusLabel.textContent = `الزيارة نشطة — العضوية: ${tier.name} (${tier.priceLabel})`;
-        statusSummary.textContent = `نقطة الانطلاق: ${tier.startZone} | المضاعف: ${tier.xpBoost} | ${tier.perks}`;
-      } else {
-        statusLabel.textContent = `العضوية المحددة: ${tier.name} (${tier.priceLabel})`;
-        statusSummary.textContent = `اضغط «ابدأ زيارة المدينة» للانطلاق من ${tier.startZone}.`;
-      }
-
-      const zonesGrid = document.getElementById("city-zones-grid");
-      zonesGrid.innerHTML = CITY_ZONES.map((zone) => {
-        const unlocked = tier.unlockedZones.includes(zone.title);
-        return `
-          <div class="city-zone-card">
-            <h3>${zone.title}</h3>
-            <p style="margin:0;color:#cbd5e1;font-size:0.92rem;">${zone.desc}</p>
-            <span class="zone-status">${unlocked ? "متاح في زيارتك" : "يُفتح بترقية الرعاية"}</span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // إظهار القائمة المنبثقة تلقائيًا عند أول زيارة
-    window.addEventListener("DOMContentLoaded", () => {
-      updateUI();
-      if (!visitStarted) {
-        setTimeout(openMembershipModal, 350);
-      }
-    });
+    window.addEventListener("DOMContentLoaded", loadConfig);
   </script>
 </body>
 </html>
