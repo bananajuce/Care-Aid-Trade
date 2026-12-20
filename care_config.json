@@ -5,9 +5,34 @@
   "target_members": 15000,
   "total_levels": 114,
   "wallets": [
-    { "id": "tonkeeper", "name": "Tonkeeper", "placeholder": "EQ... أو UQ..." },
-    { "id": "tonwallet", "name": "TonWallet", "placeholder": "EQ... أو UQ..." },
-    { "id": "metamask", "name": "MetaMask", "placeholder": "0x..." }
+    { "id": "tonkeeper", "name": "Tonkeeper", "network": "TON", "placeholder": "EQ... أو UQ..." },
+    { "id": "tonwallet", "name": "TonWallet", "network": "TON", "placeholder": "EQ... أو UQ..." },
+    { "id": "mytonwallet", "name": "MyTonWallet", "network": "TON", "placeholder": "EQ... أو UQ..." },
+    { "id": "metamask", "name": "MetaMask", "network": "EVM (ETH / BNB / USDT)", "placeholder": "0x..." },
+    { "id": "trustwallet", "name": "Trust Wallet", "network": "Multi-Chain", "placeholder": "0x... أو T..." },
+    { "id": "phantom", "name": "Phantom", "network": "Solana", "placeholder": "عنوان Solana..." }
+  ],
+  "contribution_wallets": [
+    {
+      "network": "TON (Tonkeeper / TonWallet)",
+      "asset": "TON / USDT (TON)",
+      "address": "PUT_YOUR_TON_WALLET_ADDRESS_HERE"
+    },
+    {
+      "network": "BNB Smart Chain (BEP20)",
+      "asset": "USDT / BNB",
+      "address": "PUT_YOUR_BEP20_0x_ADDRESS_HERE"
+    },
+    {
+      "network": "Ethereum (ERC20)",
+      "asset": "USDT / ETH",
+      "address": "PUT_YOUR_ERC20_0x_ADDRESS_HERE"
+    },
+    {
+      "network": "TRON (TRC20)",
+      "asset": "USDT (TRC20)",
+      "address": "PUT_YOUR_TRC20_T_ADDRESS_HERE"
+    }
   ],
   "memberships": [
     { "id": "visitor", "name": "العضوية الزائرة", "price": "$0 (تجريبي)", "xp_multiplier": 0.5 },
