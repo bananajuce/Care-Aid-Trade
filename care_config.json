@@ -16,7 +16,12 @@
     {
       "network": "TON (Tonkeeper / TonWallet)",
       "asset": "TON / USDT (TON)",
-      "address": "PUT_YOUR_TON_WALLET_ADDRESS_HERE"
+      "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8"
+    },
+    {
+      "network": "TRON (TRC20)",
+      "asset": "USDT (TRC20)",
+      "address": "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
     },
     {
       "network": "BNB Smart Chain (BEP20)",
@@ -27,11 +32,6 @@
       "network": "Ethereum (ERC20)",
       "asset": "USDT / ETH",
       "address": "PUT_YOUR_ERC20_0x_ADDRESS_HERE"
-    },
-    {
-      "network": "TRON (TRC20)",
-      "asset": "USDT (TRC20)",
-      "address": "PUT_YOUR_TRC20_T_ADDRESS_HERE"
     }
   ],
   "memberships": [
