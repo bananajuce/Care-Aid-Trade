@@ -1,0 +1,314 @@
+{
+  "project": {
+    "name": "CARE",
+    "full_name": "Care-Aid-Trade",
+    "concept": "المدينة الفاضلة (Utopian City)",
+    "website": "https://bananajuce.github.io/Care-Aid-Trade/",
+    "community": {
+      "telegram_channel": "@Egyptcoiner",
+      "telegram_chat": "@warriorchat",
+      "designer": "Ahmed Begad"
+    },
+    "total_levels": 114,
+    "ultimate_title": "الفاضل (The Virtuous)",
+    "target_verified_members": 15000,
+    "estimated_total_revenue_usd": 1987500,
+    "integrity_rule": "الاشتراك يرفع مرتبة الرعاية ويموّل المدينة والأثر الحقيقي، بينما يبقى لقب الفاضل مرتبطًا بإتمام الـ 114 مستوى وتبادل الأدوار والالتزام بقواعد الأمان والنزاهة."
+  },
+  "counters": {
+    "verified_members": 0,
+    "target_members": 15000,
+    "total_aid_usd": 0,
+    "virtuous_count": 0
+  },
+  "membership_tiers": [
+    {
+      "id": "supporter",
+      "name_ar": "مؤسِّس / داعم",
+      "name_en": "Supporter",
+      "price_usd": 35,
+      "price_label": "$35",
+      "xp_boost": 1.0,
+      "xp_boost_label": "1.0x XP",
+      "target_share_percent": 70,
+      "target_members": 10500,
+      "estimated_total_usd": 367500,
+      "start_zone": "بوابة العتبة والوعي (المستوى 1)",
+      "perks": [
+        "تفعيل كامل للمستويات الـ 114",
+        "شارة رسمية في الملف الشخصي",
+        "دخول جولات توقع العملات"
+      ],
+      "unlocked_zones": [
+        "العتبة والوعي",
+        "ساحة التوقعات"
+      ]
+    },
+    {
+      "id": "builder",
+      "name_ar": "باني",
+      "name_en": "Builder",
+      "price_usd": 100,
+      "price_label": "$100",
+      "xp_boost": 1.15,
+      "xp_boost_label": "1.15x XP",
+      "target_share_percent": 18,
+      "target_members": 2700,
+      "estimated_total_usd": 270000,
+      "start_zone": "حي الإعمار والورش (المستوى 1)",
+      "perks": [
+        "كل مزايا باقة داعم",
+        "أدوات تسريع بناء المدينة",
+        "تصويت مبدئي على أولوية المبادرات المحلية"
+      ],
+      "unlocked_zones": [
+        "العتبة والوعي",
+        "ساحة التوقعات",
+        "حي الإعمار والورش"
+      ]
+    },
+    {
+      "id": "patron",
+      "name_ar": "راعٍ",
+      "name_en": "Patron",
+      "price_usd": 500,
+      "price_label": "$500",
+      "xp_boost": 1.3,
+      "xp_boost_label": "1.3x XP",
+      "target_share_percent": 8,
+      "target_members": 1200,
+      "estimated_total_usd": 600000,
+      "start_zone": "المركز الطبي والتعليمي (المستوى 1)",
+      "perks": [
+        "كل مزايا باقة باني",
+        "شارة راعي الأثر",
+        "تقارير ربع سنوية مفصلة للأثر الطبي والتعليمي",
+        "أولوية في المواسم"
+      ],
+      "unlocked_zones": [
+        "العتبة والوعي",
+        "ساحة التوقعات",
+        "حي الإعمار والورش",
+        "المركز الطبي والتعليمي"
+      ]
+    },
+    {
+      "id": "ambassador",
+      "name_ar": "حكيم / سفير",
+      "name_en": "Ambassador",
+      "price_usd": 1000,
+      "price_label": "$1,000",
+      "xp_boost": 1.5,
+      "xp_boost_label": "1.5x XP",
+      "target_share_percent": 3,
+      "target_members": 450,
+      "estimated_total_usd": 450000,
+      "start_zone": "رواق الحكمة وتسمية المعالم",
+      "perks": [
+        "كل مزايا باقة راعٍ",
+        "إمكانية اقتراح سيناريوهات مجتمعية جديدة",
+        "تسمية معلم داخل المدينة الفاضلة"
+      ],
+      "unlocked_zones": [
+        "العتبة والوعي",
+        "ساحة التوقعات",
+        "حي الإعمار والورش",
+        "المركز الطبي والتعليمي",
+        "رواق الحكمة"
+      ]
+    },
+    {
+      "id": "grand_patron",
+      "name_ar": "وليّ الأثر / راعٍ استراتيجي",
+      "name_en": "Grand Patron",
+      "price_usd": 2000,
+      "price_label": "$2,000+",
+      "xp_boost": 1.75,
+      "xp_boost_label": "1.75x XP",
+      "target_share_percent": 1,
+      "target_members": 150,
+      "estimated_total_usd": 300000,
+      "start_zone": "المجلس الاستشاري وتخصيص الأثر",
+      "perks": [
+        "كل مزايا باقة سفير",
+        "مقعد في المجلس الاستشاري للمشروع",
+        "تخصيص أثر موثّق باسمه/مجموعته في حملات CARE"
+      ],
+      "unlocked_zones": [
+        "العتبة والوعي",
+        "ساحة التوقعات",
+        "حي الإعمار والورش",
+        "المركز الطبي والتعليمي",
+        "رواق الحكمة",
+        "المجلس الاستشاري"
+      ]
+    }
+  ],
+  "city_zones": [
+    {
+      "id": "threshold_awareness",
+      "title": "العتبة والوعي",
+      "description": "بداية رحلة الـ 114 مستوى، كشف التصيّد، والتحية الآمنة."
+    },
+    {
+      "id": "predictions_plaza",
+      "title": "ساحة التوقعات",
+      "description": "جولات توقع العملات بنظام نقاط ومواسم شفافة."
+    },
+    {
+      "id": "construction_district",
+      "title": "حي الإعمار والورش",
+      "description": "بناء وترقية المنشآت وتبادل أدوار المهندس والعامل."
+    },
+    {
+      "id": "medical_education_center",
+      "title": "المركز الطبي والتعليمي",
+      "description": "متابعة أثر العمليات الطبية والمنح التعليمية."
+    },
+    {
+      "id": "wisdom_hall",
+      "title": "رواق الحكمة",
+      "description": "مراجعة السيناريوهات الإنسانية وتسمية المعالم."
+    },
+    {
+      "id": "advisory_council",
+      "title": "المجلس الاستشاري",
+      "description": "حوكمة الأثر الاستراتيجي وتخصيص الحملات."
+    }
+  ],
+  "chapters_114_levels": [
+    {
+      "chapter": 1,
+      "level_range": "1-10",
+      "title": "العتبة والوعي",
+      "roles": [
+        "وافد جديد",
+        "مُضيف",
+        "طفل",
+        "مُرشِد"
+      ],
+      "behavior_sample": "التحية، حفظ الخصوصية، وكشف الخداع",
+      "humanitarian_message": "إكرام الضيف وحفظ السلامة"
+    },
+    {
+      "chapter": 2,
+      "level_range": "11-20",
+      "title": "الصدق والأمانة",
+      "roles": [
+        "بائع",
+        "مشترٍ",
+        "صاحب حق",
+        "شاهِد"
+      ],
+      "behavior_sample": "رد الأمانة والاعتراف بالخطأ",
+      "humanitarian_message": "نزاهة المعاملة ومنع الغش"
+    },
+    {
+      "chapter": 3,
+      "level_range": "21-32",
+      "title": "الرحمة والشفاء",
+      "roles": [
+        "طبيب",
+        "مريض",
+        "مُسعِف",
+        "مُصاب"
+      ],
+      "behavior_sample": "أولوية الطوارئ وتخفيف الألم",
+      "humanitarian_message": "قدسية الحياة والمداواة"
+    },
+    {
+      "chapter": 4,
+      "level_range": "33-44",
+      "title": "العلم والحكمة",
+      "roles": [
+        "معلّم",
+        "متعلّم",
+        "باحث",
+        "سائل"
+      ],
+      "behavior_sample": "الإنصات، تصحيح الفكرة، ونقل المعرفة",
+      "humanitarian_message": "طلب العلم ورفع الجهل"
+    },
+    {
+      "chapter": 5,
+      "level_range": "45-56",
+      "title": "الجوار والضيافة",
+      "roles": [
+        "جار",
+        "مسافر",
+        "أهل الحي"
+      ],
+      "behavior_sample": "تقاسم المورد وقت الشدة وتهدئة النزاع",
+      "humanitarian_message": "التراحم وحسن الجوار"
+    },
+    {
+      "chapter": 6,
+      "level_range": "57-68",
+      "title": "العدل والإنصاف",
+      "roles": [
+        "قاضٍ",
+        "محامٍ",
+        "متظلّم",
+        "مُحكّم",
+        "خصم"
+      ],
+      "behavior_sample": "سماع الطرفين ومنح الحق دون محاباة",
+      "humanitarian_message": "إقامة القسط وحماية الضعيف"
+    },
+    {
+      "chapter": 7,
+      "level_range": "69-80",
+      "title": "العمل والإتقان",
+      "roles": [
+        "مهندس",
+        "حرفي",
+        "عامل",
+        "مُموِّل",
+        "مُنفِّذ"
+      ],
+      "behavior_sample": "إتمام البناء دون إهمال أو استغلال",
+      "humanitarian_message": "إتقان العمل وكرامة الكسب"
+    },
+    {
+      "chapter": 8,
+      "level_range": "81-92",
+      "title": "العفو والتسامح",
+      "roles": [
+        "مُسيء تائب",
+        "صاحب حق",
+        "وسيط",
+        "متخاصمَين"
+      ],
+      "behavior_sample": "قبول الاعتذار وإغلاق دوائر الثأر",
+      "humanitarian_message": "الرحمة فوق القصاص والصلح"
+    },
+    {
+      "chapter": 9,
+      "level_range": "93-104",
+      "title": "الإيثار والتكافل",
+      "roles": [
+        "ميسور",
+        "محتاج",
+        "شاب",
+        "فتاة",
+        "مسنّ",
+        "مسنّة"
+      ],
+      "behavior_sample": "تقديم الأولوية للغير في الموارد العامة",
+      "humanitarian_message": "البذل والمواساة في الأزمات"
+    },
+    {
+      "chapter": 10,
+      "level_range": "105-114",
+      "title": "الإعمار والسمو (تاج الفاضل)",
+      "roles": [
+        "أمين مدينة",
+        "مواطن",
+        "قدوة",
+        "جيل صاعد"
+      ],
+      "behavior_sample": "إدارة أزمة شاملة وحوكمة شفافة للمدينة",
+      "humanitarian_message": "خدمة الإنسان كأعلى غاية"
+    }
+  ]
+}
