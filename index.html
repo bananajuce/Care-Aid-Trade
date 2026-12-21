@@ -17,7 +17,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <img src="logo.jpg" alt="CARE Logo" class="w-11 h-11 rounded-xl object-cover border border-amber-400" onerror="this.style.display='none'" />
+        <img src="logo.webp" alt="CARE Logo" class="w-11 h-11 rounded-xl object-cover border border-amber-400" onerror="this.style.display='none'" />
         <div>
           <div class="font-black text-emerald-900 text-lg leading-tight">Care Aid Trade</div>
           <div class="text-xs text-teal-700 font-semibold">مجتمع المدينة الفاضلة • CARE</div>
@@ -53,7 +53,7 @@
       </div>
       <div class="lg:col-span-5">
         <div class="bg-white/10 border border-white/20 rounded-2xl p-3 shadow-2xl">
-          <img src="game1.png" alt="CARE Mini App" class="w-full h-72 object-cover rounded-xl cursor-pointer" onclick="openLightbox(this.src, 'CARE — Play • Build • Help • Earn')" />
+          <img src="game1.webp" alt="CARE Mini App" class="w-full h-72 object-cover rounded-xl cursor-pointer" onclick="openLightbox(this.src, 'CARE — Play • Build • Help • Earn')" />
           <div class="mt-3 grid grid-cols-3 gap-2 text-center">
             <div class="bg-black/25 rounded-xl p-2">
               <div id="statMembers" class="text-xl font-black text-amber-300">0</div>
@@ -84,15 +84,15 @@
     </div>
     <div class="grid md:grid-cols-12 gap-6 items-center bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm">
       <div class="md:col-span-7">
-        <img id="carouselImg" src="2.jpg" alt="Ad Banner" class="w-full h-72 object-cover rounded-xl cursor-pointer" onclick="openLightbox(this.src, document.getElementById('carouselCaption').textContent)" />
+        <img id="carouselImg" src="2.webp" alt="Ad Banner" class="w-full h-72 object-cover rounded-xl cursor-pointer" onclick="openLightbox(this.src, document.getElementById('carouselCaption').textContent)" />
       </div>
       <div class="md:col-span-5 space-y-3">
         <div id="carouselTitle" class="text-xl font-black text-emerald-900">خريطة المدينة الفاضلة</div>
         <p id="carouselCaption" class="text-slate-600 text-sm leading-relaxed">تكامل الرعاية الصحية والتعليم والخدمات المجتمعية مع تطوير منظومة CARE.</p>
         <div class="grid grid-cols-3 gap-2 pt-2">
-          <img src="5.jpg" alt="Security 1" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'أمان مشروع CARE أولًا')" />
-          <img src="7.jpg" alt="Security 2" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'حماية الروابط والمحافظ')" />
-          <img src="logo.jpg" alt="Welcome" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'مرحبًا بك في CARE')" />
+          <img src="5.webp" alt="Security 1" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'أمان مشروع CARE أولًا')" />
+          <img src="7.webp" alt="Security 2" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'حماية الروابط والمحافظ')" />
+          <img src="logo.webp" alt="Welcome" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'مرحبًا بك في CARE')" />
         </div>
       </div>
     </div>
@@ -103,8 +103,8 @@
     <h2 class="text-2xl font-black text-emerald-950 mb-2">عناوين المساهمة الاختيارية لبناء المشروع</h2>
     <p class="text-slate-600 mb-6 text-sm">مساهمتك تدعم البنية التحتية وتطوير البوت وتوفير الخدمات الإنسانية على أرض الواقع.</p>
     <div class="grid md:grid-cols-2 gap-4 mb-6">
-      <img src="3.jpg" alt="Support Bot" class="w-full h-64 object-cover rounded-2xl border cursor-pointer" onclick="openLightbox(this.src, 'ادعم استكمال البوت وساهم في الخير')" />
-      <img src="6.jpg" alt="Real World Aid" class="w-full h-64 object-cover rounded-2xl border cursor-pointer" onclick="openLightbox(this.src, 'مشروعنا قائم على أرض الواقع')" />
+      <img src="3.webp" alt="Support Bot" class="w-full h-64 object-cover rounded-2xl border cursor-pointer" onclick="openLightbox(this.src, 'ادعم استكمال البوت وساهم في الخير')" />
+      <img src="6.webp" alt="Real World Aid" class="w-full h-64 object-cover rounded-2xl border cursor-pointer" onclick="openLightbox(this.src, 'مشروعنا قائم على أرض الواقع')" />
     </div>
     <div id="walletsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </section>
@@ -136,241 +136,4 @@
             <select id="mRole" required class="w-full border rounded-xl px-3 py-2">
               <option value="طبيب">طبيب</option>
               <option value="صيدلي">صيدلي</option>
-              <option value="ممرض">ممرض</option>
-              <option value="مهندس">مهندس</option>
-              <option value="معالج">معالج</option>
-              <option value="متطوع / داعم">متطوع / داعم</option>
-            </select>
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-sm font-bold mb-1">نوع العضوية والعائد المتوقع</label>
-            <select id="mTier" class="w-full border rounded-xl px-3 py-2">
-              <option value="مواطن داعم (+150 XP)">مواطن داعم — دخول الدليل وتبادل الخدمات والأدوية (+150 XP)</option>
-              <option value="متخصص / مقدم خدمة (+250 XP)">متخصص / مقدم خدمة — ظهور موثق واستقبال طلبات (+250 XP)</option>
-              <option value="مؤسس / شريك بناء (+500 XP)">مؤسس / شريك بناء — أولوية الإدراج وشارة البناء (+500 XP)</option>
-            </select>
-          </div>
-        </div>
-        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-black py-3 rounded-xl">حفظ العضوية وبدء الرحلة</button>
-      </form>
-
-      <div id="journeyCard" class="lg:col-span-5 bg-emerald-950 text-white rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="text-amber-300 text-xs font-extrabold mb-1">رحلة العضو الشخصية</div>
-          <h3 class="text-2xl font-black mb-4">بطاقة المتابعة و XP</h3>
-          <div id="journeyContent" class="text-emerald-100 text-sm space-y-2">
-            لم يتم تسجيل عضو في هذه الجلسة بعد. املأ النموذج لبدء رحلتك.
-          </div>
-        </div>
-        <div class="mt-6 pt-4 border-t border-white/15 text-xs text-emerald-200">
-          مرتبط بنظام CARE Coins لتبادل الخدمات والأدوية داخل المدينة الفاضلة.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Directory -->
-  <section id="directory" class="max-w-7xl mx-auto w-full px-4 py-10">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <h2 class="text-2xl font-black text-emerald-950">قاعدة بيانات الأعضاء والتخصصات</h2>
-      <div class="flex flex-wrap gap-2">
-        <input id="filterCountry" oninput="renderMembers()" placeholder="تصفية بالدولة..." class="border rounded-xl px-3 py-2 text-sm bg-white" />
-        <select id="filterRole" onchange="renderMembers()" class="border rounded-xl px-3 py-2 text-sm bg-white">
-          <option value="">كل التخصصات</option>
-          <option value="طبيب">طبيب</option>
-          <option value="صيدلي">صيدلي</option>
-          <option value="ممرض">ممرض</option>
-          <option value="مهندس">مهندس</option>
-          <option value="معالج">معالج</option>
-          <option value="متطوع / داعم">متطوع / داعم</option>
-        </select>
-      </div>
-    </div>
-    <div id="membersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-  </section>
-
-  <!-- Lightbox -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="max-w-3xl w-full bg-slate-900 rounded-2xl p-4 text-white" onclick="event.stopPropagation()">
-      <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl" />
-      <div class="flex items-center justify-between mt-3">
-        <span id="lightboxCaption" class="text-sm font-bold"></span>
-        <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-black">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden bg-slate-900 text-amber-300 px-4 py-2.5 rounded-xl font-bold shadow-xl"></div>
-
-  <footer class="mt-auto bg-slate-950 text-slate-300 py-6 text-center text-sm">
-    Care Aid Trade (CARE) • تصميم : ahmed begad • @Egyptcoiner • @warriorchat
-  </footer>
-
-  <script>
-    const WALLETS = [
-      { asset: 'XLM', network: 'Stellar Network', address: 'GCWDI22W77DP4BVTDLF3IR357HUXMPPDGDODJRNMQH6KV24RS2FHELBS' },
-      { asset: 'BNB', network: 'BNB Smart Chain', address: '0x3e7183A0A125fbd5b46aa20Ef7f3c65b1f0af73b' },
-      { asset: 'USDT', network: 'Ethereum (ERC-20)', address: '0x3e7183a0a125fbd5b46aa20ef7f3c65b1f0af73b' },
-      { asset: 'USDT', network: 'BSC Chain (BEP-20)', address: '0x3e7183a0a125fbd5b46aa20ef7f3c65b1f0af73b' },
-      { asset: 'TON / GRAM', network: 'TON Network', address: 'UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8' }
-    ];
-
-    const SLIDES = [
-      { img: '2.jpg', title: 'خريطة المدينة الفاضلة', caption: 'تكامل الرعاية الصحية والتعليم والخدمات المجتمعية مع تطوير منظومة CARE.' },
-      { img: '5.jpg', title: 'أمان مشروع CARE أولًا', caption: 'اعتمد الروابط الرسمية فقط ولا تشارك مفاتيحك أو عبارات الاسترداد.' },
-      { img: '7.jpg', title: 'حماية المجتمع والمحافظ', caption: 'نظام تحقق ومكافحة سلوك وهمي لحماية الدعم الطبي والتعليمي الحقيقي.' }
-    ];
-
-    let slideIndex = 0;
-    const STORAGE_KEY = 'care_aid_trade_members_v1';
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2600);
-    }
-
-    function copyText(txt) {
-      navigator.clipboard?.writeText(txt);
-      showToast('تم نسخ العنوان بنجاح');
-    }
-
-    function renderWallets() {
-      const grid = document.getElementById('walletsGrid');
-      grid.innerHTML = WALLETS.map(w => `
-        <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="font-black text-emerald-900">${w.asset}</span>
-              <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-bold">${w.network}</span>
-            </div>
-            <div class="mt-2 text-xs font-mono bg-slate-50 p-2 rounded-lg break-all border">${w.address}</div>
-          </div>
-          <button onclick="copyText('${w.address}')" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">نسخ العنوان</button>
-        </div>
-      `).join('');
-    }
-
-    function updateSlide() {
-      const s = SLIDES[slideIndex];
-      document.getElementById('carouselImg').src = s.img;
-      document.getElementById('carouselTitle').textContent = s.title;
-      document.getElementById('carouselCaption').textContent = s.caption;
-    }
-    function nextSlide() { slideIndex = (slideIndex + 1) % SLIDES.length; updateSlide(); }
-    function prevSlide() { slideIndex = (slideIndex - 1 + SLIDES.length) % SLIDES.length; updateSlide(); }
-
-    function openLightbox(src, caption) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = caption || '';
-      const lb = document.getElementById('lightbox');
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-    }
-    function closeLightbox() {
-      const lb = document.getElementById('lightbox');
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
-    }
-
-    function getMembers() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-      catch { return []; }
-    }
-    function saveMembers(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
-
-    document.getElementById('memberForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const tier = document.getElementById('mTier').value;
-      const xp = tier.includes('500') ? 500 : tier.includes('250') ? 250 : 150;
-      const member = {
-        id: Date.now(),
-        name: document.getElementById('mName').value.trim(),
-        gender: document.getElementById('mGender').value,
-        country: document.getElementById('mCountry').value.trim(),
-        role: document.getElementById('mRole').value,
-        tier,
-        xp,
-        coins: 100
-      };
-      const members = getMembers();
-      members.unshift(member);
-      saveMembers(members);
-      document.getElementById('journeyContent').innerHTML = `
-        <div><strong>الاسم:</strong> ${member.name}</div>
-        <div><strong>النوع:</strong> ${member.gender}</div>
-        <div><strong>الدولة:</strong> ${member.country}</div>
-        <div><strong>التخصص:</strong> ${member.role}</div>
-        <div><strong>العضوية:</strong> ${member.tier}</div>
-        <div><strong>رصيد CARE:</strong> ${member.coins} عملة</div>
-      `;
-      e.target.reset();
-      renderMembers();
-      showToast('تم تسجيل العضوية وإضافة نقاط XP');
-    });
-
-    function redeemService(id) {
-      const members = getMembers();
-      const m = members.find(x => x.id === id);
-      if (!m) return;
-      m.xp += 25;
-      saveMembers(members);
-      renderMembers();
-      showToast('تم إرسال طلب تبادل الخدمة/الدواء (+25 XP)');
-    }
-
-    function renderMembers() {
-      const countryQ = (document.getElementById('filterCountry').value || '').trim().toLowerCase();
-      const roleQ = document.getElementById('filterRole').value;
-      const all = getMembers();
-      document.getElementById('statMembers').textContent = all.length;
-      document.getElementById('statXp').textContent = all.reduce((s, x) => s + (x.xp || 0), 0);
-
-      const filtered = all.filter(m =>
-        (!countryQ || m.country.toLowerCase().includes(countryQ)) &&
-        (!roleQ || m.role === roleQ)
-      );
-      const grid = document.getElementById('membersGrid');
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full bg-white border rounded-2xl p-6 text-center text-slate-500">لا يوجد أعضاء مطابقون للتصفية حاليًا. كن أول المسجلين!</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(m => `
-        <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-black text-emerald-950">${m.name}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">${m.xp} XP</span>
-          </div>
-          <div class="text-xs text-slate-600">${m.role} • ${m.gender} • ${m.country}</div>
-          <div class="text-xs text-teal-700 font-semibold">${m.tier}</div>
-          <button onclick="redeemService(${m.id})" class="w-full mt-2 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">طلب خدمة / دواء بعملات CARE</button>
-        </div>
-      `).join('');
-    }
-
-    function openAdminModal() {
-      const code = prompt('أدخل الكود السري لبوابة المالك:');
-      if (code === 'CARE-ADMIN-2026') {
-        const data = JSON.stringify(getMembers(), null, 2);
-        const blob = new Blob([data], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'care_members_export.json';
-        a.click();
-        showToast('تم فتح بوابة المالك وتصدير JSON');
-      } else if (code !== null) {
-        showToast('كود الدخول غير صحيح');
-      }
-    }
-
-    renderWallets();
-    renderMembers();
-    setInterval(nextSlide, 5000);
-  </script>
-</body>
-</html>
+              <option value="ممر
