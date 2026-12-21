@@ -58,8 +58,15 @@
       border: 2px solid var(--gold);
     }
 
-    .brand h1 { font-size: 1.5rem; color: var(--gold-light); }
-    .brand p { font-size: 0.9rem; color: var(--muted); }
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
 
     .nav-links {
       display: flex;
@@ -81,7 +88,10 @@
       transition: 0.2s ease;
     }
 
-    .btn:hover { background: var(--gold); color: #07101d; }
+    .btn:hover {
+      background: var(--gold);
+      color: #07101d;
+    }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--gold), #b88b1e);
@@ -98,7 +108,10 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-top { text-align: center; margin-bottom: 18px; }
+    .hero-top {
+      text-align: center;
+      margin-bottom: 18px;
+    }
 
     .badge {
       display: inline-block;
@@ -111,8 +124,17 @@
       margin-bottom: 10px;
     }
 
-    .hero-top h2 { font-size: 1.7rem; color: #fff; margin-bottom: 8px; }
-    .hero-top p { color: var(--muted); max-width: 720px; margin: 0 auto; }
+    .hero-top h2 {
+      font-size: 1.7rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .hero-top p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
     .video-wrap {
       position: relative;
@@ -172,7 +194,9 @@
       transition: width 0.8s ease;
     }
 
-    .section { margin-top: 32px; }
+    .section {
+      margin-top: 32px;
+    }
 
     .section h3 {
       font-size: 1.35rem;
@@ -195,7 +219,10 @@
       padding: 18px;
     }
 
-    .wallet-card h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .wallet-card h4 {
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
 
     .wallet-addr {
       background: #08101e;
@@ -217,7 +244,10 @@
       padding: 18px 24px;
     }
 
-    .security-list li { margin-bottom: 8px; color: #d1fae5; }
+    .security-list li {
+      margin-bottom: 8px;
+      color: #d1fae5;
+    }
 
     .gallery-grid {
       display: grid;
@@ -242,10 +272,24 @@
       transition: transform 0.25s ease;
     }
 
-    .gallery-card img:hover { transform: scale(1.03); }
-    .gallery-card .info { padding: 14px; }
-    .gallery-card h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 1.05rem; }
-    .gallery-card p { color: var(--muted); font-size: 0.9rem; }
+    .gallery-card img:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-card .info {
+      padding: 14px;
+    }
+
+    .gallery-card h4 {
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .gallery-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
     .modal {
       position: fixed;
@@ -363,166 +407,6 @@
 
   <div class="toast" id="toast">تم النسخ بنجاح</div>
 
-  <script type="application/json" id="care-data">
-    {
-      "project": {
-        "name": "CARE",
-        "subtitle": "Care-Aid-Trade • مجتمع الخير وبناء المدينة",
-        "goalMembers": 15000,
-        "currentMembers": 4850,
-        "openingMonth": "أغسطس 2027",
-        "videoFile": "ki.mp4",
-        "logoFile": "logo.jpg",
-        "credit": "تصميم : ahmed begad"
-      },
-      "wallets": [
-        {
-          "network": "TON",
-          "label": "شبكة TON",
-          "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8"
-        },
-        {
-          "network": "TRON",
-          "label": "شبكة TRON (TRC20)",
-          "address": "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
-        }
-      ],
-      "securityRules": [
-        "اعتمد روابط CARE الرسمية فقط.",
-        "لا تصدّق أي تحقق مزيّف (Tap to Verify) ولا تشارك العبارة الاستردادية (Seed Phrase).",
-        "المشروع مخصص للدعم الطبي والتعليمي والمجتمعي الحقيقي."
-      ],
-      "gallery": [
-        {
-          "file": "2.jpg",
-          "title": "خريطة المدينة المتكاملة",
-          "desc": "تدمج مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة والجامعة، وتطوير البوت."
-        },
-        {
-          "file": "3.jpg",
-          "title": "ادعم استكمال البوت وساهم في الخير",
-          "desc": "مساهمتك تساعد في تطوير المنصة وتوسيع نطاق الدعم الخيري."
-        },
-        {
-          "file": "6.jpg",
-          "title": "مشروعنا قائم على أرض الواقع",
-          "desc": "توزيع المساعدات الطبية والغذائية ودعم الأسر والمجتمع."
-        },
-        {
-          "file": "5.jpg",
-          "title": "أمان مشروع CARE أولًا",
-          "desc": "إرشادات الحماية الأساسية للمحفظة والمجتمع من الروابط الوهمية."
-        },
-        {
-          "file": "7.jpg",
-          "title": "حماية من التصيّد والروابط المزيفة",
-          "desc": "تحقق دائمًا من الهوية الرسمية قبل أي تفاعل."
-        },
-        {
-          "file": "game1.png",
-          "title": "تطبيق ولعبة تيليجرام CARE",
-          "desc": "العب • ابنِ • ساعد • اكسب في عالم واحد متكامل."
-        },
-        {
-          "file": "game1 (1).jpg",
-          "title": "نسخة إضافية لملصق CARE",
-          "desc": "واجهة ترويجية إضافية للمشروع والمجتمع."
-        }
-      ],
-      "links": [
-        { "label": "قناة @Egyptcoiner", "url": "https://t.me/Egyptcoiner" },
-        { "label": "مجموعة @warriorchat", "url": "https://t.me/warriorchat" },
-        { "label": "حساب @Ahmed_Begad", "url": "https://t.me/Ahmed_Begad" }
-      ]
-    }
-  </script>
-
-  <script>
-    function renderCarePage(data) {
-      document.getElementById("projectName").textContent = data.project.name;
-      document.getElementById("projectSubtitle").textContent = data.project.subtitle;
-      document.getElementById("projectLogo").src = data.project.logoFile;
-      document.getElementById("openingBadge").textContent = `الافتتاح للعالم: ${data.project.openingMonth}`;
-      document.getElementById("goalText").textContent = data.project.goalMembers.toLocaleString("en-US");
-      document.getElementById("footerCredit").textContent = data.project.credit;
-
-      const videoEl = document.getElementById("mainVideo");
-      const sourceEl = document.getElementById("videoSource");
-      const downloadEl = document.getElementById("downloadVideo");
-      sourceEl.src = data.project.videoFile;
-      downloadEl.href = data.project.videoFile;
-      videoEl.load();
-
-      const pct = Math.min(100, (data.project.currentMembers / data.project.goalMembers) * 100);
-      document.getElementById("progressLabel").textContent =
-        `${data.project.currentMembers.toLocaleString("en-US")} / ${data.project.goalMembers.toLocaleString("en-US")} (${pct.toFixed(1)}%)`;
-      document.getElementById("progressFill").style.width = `${pct}%`;
-
-      document.getElementById("navLinks").innerHTML = data.links
-        .map(link => `<a class="btn" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`)
-        .join("");
-
-      document.getElementById("walletsGrid").innerHTML = data.wallets
-        .map(
-          (w, i) => `
-          <div class="wallet-card">
-            <h4>${w.label}</h4>
-            <div class="wallet-addr" id="addr-${i}">${w.address}</div>
-            <button class="btn" onclick="copyAddress('addr-${i}', '${w.network}')">نسخ عنوان ${w.network}</button>
-          </div>`
-        )
-        .join("");
-
-      document.getElementById("securityList").innerHTML = data.securityRules
-        .map(rule => `<li>${rule}</li>`)
-        .join("");
-
-      document.getElementById("galleryGrid").innerHTML = data.gallery
-        .map(
-          item => `
-          <article class="gallery-card">
-            <img src="${item.file}" alt="${item.title}" onclick="openModal('${item.file}')" loading="lazy" />
-            <div class="info">
-              <h4>${item.title}</h4>
-              <p>${item.desc}</p>
-            </div>
-          </article>`
-        )
-        .join("");
-    }
-
-    async function initCarePage() {
-      const embedded = JSON.parse(document.getElementById("care-data").textContent);
-      renderCarePage(embedded);
-
-      try {
-        const res = await fetch("data.json", { cache: "no-store" });
-        if (res.ok) {
-          const externalData = await res.json();
-          renderCarePage(externalData);
-        }
-      } catch (_) {
-        // يعمل تلقائيًا بالبيانات المدمجة داخل الملف عند فتحه محليًا أو بدون data.json
-      }
-    }
-
-    function copyAddress(elementId, network) {
-      const text = document.getElementById(elementId).textContent.trim();
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById("toast");
-        toast.textContent = `تم نسخ عنوان ${network}`;
-        toast.style.display = "block";
-        setTimeout(() => { toast.style.display = "none"; }, 2200);
-      });
-    }
-
-    function openModal(src) {
-      const modal = document.getElementById("imageModal");
-      document.getElementById("modalImg").src = src;
-      modal.classList.add("open");
-    }
-
-    document.addEventListener("DOMContentLoaded", initCarePage);
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
