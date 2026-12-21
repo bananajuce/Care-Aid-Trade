@@ -9,6 +9,17 @@
     "logoFile": "logo.jpg",
     "credit": "تصميم : ahmed begad"
   },
+  "registration": {
+    "title": "تسجيل العضو المؤسس والداعم",
+    "url": "https://bananajuce.github.io/Care-Aid-Trade/",
+    "telegramBotUrl": "https://t.me/warriorchat",
+    "note": "ضع هنا رابط نموذج التسجيل أو البوت الرسمي المعتمد للمشروع."
+  },
+  "memberWalletConnect": {
+    "enabled": true,
+    "tonConnectManifestUrl": "https://bananajuce.github.io/Care-Aid-Trade/tonconnect-manifest.json",
+    "tronDeepLinkHint": "افتح TronLink أو محفظة TRON داخل المتصفح المدمج للربط."
+  },
   "wallets": [
     {
       "network": "TON",
@@ -27,49 +38,18 @@
     "المشروع مخصص للدعم الطبي والتعليمي والمجتمعي الحقيقي."
   ],
   "gallery": [
-    {
-      "file": "2.jpg",
-      "title": "خريطة المدينة المتكاملة",
-      "desc": "تدمج مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة والجامعة، وتطوير البوت."
-    },
-    {
-      "file": "3.jpg",
-      "title": "ادعم استكمال البوت وساهم في الخير",
-      "desc": "مساهمتك تساعد في تطوير المنصة وتوسيع نطاق الدعم الخيري."
-    },
-    {
-      "file": "6.jpg",
-      "title": "مشروعنا قائم على أرض الواقع",
-      "desc": "توزيع المساعدات الطبية والغذائية ودعم الأسر والمجتمع."
-    },
-    {
-      "file": "5.jpg",
-      "title": "أمان مشروع CARE أولًا",
-      "desc": "إرشادات الحماية الأساسية للمحفظة والمجتمع من الروابط الوهمية."
-    },
-    {
-      "file": "7.jpg",
-      "title": "حماية من التصيّد والروابط المزيفة",
-      "desc": "تحقق دائمًا من الهوية الرسمية قبل أي تفاعل."
-    },
-    {
-      "file": "game1.png",
-      "title": "تطبيق ولعبة تيليجرام CARE",
-      "desc": "العب • ابنِ • ساعد • اكسب في عالم واحد متكامل."
-    }
+    { "file": "logo.jpg", "title": "الشعار الرسمي والترحيب", "desc": "هوية مشروع CARE الذهبية والكحلية." },
+    { "file": "2.jpg", "title": "خريطة المدينة المتكاملة", "desc": "تدمج مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة والجامعة، وتطوير البوت." },
+    { "file": "3.jpg", "title": "ادعم استكمال البوت وساهم في الخير", "desc": "مساهمتك تساعد في تطوير المنصة وتوسيع نطاق الدعم الخيري." },
+    { "file": "6.jpg", "title": "مشروعنا قائم على أرض الواقع", "desc": "توزيع المساعدات الطبية والغذائية ودعم الأسر والمجتمع." },
+    { "file": "5.jpg", "title": "أمان مشروع CARE أولًا", "desc": "إرشادات الحماية الأساسية للمحفظة والمجتمع من الروابط الوهمية." },
+    { "file": "7.jpg", "title": "حماية من التصيّد والروابط المزيفة", "desc": "تحقق دائمًا من الهوية الرسمية قبل أي تفاعل." },
+    { "file": "game1.png", "title": "تطبيق ولعبة تيليجرام CARE", "desc": "العب • ابنِ • ساعد • اكسب في عالم واحد متكامل." },
+    { "file": "game1 (1).jpg", "title": "نسخة إضافية لملصق CARE", "desc": "واجهة ترويجية إضافية للمشروع والمجتمع." }
   ],
   "links": [
-    {
-      "label": "قناة @Egyptcoiner",
-      "url": "https://t.me/Egyptcoiner"
-    },
-    {
-      "label": "مجموعة @warriorchat",
-      "url": "https://t.me/warriorchat"
-    },
-    {
-      "label": "حساب @Ahmed_Begad",
-      "url": "https://t.me/Ahmed_Begad"
-    }
+    { "label": "قناة @Egyptcoiner", "url": "https://t.me/Egyptcoiner" },
+    { "label": "مجموعة @warriorchat", "url": "https://t.me/warriorchat" },
+    { "label": "حساب @Ahmed_Begad", "url": "https://t.me/Ahmed_Begad" }
   ]
 }
