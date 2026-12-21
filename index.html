@@ -3,137 +3,526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Care Aid Trade (CARE) — مجتمع المدينة الفاضلة</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>CARE | فيديو المجتمع وبناء المدينة</title>
   <style>
-    body { font-family: 'Cairo', sans-serif; background: #f4fbf9; color: #0f172a; }
-    .hero-grad { background: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #0369a1 100%); }
-    .gold-badge { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    :root {
+      --bg: #070d18;
+      --card: #0f1b2e;
+      --gold: #d4af37;
+      --gold-light: #f3d26b;
+      --emerald: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #13233d 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: var(--gold-light); text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+
+    .brand h1 { font-size: 1.5rem; color: var(--gold-light); }
+    .brand p { font-size: 0.9rem; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { background: var(--gold); color: #07101d; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #b88b1e);
+      color: #07101d;
+      border: none;
+    }
+
+    .hero {
+      margin-top: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-top { text-align: center; margin-bottom: 18px; }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-top h2 { font-size: 1.7rem; color: #fff; margin-bottom: 8px; }
+    .hero-top p { color: var(--muted); max-width: 720px; margin: 0 auto; }
+
+    .video-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      background: #000;
+    }
+
+    .video-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .goal-box {
+      margin-top: 24px;
+      background: rgba(7, 13, 24, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      background: #1b2a44;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+
+    .section { margin-top: 32px; }
+
+    .section h3 {
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      border-right: 4px solid var(--gold);
+      padding-right: 12px;
+    }
+
+    .wallets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .wallet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .wallet-card h4 { color: var(--gold-light); margin-bottom: 8px; }
+
+    .wallet-addr {
+      background: #08101e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.88rem;
+      word-break: break-all;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .security-list {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 14px;
+      padding: 18px 24px;
+    }
+
+    .security-list li { margin-bottom: 8px; color: #d1fae5; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-card img:hover { transform: scale(1.03); }
+    .gallery-card .info { padding: 14px; }
+    .gallery-card h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 1.05rem; }
+    .gallery-card p { color: var(--muted); font-size: 0.9rem; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 95%;
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald);
+      color: #04130d;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: none;
+      z-index: 1000;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-100 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img src="logo.webp" alt="CARE Logo" class="w-11 h-11 rounded-xl object-cover border border-amber-400" onerror="this.style.display='none'" />
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img id="projectLogo" src="logo.jpg" alt="CARE Logo" />
         <div>
-          <div class="font-black text-emerald-900 text-lg leading-tight">Care Aid Trade</div>
-          <div class="text-xs text-teal-700 font-semibold">مجتمع المدينة الفاضلة • CARE</div>
+          <h1 id="projectName">CARE</h1>
+          <p id="projectSubtitle">Care-Aid-Trade • مجتمع الخير وبناء المدينة</p>
         </div>
       </div>
-      <nav class="flex flex-wrap items-center gap-2 text-sm font-bold">
-        <a href="#ads" class="px-3 py-1.5 rounded-lg hover:bg-emerald-50 text-emerald-800">الإعلانات</a>
-        <a href="#wallets" class="px-3 py-1.5 rounded-lg hover:bg-emerald-50 text-emerald-800">المحافظ</a>
-        <a href="#register" class="px-3 py-1.5 rounded-lg hover:bg-emerald-50 text-emerald-800">الاشتراك</a>
-        <a href="#directory" class="px-3 py-1.5 rounded-lg hover:bg-emerald-50 text-emerald-800">الدليل</a>
-        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-amber-300 hover:bg-slate-800">بوابة المالك</button>
-      </nav>
-    </div>
-  </header>
+      <nav class="nav-links" id="navLinks"></nav>
+    </header>
 
-  <!-- Hero -->
-  <section class="hero-grad text-white py-12 px-4">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold">
-          🌱 تعاون • تكافل • اقتصاد إنساني حقيقي
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-black leading-tight">
-          ابنِ <span class="text-amber-300">المدينة الفاضلة</span> وساعد مجتمعك بعملات CARE
-        </h1>
-        <p class="text-emerald-50/90 text-base sm:text-lg leading-relaxed">
-          سجّل تخصصك ودولتك ونوعك، واختر عضويتك، وتبادل الخدمات والأدوية مع الأطباء والصيادلة والمهندسين والمعالجين داخل بلدك، مع تتبع رحلتك ونقاط XP.
+    <section class="hero">
+      <div class="hero-top">
+        <span class="badge" id="openingBadge">الافتتاح للعالم: أغسطس 2027</span>
+        <h2>فيديو المجتمع المغلق وبناء المدينة الخيرية</h2>
+        <p>
+          ساهم في عمل الخير وبناء المدينة — مجتمع مغلق ينفتح للعالم عند اكتمال
+          <strong id="goalText">15,000</strong> مشترك مؤسس وداعم.
         </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#register" class="gold-badge text-slate-950 font-black px-6 py-3 rounded-xl shadow-lg hover:opacity-95">ابدأ رحلتك (+150 XP)</a>
-          <a href="#wallets" class="bg-white/15 hover:bg-white/25 border border-white/30 font-bold px-6 py-3 rounded-xl">المساهمة الاختيارية</a>
+      </div>
+
+      <div class="video-wrap">
+        <video id="mainVideo" controls playsinline preload="metadata" poster="2.jpg">
+          <source id="videoSource" src="ki.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو مباشرة.
+        </video>
+      </div>
+
+      <div class="video-actions">
+        <a id="downloadVideo" class="btn btn-primary" href="ki.mp4" download>تحميل الفيديو (ki.mp4)</a>
+        <a class="btn" href="#wallets">دعم المشروع والمحافظ</a>
+        <a class="btn" href="#gallery">استعراض الصور</a>
+      </div>
+
+      <div class="goal-box">
+        <div class="goal-header">
+          <span>تقدّم المشتركين المؤسسين والداعمين</span>
+          <span id="progressLabel">0 / 15,000</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
-      <div class="lg:col-span-5">
-        <div class="bg-white/10 border border-white/20 rounded-2xl p-3 shadow-2xl">
-          <img src="game1.webp" alt="CARE Mini App" class="w-full h-72 object-cover rounded-xl cursor-pointer" onclick="openLightbox(this.src, 'CARE — Play • Build • Help • Earn')" />
-          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div class="bg-black/25 rounded-xl p-2">
-              <div id="statMembers" class="text-xl font-black text-amber-300">0</div>
-              <div class="text-xs text-emerald-100">الأعضاء</div>
-            </div>
-            <div class="bg-black/25 rounded-xl p-2">
-              <div id="statXp" class="text-xl font-black text-emerald-300">0</div>
-              <div class="text-xs text-emerald-100">إجمالي XP</div>
-            </div>
-            <div class="bg-black/25 rounded-xl p-2">
-              <div class="text-xl font-black text-sky-300">5</div>
-              <div class="text-xs text-emerald-100">شبكات دعم</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Ads Carousel & Gallery -->
-  <section id="ads" class="max-w-7xl mx-auto w-full px-4 py-10">
-    <div class="flex items-center justify-between mb-4">
-      <h2 class="text-2xl font-black text-emerald-950">لوحة الإعلانات والملصقات الرسمية</h2>
-      <div class="flex gap-2">
-        <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold">السابق</button>
-        <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">التالي</button>
-      </div>
-    </div>
-    <div class="grid md:grid-cols-12 gap-6 items-center bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm">
-      <div class="md:col-span-7">
-        <img id="carouselImg" src="2.webp" alt="Ad Banner" class="w-full h-72 object-cover rounded-xl cursor-pointer" onclick="openLightbox(this.src, document.getElementById('carouselCaption').textContent)" />
-      </div>
-      <div class="md:col-span-5 space-y-3">
-        <div id="carouselTitle" class="text-xl font-black text-emerald-900">خريطة المدينة الفاضلة</div>
-        <p id="carouselCaption" class="text-slate-600 text-sm leading-relaxed">تكامل الرعاية الصحية والتعليم والخدمات المجتمعية مع تطوير منظومة CARE.</p>
-        <div class="grid grid-cols-3 gap-2 pt-2">
-          <img src="5.webp" alt="Security 1" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'أمان مشروع CARE أولًا')" />
-          <img src="7.webp" alt="Security 2" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'حماية الروابط والمحافظ')" />
-          <img src="logo.webp" alt="Welcome" class="h-20 w-full object-cover rounded-lg cursor-pointer border" onclick="openLightbox(this.src, 'مرحبًا بك في CARE')" />
-        </div>
-      </div>
-    </div>
-  </section>
+    <section class="section" id="wallets">
+      <h3>دعم استكمال البوت والمساهمة في الخير</h3>
+      <div class="wallets-grid" id="walletsGrid"></div>
+    </section>
 
-  <!-- Wallets -->
-  <section id="wallets" class="max-w-7xl mx-auto w-full px-4 py-10">
-    <h2 class="text-2xl font-black text-emerald-950 mb-2">عناوين المساهمة الاختيارية لبناء المشروع</h2>
-    <p class="text-slate-600 mb-6 text-sm">مساهمتك تدعم البنية التحتية وتطوير البوت وتوفير الخدمات الإنسانية على أرض الواقع.</p>
-    <div class="grid md:grid-cols-2 gap-4 mb-6">
-      <img src="3.webp" alt="Support Bot" class="w-full h-64 object-cover rounded-2xl border cursor-pointer" onclick="openLightbox(this.src, 'ادعم استكمال البوت وساهم في الخير')" />
-      <img src="6.webp" alt="Real World Aid" class="w-full h-64 object-cover rounded-2xl border cursor-pointer" onclick="openLightbox(this.src, 'مشروعنا قائم على أرض الواقع')" />
-    </div>
-    <div id="walletsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-  </section>
+    <section class="section">
+      <h3>أمان مشروع CARE أولًا</h3>
+      <ul class="security-list" id="securityList"></ul>
+    </section>
 
-  <!-- Registration & Journey -->
-  <section id="register" class="max-w-7xl mx-auto w-full px-4 py-10">
-    <div class="grid lg:grid-cols-12 gap-6">
-      <form id="memberForm" class="lg:col-span-7 bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm space-y-4">
-        <h2 class="text-2xl font-black text-emerald-950">تسجيل العضو واختيار العضوية</h2>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-bold mb-1">الاسم الكامل</label>
-            <input id="mName" required class="w-full border rounded-xl px-3 py-2" placeholder="مثال: د. سارة أحمد" />
-          </div>
-          <div>
-            <label class="block text-sm font-bold mb-1">النوع (إجباري)</label>
-            <select id="mGender" required class="w-full border rounded-xl px-3 py-2">
-              <option value="">اختر النوع...</option>
-              <option value="ذكر">ذكر</option>
-              <option value="أنثى">أنثى</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-bold mb-1">الدولة</label>
-            <input id="mCountry" required class="w-full border rounded-xl px-3 py-2" placeholder="مثال: مصر" />
-          </div>
-          <div>
-            <label class="block text-sm font-bold mb-1">التخصص / الدور</label>
-            <select id="mRole" required class="w-full border rounded-xl px-3 py-2">
-              <option value="طبيب">طبيب</option>
-              <option value="صيدلي">صيدلي</option>
-              <option value="ممر
+    <section class="section" id="gallery">
+      <h3>معرض صور المشروع والمدينة</h3>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <footer>
+      <p id="footerCredit">تصميم : ahmed begad</p>
+    </footer>
+  </div>
+
+  <div class="modal" id="imageModal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="عرض الصورة" />
+  </div>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <script type="application/json" id="care-data">
+    {
+      "project": {
+        "name": "CARE",
+        "subtitle": "Care-Aid-Trade • مجتمع الخير وبناء المدينة",
+        "goalMembers": 15000,
+        "currentMembers": 4850,
+        "openingMonth": "أغسطس 2027",
+        "videoFile": "ki.mp4",
+        "logoFile": "logo.jpg",
+        "credit": "تصميم : ahmed begad"
+      },
+      "wallets": [
+        {
+          "network": "TON",
+          "label": "شبكة TON",
+          "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8"
+        },
+        {
+          "network": "TRON",
+          "label": "شبكة TRON (TRC20)",
+          "address": "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
+        }
+      ],
+      "securityRules": [
+        "اعتمد روابط CARE الرسمية فقط.",
+        "لا تصدّق أي تحقق مزيّف (Tap to Verify) ولا تشارك العبارة الاستردادية (Seed Phrase).",
+        "المشروع مخصص للدعم الطبي والتعليمي والمجتمعي الحقيقي."
+      ],
+      "gallery": [
+        {
+          "file": "2.jpg",
+          "title": "خريطة المدينة المتكاملة",
+          "desc": "تدمج مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة والجامعة، وتطوير البوت."
+        },
+        {
+          "file": "3.jpg",
+          "title": "ادعم استكمال البوت وساهم في الخير",
+          "desc": "مساهمتك تساعد في تطوير المنصة وتوسيع نطاق الدعم الخيري."
+        },
+        {
+          "file": "6.jpg",
+          "title": "مشروعنا قائم على أرض الواقع",
+          "desc": "توزيع المساعدات الطبية والغذائية ودعم الأسر والمجتمع."
+        },
+        {
+          "file": "5.jpg",
+          "title": "أمان مشروع CARE أولًا",
+          "desc": "إرشادات الحماية الأساسية للمحفظة والمجتمع من الروابط الوهمية."
+        },
+        {
+          "file": "7.jpg",
+          "title": "حماية من التصيّد والروابط المزيفة",
+          "desc": "تحقق دائمًا من الهوية الرسمية قبل أي تفاعل."
+        },
+        {
+          "file": "game1.png",
+          "title": "تطبيق ولعبة تيليجرام CARE",
+          "desc": "العب • ابنِ • ساعد • اكسب في عالم واحد متكامل."
+        },
+        {
+          "file": "game1 (1).jpg",
+          "title": "نسخة إضافية لملصق CARE",
+          "desc": "واجهة ترويجية إضافية للمشروع والمجتمع."
+        }
+      ],
+      "links": [
+        { "label": "قناة @Egyptcoiner", "url": "https://t.me/Egyptcoiner" },
+        { "label": "مجموعة @warriorchat", "url": "https://t.me/warriorchat" },
+        { "label": "حساب @Ahmed_Begad", "url": "https://t.me/Ahmed_Begad" }
+      ]
+    }
+  </script>
+
+  <script>
+    function renderCarePage(data) {
+      document.getElementById("projectName").textContent = data.project.name;
+      document.getElementById("projectSubtitle").textContent = data.project.subtitle;
+      document.getElementById("projectLogo").src = data.project.logoFile;
+      document.getElementById("openingBadge").textContent = `الافتتاح للعالم: ${data.project.openingMonth}`;
+      document.getElementById("goalText").textContent = data.project.goalMembers.toLocaleString("en-US");
+      document.getElementById("footerCredit").textContent = data.project.credit;
+
+      const videoEl = document.getElementById("mainVideo");
+      const sourceEl = document.getElementById("videoSource");
+      const downloadEl = document.getElementById("downloadVideo");
+      sourceEl.src = data.project.videoFile;
+      downloadEl.href = data.project.videoFile;
+      videoEl.load();
+
+      const pct = Math.min(100, (data.project.currentMembers / data.project.goalMembers) * 100);
+      document.getElementById("progressLabel").textContent =
+        `${data.project.currentMembers.toLocaleString("en-US")} / ${data.project.goalMembers.toLocaleString("en-US")} (${pct.toFixed(1)}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("navLinks").innerHTML = data.links
+        .map(link => `<a class="btn" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`)
+        .join("");
+
+      document.getElementById("walletsGrid").innerHTML = data.wallets
+        .map(
+          (w, i) => `
+          <div class="wallet-card">
+            <h4>${w.label}</h4>
+            <div class="wallet-addr" id="addr-${i}">${w.address}</div>
+            <button class="btn" onclick="copyAddress('addr-${i}', '${w.network}')">نسخ عنوان ${w.network}</button>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("securityList").innerHTML = data.securityRules
+        .map(rule => `<li>${rule}</li>`)
+        .join("");
+
+      document.getElementById("galleryGrid").innerHTML = data.gallery
+        .map(
+          item => `
+          <article class="gallery-card">
+            <img src="${item.file}" alt="${item.title}" onclick="openModal('${item.file}')" loading="lazy" />
+            <div class="info">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    async function initCarePage() {
+      const embedded = JSON.parse(document.getElementById("care-data").textContent);
+      renderCarePage(embedded);
+
+      try {
+        const res = await fetch("data.json", { cache: "no-store" });
+        if (res.ok) {
+          const externalData = await res.json();
+          renderCarePage(externalData);
+        }
+      } catch (_) {
+        // يعمل تلقائيًا بالبيانات المدمجة داخل الملف عند فتحه محليًا أو بدون data.json
+      }
+    }
+
+    function copyAddress(elementId, network) {
+      const text = document.getElementById(elementId).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.textContent = `تم نسخ عنوان ${network}`;
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 2200);
+      });
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById("imageModal");
+      document.getElementById("modalImg").src = src;
+      modal.classList.add("open");
+    }
+
+    document.addEventListener("DOMContentLoaded", initCarePage);
+  </script>
+</body>
+</html>
