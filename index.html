@@ -3,33 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARE | فيديو المجتمع وبناء المدينة</title>
+  <title>CARE | Care-Aid-Trade</title>
   <style>
     :root {
       --bg: #070d18;
+      --bg-grad: radial-gradient(circle at top, #13233d 0%, #070d18 60%);
       --card: #0f1b2e;
+      --surface: rgba(7, 13, 24, 0.72);
       --gold: #d4af37;
       --gold-light: #f3d26b;
       --emerald: #10b981;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(212, 175, 55, 0.25);
+      --border: rgba(212, 175, 55, 0.28);
+      --security-bg: rgba(16, 185, 129, 0.09);
+      --security-text: #d1fae5;
+      --track: #1b2a44;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6fa;
+      --bg-grad: radial-gradient(circle at top, #e7eef8 0%, #f4f6fa 65%);
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --gold: #a67c00;
+      --gold-light: #8a6500;
+      --emerald: #059669;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.14);
+      --security-bg: rgba(5, 150, 105, 0.08);
+      --security-text: #064e3b;
+      --track: #cbd5e1;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #13233d 0%, var(--bg) 60%);
+      background: var(--bg-grad);
       color: var(--text);
       line-height: 1.7;
       min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     a { color: var(--gold-light); text-decoration: none; }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 20px;
     }
@@ -40,7 +65,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      padding: 16px 0 24px;
+      padding: 16px 0 22px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -56,46 +81,44 @@
       object-fit: cover;
       border-radius: 50%;
       border: 2px solid var(--gold);
-      background: #0f1b2e;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
-      color: var(--gold-light);
-    }
+    .brand h1 { font-size: 1.5rem; color: var(--gold-light); }
+    .brand p { font-size: 0.9rem; color: var(--muted); }
 
-    .brand p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .nav-links {
+    .controls {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      width: 100%;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
+      gap: 8px;
+      padding: 9px 16px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(212, 175, 55, 0.12);
       color: var(--gold-light);
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: 0.2s ease;
-      font-family: inherit;
-      font-size: 0.95rem;
     }
 
-    .btn:hover {
-      background: var(--gold);
-      color: #07101d;
-    }
+    .btn:hover { background: var(--gold); color: #07101d; }
+    .btn.active { background: var(--gold); color: #07101d; }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--gold), #b88b1e);
@@ -103,50 +126,52 @@
       border: none;
     }
 
+    .btn-copy-wallet {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1rem;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(16, 185, 129, 0.18));
+      border: 1px solid var(--gold);
+      color: var(--text);
+    }
+
+    .btn-copy-wallet:hover {
+      background: linear-gradient(135deg, var(--gold), var(--emerald));
+      color: #07101d;
+    }
+
     .hero {
-      margin-top: 26px;
+      margin-top: 24px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
 
-    .hero-top {
-      text-align: center;
-      margin-bottom: 18px;
-    }
+    .hero-top { text-align: center; margin-bottom: 18px; }
 
     .badge {
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
+      color: var(--emerald);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
-    .hero-top h2 {
-      font-size: 1.7rem;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .hero-top p {
-      color: var(--muted);
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .hero-top h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .hero-top p { color: var(--muted); max-width: 760px; margin: 0 auto; }
 
     .video-wrap {
-      position: relative;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #000;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
@@ -160,14 +185,14 @@
     .video-actions {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-top: 16px;
     }
 
     .goal-box {
-      margin-top: 24px;
-      background: rgba(7, 13, 24, 0.7);
+      margin-top: 22px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
@@ -186,140 +211,60 @@
       width: 100%;
       height: 16px;
       border-radius: 999px;
-      background: #1b2a44;
+      background: var(--track);
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--emerald), var(--gold-light));
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
       border-radius: 999px;
       transition: width 0.8s ease;
     }
 
-    .section {
-      margin-top: 32px;
-    }
+    .section { margin-top: 32px; }
 
     .section h3 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       color: var(--gold-light);
       margin-bottom: 16px;
-      border-right: 4px solid var(--gold);
-      padding-right: 12px;
+      padding-inline-start: 12px;
+      border-inline-start: 4px solid var(--gold);
     }
 
     .wallets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
 
-    .wallet-btn-card {
+    .wallet-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.25s ease;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--text);
-      font-family: inherit;
+      gap: 10px;
+      box-shadow: var(--shadow);
     }
 
-    .wallet-btn-card:hover {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.12);
-      transform: translateY(-3px);
-    }
-
-    .wallet-btn-card h4 {
-      color: var(--gold-light);
-      font-size: 1.1rem;
-    }
-
-    .wallet-btn-card span {
-      font-size: 0.85rem;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.15);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .proof-box {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
-    .proof-alert {
-      background: rgba(212, 175, 55, 0.12);
-      border-right: 4px solid var(--gold);
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-      font-size: 0.95rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 650px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .form-group input, .form-group select {
-      background: #08101e;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
+    .wallet-card h4 { color: var(--gold-light); }
+    .wallet-hint { color: var(--muted); font-size: 0.9rem; }
 
     .security-list {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: var(--security-bg);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 14px;
-      padding: 18px 24px;
-      list-style-position: inside;
+      padding: 18px 26px;
     }
 
-    .security-list li {
-      margin-bottom: 8px;
-      color: #d1fae5;
-    }
+    .security-list li { margin-bottom: 8px; color: var(--security-text); }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
@@ -330,6 +275,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow);
     }
 
     .gallery-card img {
@@ -340,24 +286,10 @@
       transition: transform 0.25s ease;
     }
 
-    .gallery-card img:hover {
-      transform: scale(1.03);
-    }
-
-    .gallery-card .info {
-      padding: 14px;
-    }
-
-    .gallery-card h4 {
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      font-size: 1.05rem;
-    }
-
-    .gallery-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .gallery-card img:hover { transform: scale(1.03); }
+    .gallery-card .info { padding: 14px; }
+    .gallery-card h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 1.03rem; }
+    .gallery-card p { color: var(--muted); font-size: 0.9rem; }
 
     .modal {
       position: fixed;
@@ -380,11 +312,11 @@
 
     footer {
       margin-top: 40px;
-      padding: 20px 0 32px;
+      padding: 20px 0 34px;
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .toast {
@@ -394,12 +326,11 @@
       transform: translateX(-50%);
       background: var(--emerald);
       color: #04130d;
-      padding: 12px 24px;
+      padding: 10px 22px;
       border-radius: 999px;
       font-weight: 700;
       display: none;
       z-index: 1000;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
   </style>
 </head>
@@ -407,41 +338,45 @@
   <div class="container">
     <header>
       <div class="brand">
-        <img id="projectLogo" src="logo.jpg" alt="CARE Logo" onerror="this.style.display='none'" />
+        <img id="projectLogo" src="logo.jpg" alt="CARE Logo" />
         <div>
           <h1 id="projectName">CARE</h1>
-          <p id="projectSubtitle">Care-Aid-Trade • مجتمع الخير وبناء المدينة</p>
+          <p id="projectSubtitle"></p>
         </div>
       </div>
+
+      <div class="controls">
+        <button type="button" class="btn" id="themeToggle" onclick="toggleTheme()"></button>
+        <button type="button" class="btn" id="langArBtn" onclick="setLang('ar')">العربية</button>
+        <button type="button" class="btn" id="langEnBtn" onclick="setLang('en')">English</button>
+      </div>
+
       <nav class="nav-links" id="navLinks"></nav>
     </header>
 
     <section class="hero">
       <div class="hero-top">
-        <span class="badge" id="openingBadge">الافتتاح للعالم: أغسطس 2027</span>
-        <h2>فيديو المجتمع المغلق وبناء المدينة الخيرية</h2>
-        <p>
-          ساهم في عمل الخير وبناء المدينة — مجتمع مغلق ينفتح للعالم عند اكتمال
-          <strong id="goalText">15,000</strong> مشترك مؤسس وداعم.
-        </p>
+        <span class="badge" id="openingBadge"></span>
+        <h2 id="heroTitle"></h2>
+        <p id="heroDesc"></p>
       </div>
 
       <div class="video-wrap">
         <video id="mainVideo" controls playsinline preload="metadata" poster="2.jpg">
           <source id="videoSource" src="ki.mp4" type="video/mp4" />
-          متصفحك لا يدعم تشغيل الفيديو مباشرة.
         </video>
       </div>
 
       <div class="video-actions">
-        <a id="downloadVideo" class="btn btn-primary" href="ki.mp4" download>تحميل الفيديو (ki.mp4)</a>
-        <a class="btn" href="#wallets">دعم المشروع والمحافظ</a>
-        <a class="btn" href="#gallery">استعراض الصور</a>
+        <a id="downloadVideo" class="btn btn-primary" href="ki.mp4" download></a>
+        <a id="joinPageBtn" class="btn" href="join.html"></a>
+        <a id="galleryPageBtn" class="btn" href="gallery.html"></a>
+        <a id="walletsJumpBtn" class="btn" href="#wallets"></a>
       </div>
 
       <div class="goal-box">
         <div class="goal-header">
-          <span>تقدّم المشتركين المؤسسين والداعمين</span>
+          <span id="progressTitle"></span>
           <span id="progressLabel">0 / 15,000</span>
         </div>
         <div class="progress-track">
@@ -451,69 +386,380 @@
     </section>
 
     <section class="section" id="wallets">
-      <h3>دعم استكمال البوت والمساهمة في الخير (اضغط على المحفظة لنسخ العنوان المخفي)</h3>
+      <h3 id="walletsSectionTitle"></h3>
       <div class="wallets-grid" id="walletsGrid"></div>
-
-      <div class="proof-box">
-        <div class="proof-alert">
-          <strong>⚠️ شرط الإرسال والتفعيل:</strong> بعد نسخ عنوان المحفظة وإتمام التحويل، يُشترط إرسال <strong>صورة إثبات السحب / التحويل</strong> إلى البريد الرسمي:
-          <strong style="color: var(--gold-light); direction: ltr; display: inline-block;">warriorchart@gmail.com</strong>
-        </div>
-
-        <form id="proofForm">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>اسم المرسل أو حساب تليجرام (@Username):</label>
-              <input type="text" id="senderUser" required placeholder="مثال: @ahmed_user" />
-            </div>
-            <div class="form-group">
-              <label>المحفظة المستخدمة:</label>
-              <select id="walletSelect" required>
-                <option value="USDT (TRC20)">USDT (TRC20)</option>
-                <option value="BNB (BEP20)">BNB (BEP20)</option>
-                <option value="XRP (Ripple)">XRP (Ripple)</option>
-                <option value="InstaPay">InstaPay</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>المبلغ أو رقم العملية (TXID):</label>
-              <input type="text" id="txAmount" required placeholder="أدخل المبلغ أو رمز المعاملة" />
-            </div>
-            <div class="form-group">
-              <label>إرفاق صورة إثبات السحب / التحويل (إجباري):</label>
-              <input type="file" id="proofAttachment" accept="image/*,.pdf" required />
-            </div>
-            <div class="form-group full">
-              <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1.05rem;">
-                ✉️ إرسال إثبات السحب إلى warriorchart@gmail.com
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
     </section>
 
     <section class="section">
-      <h3>أمان مشروع CARE أولًا</h3>
+      <h3 id="securitySectionTitle"></h3>
       <ul class="security-list" id="securityList"></ul>
     </section>
 
     <section class="section" id="gallery">
-      <h3>معرض صور المشروع والمدينة</h3>
+      <h3 id="gallerySectionTitle"></h3>
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
     <footer>
-      <p id="footerCredit">تصميم : ahmed begad</p>
+      <p id="footerCredit"></p>
     </footer>
   </div>
 
   <div class="modal" id="imageModal" onclick="this.classList.remove('open')">
-    <img id="modalImg" src="" alt="عرض الصورة" />
+    <img id="modalImg" src="" alt="Preview" />
   </div>
 
-  <div class="toast" id="toast">تم النسخ بنجاح</div>
+  <div class="toast" id="toast"></div>
 
-  <script src="app.js"></script>
+  <script type="application/json" id="care-data">
+    {
+      "project": {
+        "name": "CARE",
+        "goalMembers": 15000,
+        "currentMembers": 4850,
+        "videoFile": "ki.mp4",
+        "logoFile": "logo.jpg",
+        "ar": {
+          "subtitle": "Care-Aid-Trade • مجتمع الخير وبناء المدينة",
+          "opening": "الافتتاح للعالم: أغسطس 2027",
+          "credit": "تصميم : ahmed begad"
+        },
+        "en": {
+          "subtitle": "Care-Aid-Trade • Charity & City-Building Community",
+          "opening": "Opening to the World: August 2027",
+          "credit": "Designed by Ahmed Begad"
+        }
+      },
+      "registration": {
+        "url": "join.html",
+        "galleryUrl": "gallery.html"
+      },
+      "wallets": [
+        {
+          "network": "TON",
+          "labelAr": "شبكة TON",
+          "labelEn": "TON Network",
+          "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8"
+        },
+        {
+          "network": "TRON",
+          "labelAr": "شبكة TRON (TRC20)",
+          "labelEn": "TRON Network (TRC20)",
+          "address": "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
+        }
+      ],
+      "securityRules": {
+        "ar": [
+          "اعتمد روابط CARE الرسمية فقط.",
+          "لا تصدّق أي تحقق مزيّف (Tap to Verify) ولا تشارك العبارة الاستردادية (Seed Phrase).",
+          "المشروع مخصص للدعم الطبي والتعليمي والمجتمعي الحقيقي."
+        ],
+        "en": [
+          "Use official CARE links only.",
+          "Never trust fake 'Tap to Verify' prompts or share your Seed Phrase.",
+          "Dedicated to real medical, educational, and community aid."
+        ]
+      },
+      "gallery": [
+        {
+          "file": "logo.jpg",
+          "titleAr": "الشعار الرسمي والترحيب",
+          "descAr": "هوية مشروع CARE الذهبية والكحلية.",
+          "titleEn": "Official Welcome Emblem",
+          "descEn": "CARE gold and navy brand identity."
+        },
+        {
+          "file": "2.jpg",
+          "titleAr": "خريطة المدينة المتكاملة",
+          "descAr": "تدمج مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة والجامعة، وتطوير البوت.",
+          "titleEn": "Integrated City Map",
+          "descEn": "Patient aid, cardiac/surgery care, school & university support, and bot development."
+        },
+        {
+          "file": "3.jpg",
+          "titleAr": "ادعم استكمال البوت وساهم في الخير",
+          "descAr": "مساهمتك تساعد في تطوير المنصة وتوسيع نطاق الدعم الخيري.",
+          "titleEn": "Support Bot Completion & Charity",
+          "descEn": "Your contribution helps finish the bot and expand aid."
+        },
+        {
+          "file": "6.jpg",
+          "titleAr": "مشروعنا قائم على أرض الواقع",
+          "descAr": "توزيع المساعدات الطبية والغذائية ودعم الأسر والمجتمع.",
+          "titleEn": "Grounded in Real-World Aid",
+          "descEn": "Medical, food, and family support across communities."
+        },
+        {
+          "file": "5.jpg",
+          "titleAr": "أمان مشروع CARE أولًا",
+          "descAr": "إرشادات الحماية الأساسية للمحفظة والمجتمع من الروابط الوهمية.",
+          "titleEn": "CARE Security First",
+          "descEn": "Core wallet and community protection rules."
+        },
+        {
+          "file": "7.jpg",
+          "titleAr": "حماية من التصيّد والروابط المزيفة",
+          "descAr": "تحقق دائمًا من الهوية الرسمية قبل أي تفاعل.",
+          "titleEn": "Anti-Phishing Protection",
+          "descEn": "Always verify official channels before interacting."
+        },
+        {
+          "file": "game1.png",
+          "titleAr": "تطبيق ولعبة تيليجرام CARE",
+          "descAr": "العب • ابنِ • ساعد • اكسب في عالم واحد متكامل.",
+          "titleEn": "CARE Telegram Game & Mini-App",
+          "descEn": "Play • Build • Help • Earn in one world."
+        },
+        {
+          "file": "game1 (1).jpg",
+          "titleAr": "نسخة إضافية لملصق CARE",
+          "descAr": "واجهة ترويجية إضافية للمشروع والمجتمع.",
+          "titleEn": "Alternate CARE Poster Edition",
+          "descEn": "Additional promotional artwork for the community."
+        }
+      ],
+      "links": [
+        { "labelAr": "قناة @Egyptcoiner", "labelEn": "@Egyptcoiner Channel", "url": "https://t.me/Egyptcoiner" },
+        { "labelAr": "مجموعة @warriorchat", "labelEn": "@warriorchat Group", "url": "https://t.me/warriorchat" },
+        { "labelAr": "حساب @Ahmed_Begad", "labelEn": "@Ahmed_Begad", "url": "https://t.me/Ahmed_Begad" }
+      ]
+    }
+  </script>
+
+  <script>
+    const UI_TEXT = {
+      ar: {
+        pageTitle: "CARE | فيديو المجتمع وبناء المدينة",
+        darkBtn: "الشكل الغامق",
+        lightBtn: "الشكل الفاتح",
+        heroTitle: "فيديو المجتمع المغلق وبناء المدينة الخيرية",
+        heroDesc: "ساهم في عمل الخير وبناء المدينة — مجتمع مغلق ينفتح للعالم عند اكتمال {goal} مشترك مؤسس وداعم.",
+        downloadVideo: "تحميل الفيديو (ki.mp4)",
+        joinPage: "التسجيل وربط المحفظة",
+        galleryPage: "معرض الصور الكامل",
+        walletsJump: "دعم المشروع",
+        progressTitle: "تقدّم المشتركين المؤسسين والداعمين",
+        walletsSection: "دعم استكمال البوت والمساهمة في الخير",
+        walletHint: "العنوان مخفي لسهولة الاستخدام؛ اضغط للنسخ مباشرة إلى محفظتك.",
+        copyWallet: "نسخ عنوان {net}",
+        copied: "تم نسخ عنوان {net} إلى الحافظة",
+        copyErr: "تعذر النسخ تلقائيًا، جرّب عبر HTTPS",
+        securitySection: "أمان مشروع CARE أولًا",
+        gallerySection: "معرض صور المشروع والمدينة",
+        videoFallback: "متصفحك لا يدعم تشغيل الفيديو مباشرة."
+      },
+      en: {
+        pageTitle: "CARE | Community Video & City Building",
+        darkBtn: "Dark Mode",
+        lightBtn: "Light Mode",
+        heroTitle: "Closed Community Video & Charity City Building",
+        heroDesc: "Contribute to charity and city building — a closed community opening to the world at {goal} founding & supporting members.",
+        downloadVideo: "Download Video (ki.mp4)",
+        joinPage: "Register & Connect Wallet",
+        galleryPage: "Full Gallery",
+        walletsJump: "Support Project",
+        progressTitle: "Founding & Supporting Members Progress",
+        walletsSection: "Support Bot Completion & Charity",
+        walletHint: "Addresses are hidden for cleanliness; click to copy directly to your wallet.",
+        copyWallet: "Copy {net} Address",
+        copied: "Copied {net} address to clipboard",
+        copyErr: "Auto-copy failed; try over HTTPS",
+        securitySection: "CARE Security First",
+        gallerySection: "Project & City Gallery",
+        videoFallback: "Your browser does not support direct video playback."
+      }
+    };
+
+    let careData = null;
+    let currentLang = localStorage.getItem("care_lang") || "ar";
+    let currentTheme = localStorage.getItem("care_theme") || "dark";
+
+    function applyTheme(theme) {
+      currentTheme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem("care_theme", currentTheme);
+      updateThemeButton();
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    }
+
+    function updateThemeButton() {
+      const t = UI_TEXT[currentLang];
+      document.getElementById("themeToggle").textContent =
+        currentTheme === "dark" ? t.lightBtn : t.darkBtn;
+    }
+
+    function setLang(lang) {
+      currentLang = lang === "en" ? "en" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      localStorage.setItem("care_lang", currentLang);
+      document.getElementById("langArBtn").classList.toggle("active", currentLang === "ar");
+      document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
+      renderAll();
+    }
+
+    function renderAll() {
+      if (!careData) return;
+      const t = UI_TEXT[currentLang];
+      const p = careData.project;
+      const loc = p[currentLang] || p.ar;
+      const goalFormatted = Number(p.goalMembers).toLocaleString("en-US");
+      const curFormatted = Number(p.currentMembers).toLocaleString("en-US");
+      const pct = Math.min(100, (p.currentMembers / p.goalMembers) * 100);
+
+      document.title = t.pageTitle;
+      updateThemeButton();
+
+      document.getElementById("projectName").textContent = p.name;
+      document.getElementById("projectSubtitle").textContent = loc.subtitle;
+      document.getElementById("projectLogo").src = p.logoFile;
+      document.getElementById("openingBadge").textContent = loc.opening;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").innerHTML =
+        t.heroDesc.replace("{goal}", `<strong>${goalFormatted}</strong>`);
+
+      const videoEl = document.getElementById("mainVideo");
+      const sourceEl = document.getElementById("videoSource");
+      if (sourceEl.getAttribute("src") !== p.videoFile) {
+        sourceEl.src = p.videoFile;
+        videoEl.load();
+      }
+      videoEl.textContent = t.videoFallback;
+
+      const dl = document.getElementById("downloadVideo");
+      dl.href = p.videoFile;
+      dl.textContent = t.downloadVideo;
+
+      document.getElementById("joinPageBtn").href = careData.registration?.url || "join.html";
+      document.getElementById("joinPageBtn").textContent = t.joinPage;
+      document.getElementById("galleryPageBtn").href = careData.registration?.galleryUrl || "gallery.html";
+      document.getElementById("galleryPageBtn").textContent = t.galleryPage;
+      document.getElementById("walletsJumpBtn").textContent = t.walletsJump;
+
+      document.getElementById("progressTitle").textContent = t.progressTitle;
+      document.getElementById("progressLabel").textContent =
+        `${curFormatted} / ${goalFormatted} (${pct.toFixed(1)}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("navLinks").innerHTML = (careData.links || [])
+        .map(link => {
+          const label = currentLang === "ar" ? link.labelAr : link.labelEn;
+          return `<a class="btn" href="${link.url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+        })
+        .join("");
+
+      document.getElementById("walletsSectionTitle").textContent = t.walletsSection;
+      document.getElementById("walletsGrid").innerHTML = (careData.wallets || [])
+        .map((w, i) => {
+          const label = currentLang === "ar" ? w.labelAr : w.labelEn;
+          const copyBtnText = t.copyWallet.replace("{net}", w.network);
+          return `
+            <div class="wallet-card">
+              <h4>${label}</h4>
+              <p class="wallet-hint">${t.walletHint}</p>
+              <button type="button" class="btn btn-copy-wallet" onclick="copyWalletByIndex(${i})">
+                ${copyBtnText}
+              </button>
+            </div>`;
+        })
+        .join("");
+
+      document.getElementById("securitySectionTitle").textContent = t.securitySection;
+      const rules = careData.securityRules?.[currentLang] || careData.securityRules?.ar || [];
+      document.getElementById("securityList").innerHTML = rules.map(r => `<li>${r}</li>`).join("");
+
+      document.getElementById("gallerySectionTitle").textContent = t.gallerySection;
+      document.getElementById("galleryGrid").innerHTML = (careData.gallery || [])
+        .map(item => {
+          const title = currentLang === "ar" ? item.titleAr : item.titleEn;
+          const desc = currentLang === "ar" ? item.descAr : item.descEn;
+          return `
+            <article class="gallery-card">
+              <img src="${item.file}" alt="${title}" onclick="openModal('${item.file}')" loading="lazy" />
+              <div class="info">
+                <h4>${title}</h4>
+                <p>${desc}</p>
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      document.getElementById("footerCredit").textContent = loc.credit;
+    }
+
+    async function writeClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyWalletByIndex(index) {
+      const wallet = careData?.wallets?.[index];
+      if (!wallet?.address) return;
+      const t = UI_TEXT[currentLang];
+      try {
+        await writeClipboard(wallet.address);
+        showToast(t.copied.replace("{net}", wallet.network));
+      } catch (_) {
+        showToast(t.copyErr);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 2400);
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById("imageModal");
+      document.getElementById("modalImg").src = src;
+      modal.classList.add("open");
+    }
+
+    async function init() {
+      careData = JSON.parse(document.getElementById("care-data").textContent);
+      applyTheme(currentTheme);
+      setLang(currentLang);
+
+      try {
+        const res = await fetch("data.json", { cache: "no-store" });
+        if (res.ok) {
+          const external = await res.json();
+          if (external?.project) {
+            careData.project.goalMembers = external.project.goalMembers ?? careData.project.goalMembers;
+            careData.project.currentMembers = external.project.currentMembers ?? careData.project.currentMembers;
+            careData.project.videoFile = external.project.videoFile ?? careData.project.videoFile;
+            careData.project.logoFile = external.project.logoFile ?? careData.project.logoFile;
+          }
+          if (Array.isArray(external?.wallets) && external.wallets.length) {
+            careData.wallets = careData.wallets.map((w, i) => ({
+              ...w,
+              address: external.wallets[i]?.address ?? w.address
+            }));
+          }
+          renderAll();
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
 </body>
 </html>
