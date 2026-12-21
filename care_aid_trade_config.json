@@ -1,126 +1,75 @@
 {
   "project": {
-    "name": "Care Aid Trade",
-    "symbol": "CARE",
-    "tagline": "مجتمع المدينة الفاضلة - المساعدة الإنسانية والتكافل عبر الويب 3",
-    "version": "1.0.0",
-    "repository": "https://github.com/bananajuce/Care-Aid-Trade",
-    "live_url": "https://bananajuce.github.io/Care-Aid-Trade/",
-    "owner": {
-      "name": "Ahmed Begad",
-      "arabic_name": "احمد بجاد",
-      "telegram": "@Ahmed_Begad",
-      "channel": "@Egyptcoiner",
-      "group": "@warriorchat"
-    }
+    "name": "CARE",
+    "subtitle": "Care-Aid-Trade • مجتمع الخير وبناء المدينة",
+    "goalMembers": 15000,
+    "currentMembers": 4850,
+    "openingMonth": "أغسطس 2027",
+    "videoFile": "ki.mp4",
+    "logoFile": "logo.jpg",
+    "credit": "تصميم : ahmed begad"
   },
   "wallets": [
     {
-      "id": "xlm",
-      "asset": "XLM",
-      "network": "Stellar Network",
-      "address": "GCWDI22W77DP4BVTDLF3IR357HUXMPPDGDODJRNMQH6KV24RS2FHELBS",
-      "purpose": "مساهمة اختيارية لبناء وتطوير منظومة Care Aid Trade"
+      "network": "TON",
+      "label": "شبكة TON",
+      "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8"
     },
     {
-      "id": "bnb",
-      "asset": "BNB",
-      "network": "BNB Smart Chain (BEP-20)",
-      "address": "0x3e7183A0A125fbd5b46aa20Ef7f3c65b1f0af73b",
-      "purpose": "مساهمة اختيارية لبناء وتطوير منظومة Care Aid Trade"
-    },
-    {
-      "id": "usdt_erc20",
-      "asset": "USDT",
-      "network": "Ethereum Network (ERC-20)",
-      "address": "0x3e7183a0a125fbd5b46aa20ef7f3c65b1f0af73b",
-      "purpose": "مساهمة اختيارية لبناء وتطوير منظومة Care Aid Trade"
-    },
-    {
-      "id": "usdt_bep20",
-      "asset": "USDT",
-      "network": "BNB Smart Chain (BEP-20)",
-      "address": "0x3e7183a0a125fbd5b46aa20ef7f3c65b1f0af73b",
-      "purpose": "مساهمة اختيارية لبناء وتطوير منظومة Care Aid Trade"
-    },
-    {
-      "id": "ton",
-      "asset": "TON / GRAM",
-      "network": "TON Network",
-      "address": "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8",
-      "purpose": "مساهمة اختيارية لبناء وتطوير منظومة Care Aid Trade"
+      "network": "TRON",
+      "label": "شبكة TRON (TRC20)",
+      "address": "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
     }
   ],
-  "membership_tiers": [
+  "securityRules": [
+    "اعتمد روابط CARE الرسمية فقط.",
+    "لا تصدّق أي تحقق مزيّف (Tap to Verify) ولا تشارك العبارة الاستردادية (Seed Phrase).",
+    "المشروع مخصص للدعم الطبي والتعليمي والمجتمعي الحقيقي."
+  ],
+  "gallery": [
     {
-      "id": "citizen",
-      "name_ar": "مواطن داعم",
-      "name_en": "Supporting Citizen",
-      "welcome_xp": 150,
-      "benefits": [
-        "الانضمام لقاعدة بيانات المدينة الفاضلة",
-        "إمكانية تبادل الخدمات والأدوية بعملات اللعبة CARE",
-        "متابعة رحلة العضو والنقاط داخل الموقع وبوت تيليجرام"
-      ]
+      "file": "2.jpg",
+      "title": "خريطة المدينة المتكاملة",
+      "desc": "تدمج مساعدة المرضى، عمليات القلب والجراحة، مصروفات المدرسة والجامعة، وتطوير البوت."
     },
     {
-      "id": "specialist",
-      "name_ar": "متخصص / مقدم خدمة",
-      "name_en": "Specialist / Provider",
-      "welcome_xp": 250,
-      "benefits": [
-        "ظهور موثق في دليل الدولة والتخصص",
-        "استقبال طلبات المساعدة والخدمات من الأعضاء",
-        "مكافآت XP إضافية عند إتمام المبادلات الإنسانية"
-      ]
+      "file": "3.jpg",
+      "title": "ادعم استكمال البوت وساهم في الخير",
+      "desc": "مساهمتك تساعد في تطوير المنصة وتوسيع نطاق الدعم الخيري."
     },
     {
-      "id": "builder",
-      "name_ar": "مؤسس / شريك بناء",
-      "name_en": "Founder / Builder Partner",
-      "welcome_xp": 500,
-      "benefits": [
-        "أولوية في المزايا المستقبلية والإدراج",
-        "شارة شريك البناء في رحلة العضو",
-        "تقارير دورية عن تقدم المشروع"
-      ]
+      "file": "6.jpg",
+      "title": "مشروعنا قائم على أرض الواقع",
+      "desc": "توزيع المساعدات الطبية والغذائية ودعم الأسر والمجتمع."
+    },
+    {
+      "file": "5.jpg",
+      "title": "أمان مشروع CARE أولًا",
+      "desc": "إرشادات الحماية الأساسية للمحفظة والمجتمع من الروابط الوهمية."
+    },
+    {
+      "file": "7.jpg",
+      "title": "حماية من التصيّد والروابط المزيفة",
+      "desc": "تحقق دائمًا من الهوية الرسمية قبل أي تفاعل."
+    },
+    {
+      "file": "game1.png",
+      "title": "تطبيق ولعبة تيليجرام CARE",
+      "desc": "العب • ابنِ • ساعد • اكسب في عالم واحد متكامل."
     }
   ],
-  "roles": [
-    "طبيب",
-    "صيدلي",
-    "ممرض",
-    "مهندس",
-    "معالج",
-    "منشئ محتوى",
-    "متطوع / داعم"
-  ],
-  "genders": [
-    "ذكر",
-    "أنثى"
-  ],
-  "supported_networks": [
-    "TON",
-    "BNB Smart Chain (Binance)",
-    "Ethereum (MetaMask)",
-    "OKX",
-    "Solana",
-    "Pump.fun"
-  ],
-  "owner_gate": {
-    "access_code": "CARE-ADMIN-2026",
-    "note": "يفضل نقل التحقق من الكود السري إلى خادم خلفي (Backend / Edge Function) قبل الإطلاق الكامل لحمايته من الظهور في الكود المصدري."
-  },
-  "xp_and_anti_fraud": {
-    "welcome_bonus_xp": 150,
-    "exchange_completion_xp": 50,
-    "formula": "XP_Total = (Base_Action_XP * Role_Multiplier * Trust_Score) - Fraud_Penalty",
-    "anti_fraud_indicators": [
-      "تكرار التسجيل من نفس الجهاز أو المحفظة",
-      "تفاعلات سريعة غير طبيعية في زمن قياسي",
-      "عمليات تبادل دائرية متكررة بين نفس الحسابين",
-      "عدم تطابق بيانات الدولة أو التخصص"
-    ]
-  },
-  "members": []
+  "links": [
+    {
+      "label": "قناة @Egyptcoiner",
+      "url": "https://t.me/Egyptcoiner"
+    },
+    {
+      "label": "مجموعة @warriorchat",
+      "url": "https://t.me/warriorchat"
+    },
+    {
+      "label": "حساب @Ahmed_Begad",
+      "url": "https://t.me/Ahmed_Begad"
+    }
+  ]
 }
