@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARE | Care-Aid-Trade — المنصة الفاتحة المتكاملة</title>
+  <title>CARE | Care-Aid-Trade — Bilingual Platform</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #f6f8fc;
+      --bg: #f4f7fb;
       --surface: #ffffff;
-      --surface-2: #eef3f9;
-      --border: #dbe3ee;
+      --surface-2: #edf2f8;
+      --border: #cbd5e1;
       --text: #0f172a;
-      --muted: #5b687c;
+      --muted: #475569;
       --accent: #0f766e;
       --accent-soft: #ccfbf1;
       --gold: #b45309;
@@ -21,45 +21,43 @@
       --sell: #dc2626;
       --ton: #0284c7;
       --ema: #2563eb;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
+      opacity: 1;
     }
     .hidden { display: none !important; }
 
-    /* فلاش دخول ناعم */
+    /* فلاش سريع لا يعيق العرض أبدًا */
     #flashOverlay {
       position: fixed; inset: 0; z-index: 4000; pointer-events: none;
-      opacity: 0; transform: scale(0.85);
-      background: radial-gradient(circle, #ffffff 0%, #ccfbf1 45%, rgba(255,255,255,0) 78%);
-      transition: opacity .35s ease, transform .65s ease;
+      opacity: 0; background: #ffffff; transition: opacity .25s ease;
     }
-    #flashOverlay.show { opacity: 1; transform: scale(1.6); }
+    #flashOverlay.show { opacity: .88; }
 
-    /* صفحة البداية الفاتحة */
+    /* البوابة */
     #welcomeGate {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 22px;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .gate-box {
-      width: 100%; max-width: 980px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px; padding: 30px; box-shadow: var(--shadow); text-align: center;
+      width: 100%; max-width: 1000px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px; box-shadow: var(--shadow); text-align: center;
     }
-    .gate-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
     .gate-brand img {
-      width: 86px; height: 86px; border-radius: 50%; object-fit: cover;
-      border: 3px solid var(--gold); box-shadow: 0 8px 20px rgba(180,83,9,.16);
+      width: 84px; height: 84px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold); margin-bottom: 10px;
     }
     .greetings {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 16px 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 16px 0;
     }
     .greet-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: .9rem;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: .88rem;
     }
     .gender-bar { display: flex; justify-content: center; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
     .gender-chip {
@@ -67,13 +65,12 @@
       background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer;
     }
     .gender-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .langs { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
 
-    /* شريط علوي وتنقل */
+    /* الهيدر والتنقل */
     .topbar {
-      position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 60; background: var(--surface);
       border-bottom: 1px solid var(--border); padding: 12px 18px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
@@ -84,13 +81,12 @@
     .container { max-width: 1480px; margin: 0 auto; padding: 16px; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
     .card-title {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      font-size: .98rem; font-weight: 800; color: var(--text); margin-bottom: 12px;
-      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+      font-size: .98rem; font-weight: 800; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
     .badge { background: var(--gold-soft); color: var(--gold); padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; }
 
@@ -106,13 +102,12 @@
     .btn-sell { background: var(--sell); color: #fff; border: none; }
     .btn-ton { background: var(--ton); color: #fff; border: none; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
-
-    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .kpi span { display: block; font-size: .78rem; color: var(--muted); }
-    .kpi strong { display: block; font-size: 1.15rem; margin-top: 4px; color: var(--text); }
+    .kpi strong { display: block; font-size: 1.12rem; margin-top: 4px; }
 
     .pro-layout { display: grid; grid-template-columns: 250px 1fr 340px; gap: 12px; }
     @media (max-width: 1180px) { .pro-layout { grid-template-columns: 1fr; } }
@@ -124,61 +119,63 @@
     }
 
     canvas#chartCanvas {
-      width: 100%; height: 320px; border-radius: 14px; border: 1px solid var(--border);
-      background: #fbfdff; display: block;
+      width: 100%; height: 320px; border-radius: 12px; border: 1px solid var(--border);
+      background: #ffffff; display: block;
     }
     .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     @media (max-width: 720px) { .scenarios { grid-template-columns: 1fr; } }
-    .sc-box {
-      background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; font-size: .82rem; cursor: pointer;
-    }
+    .sc-box { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem; cursor: pointer; }
     .sc-box.active { border-color: var(--accent); background: var(--accent-soft); }
 
+    .ad-strip {
+      background: #fffbeb; border: 1.5px dashed #d97706; color: #92400e;
+      border-radius: 12px; padding: 11px; text-align: center; font-size: .86rem; font-weight: 700; margin-bottom: 14px;
+    }
     .notice {
       margin-top: 12px; padding: 12px 14px; border-radius: 12px;
       background: var(--gold-soft); border: 1px solid #fcd34d; color: #78350f; font-size: .84rem;
     }
-    .ad-strip {
-      background: #fffbeb; border: 1.5px dashed #d97706; color: #92400e;
-      border-radius: 14px; padding: 11px; text-align: center; font-size: .86rem; font-weight: 700; margin-bottom: 14px;
-    }
-
-    .gallery-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .gallery-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .gallery-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .gallery-card img { width: 100%; height: 185px; object-fit: cover; display: block; background: var(--surface-2); }
     .gallery-card .cap { padding: 10px 12px; font-size: .86rem; font-weight: 700; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: .83rem; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    html[dir="ltr"] th, html[dir="ltr"] td { text-align: left; }
     th { background: var(--surface-2); color: var(--muted); }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: var(--text); color: #fff; padding: 10px 20px; border-radius: 999px;
-      font-weight: 700; z-index: 9999; display: none; box-shadow: var(--shadow);
+      font-weight: 700; z-index: 9999; display: none;
     }
   </style>
 </head>
 <body>
   <div id="flashOverlay"></div>
 
-  <!-- 1. البداية الفاتحة -->
+  <!-- 1. البوابة ثنائية اللغة -->
   <section id="welcomeGate">
     <div class="gate-box">
       <div class="gate-brand">
-        <img src="logo.jpg" alt="CARE" />
+        <img src="logo.jpg" alt="CARE" onerror="this.style.display='none'" />
         <h1 style="font-size:1.7rem">CARE — Care-Aid-Trade</h1>
-        <p style="color:var(--muted)">المدينة الفاضلة • تصميم : ahmed begad • واجهة فاتحة متكاملة</p>
+        <p id="gateSub" style="color:var(--muted)">المدينة الفاضلة • Designed by Ahmed Begad • Bilingual Light Edition</p>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px">
+        <button type="button" class="btn active" id="langArBtn" onclick="setLang('ar')">العربية (AR)</button>
+        <button type="button" class="btn" id="langEnBtn" onclick="setLang('en')">English (EN)</button>
       </div>
 
       <div class="greetings">
-        <div class="greet-card"><strong>الإسلام:</strong> السلام عليكم ورحمة الله وبركاته</div>
-        <div class="greet-card"><strong>المسيحية:</strong> سلام المسيح يكون معكم</div>
-        <div class="greet-card"><strong>اليهودية:</strong> شالوم عليخيم</div>
-        <div class="greet-card"><strong>البوذية:</strong> سلام ويقظة للجميع</div>
-        <div class="greet-card"><strong>الهندوسية:</strong> ناماستي — السلام في قلبك</div>
-        <div class="greet-card"><strong>إنساني:</strong> سلام ومحبة لكل البشر</div>
+        <div class="greet-card"><strong>Islam / الإسلام:</strong> السلام عليكم ورحمة الله وبركاته</div>
+        <div class="greet-card"><strong>Christianity / المسيحية:</strong> Peace of Christ be with you</div>
+        <div class="greet-card"><strong>Judaism / اليهودية:</strong> Shalom Aleichem • شالوم عليخيم</div>
+        <div class="greet-card"><strong>Buddhism / البوذية:</strong> Peace & mindfulness to all</div>
+        <div class="greet-card"><strong>Hinduism / الهندوسية:</strong> Namaste • ناماستي</div>
+        <div class="greet-card"><strong>Humanity / إنساني:</strong> Peace & care for everyone</div>
       </div>
 
       <div class="gender-bar">
@@ -186,58 +183,56 @@
         <button type="button" class="gender-chip" id="chipFemale" onclick="selectGender('أنثى')">أنثى • Female</button>
       </div>
 
-      <div class="langs">
-        أهلاً وسهلاً • Welcome • Bienvenido • Добро пожаловать • Bienvenue • Willkommen
-      </div>
-
-      <button type="button" class="btn btn-primary" style="padding:12px 26px;font-size:1rem" onclick="enterPlatform()">
-        أهلاً وسهلاً • دخول المنصة
+      <button type="button" class="btn btn-primary" id="enterBtn" style="padding:12px 28px;font-size:1rem" onclick="enterPlatform()">
+        أهلاً وسهلاً • Enter Platform
       </button>
     </div>
   </section>
 
-  <!-- 2. المنصة الرئيسية (صفحة واحدة متكاملة) -->
+  <!-- 2. المنصة الكاملة -->
   <div id="platformApp" class="hidden">
     <header class="topbar">
       <div class="brand">
-        <img src="logo.jpg" alt="CARE" />
+        <img src="logo.jpg" alt="CARE" onerror="this.style.display='none'" />
         <div>
           <strong>CARE PRO</strong>
-          <div id="headerSummary" style="font-size:.78rem;color:var(--muted)">عضو مؤسس • ذكر • أغسطس (15,000)</div>
+          <div id="headerSummary" style="font-size:.78rem;color:var(--muted)">Founder • Male • August (15,000)</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn" onclick="setLang('ar')">AR</button>
+        <button class="btn" onclick="setLang('en')">EN</button>
         <span class="badge">USDT: <span id="topUsdt">2,500.00</span></span>
         <span class="badge">CARE: <span id="topCare">12,450</span></span>
-        <span class="badge" id="topRank">مؤسس L1</span>
-        <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
-        <button class="btn" onclick="withdrawFunds()">سحب</button>
-        <button class="btn btn-buy" onclick="directDeposit()">إيداع مباشر</button>
-        <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="recordOp('STON.fi','TON',financeAmt.value+' USDT','فتح STON.fi')">إيداع على STON.fi</a>
+        <span class="badge" id="topRank">Founder L1</span>
+        <button class="btn btn-gold" data-i18n="upgrade" onclick="upgradeRank()">ترقية / Upgrade</button>
+        <button class="btn" data-i18n="withdraw" onclick="withdrawFunds()">سحب / Withdraw</button>
+        <button class="btn btn-buy" data-i18n="deposit" onclick="directDeposit()">إيداع مباشر / Deposit</button>
+        <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="recordOp('STON.fi','TON',financeAmt.value+' USDT','STON.fi')">STON.fi</a>
       </div>
     </header>
 
-    <nav class="nav" id="navTabs">
-      <button class="btn tab-btn active" data-tab="exchange" onclick="switchTab('exchange')">التداول والتوقع</button>
-      <button class="btn tab-btn" data-tab="membership" onclick="switchTab('membership')">العضوية والأشخاص</button>
-      <button class="btn tab-btn" data-tab="gallery" onclick="switchTab('gallery')">الصور والبطاقات</button>
-      <button class="btn tab-btn" data-tab="ledger" onclick="switchTab('ledger')">السجل والضغطات</button>
+    <nav class="nav">
+      <button class="btn tab-btn active" data-tab="exchange" data-i18n="tabExchange" onclick="switchTab('exchange')">التداول والتوقع / Exchange</button>
+      <button class="btn tab-btn" data-tab="membership" data-i18n="tabMembership" onclick="switchTab('membership')">العضوية والأشخاص / People</button>
+      <button class="btn tab-btn" data-tab="gallery" data-i18n="tabGallery" onclick="switchTab('gallery')">الصور / Gallery</button>
+      <button class="btn tab-btn" data-tab="ledger" data-i18n="tabLedger" onclick="switchTab('ledger')">السجل والضغطات / Audit Log</button>
     </nav>
 
     <main class="container">
-      <div class="ad-strip">مساحة إعلانية #1 — رعاية بوابة CARE • توزيع 100,000,000 عملة لأول 15,000 مساهم</div>
+      <div class="ad-strip" data-i18n="ad1">مساحة إعلانية #1 • Ad Slot #1 — 100,000,000 CARE for first 15,000 founders</div>
 
-      <!-- تبويب التداول والتوقع -->
+      <!-- التداول والتوقع -->
       <section id="tab-exchange" class="tab-panel">
         <div class="pro-layout">
           <aside class="card">
-            <div class="card-title"><span>الأسواق والتعامل</span></div>
+            <div class="card-title"><span data-i18n="markets">الأسواق / Markets</span></div>
             <div id="marketList"></div>
-            <label>تعامل مع عضو</label>
-            <input id="peerName" placeholder="مثال: صيدلي #104" />
-            <label>قيمة التعامل (CARE)</label>
+            <label data-i18n="peerName">تعامل عضو / Peer Member</label>
+            <input id="peerName" placeholder="Pharmacist #104" />
+            <label data-i18n="peerAmt">القيمة / Amount (CARE)</label>
             <input id="peerAmt" type="number" value="250" />
-            <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="sendPeer()">تنفيذ تعامل عضو</button>
+            <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="sendPeer()" data-i18n="sendPeer">إرسال / Send</button>
           </aside>
 
           <section class="card">
@@ -248,112 +243,102 @@
                 <button class="btn" onclick="setTf('1H')">1H</button>
                 <button class="btn" onclick="setTf('4H')">4H</button>
                 <button class="btn" onclick="setTf('1D')">1D</button>
-                <button class="btn btn-gold" onclick="recalcForecast()">تحديث التوقع</button>
+                <button class="btn btn-gold" onclick="recalcForecast()" data-i18n="updateForecast">تحديث / Update</button>
               </div>
             </div>
             <canvas id="chartCanvas" width="900" height="320"></canvas>
             <div class="scenarios" id="scenariosGrid"></div>
             <div class="grid-4" style="margin-top:10px" id="metricsGrid"></div>
-            <div class="notice">
-              <strong>ملاحظة أمان وواقعية:</strong> التنفيذ الفعلي للصفقات أو الإيداعات على الشبكة يتم عبر محافظ أو منصات خارجية؛ أما التوقعات الفنية (EMA 200 / MFI) فهي أداة مساعدة وليست توصية استثمارية (DYOR).
+            <div class="notice" data-i18n="disclaimer">
+              تنبيه: المؤشرات (EMA 200 / MFI) أداة تحليل وليست نصيحة استثمارية (DYOR). • Note: Indicators are analytical aids, not financial advice (DYOR).
             </div>
           </section>
 
           <aside class="card">
-            <div class="card-title"><span>لوحة التنفيذ والمالية</span><span class="badge" id="tfBadge">1H</span></div>
-            <label>السعر (USDT)</label>
+            <div class="card-title"><span data-i18n="execution">التنفيذ والمالية / Execution</span><span class="badge" id="tfBadge">1H</span></div>
+            <label>Price (USDT)</label>
             <input id="orderPrice" type="number" step="0.0001" value="0.0420" oninput="calcTotal()" />
-            <label>الكمية (CARE)</label>
+            <label>Quantity (CARE)</label>
             <input id="orderQty" type="number" value="1000" oninput="calcTotal()" />
-            <label>الإجمالي التقديري</label>
+            <label>Total</label>
             <input id="orderTotal" type="text" readonly />
             <div class="grid-2" style="margin-top:10px">
-              <button class="btn btn-buy" onclick="executeTrade('شراء')">شراء مباشر</button>
-              <button class="btn btn-sell" onclick="executeTrade('بيع')">بيع مباشر</button>
+              <button class="btn btn-buy" onclick="executeTrade('شراء')">شراء / Buy</button>
+              <button class="btn btn-sell" onclick="executeTrade('بيع')">بيع / Sell</button>
             </div>
-
             <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
-            <label>شبكة الإيداع المباشر (نسخ مخفي)</label>
-            <select id="depositNet">
-              <option value="TON">TON</option>
-              <option value="TRON">TRON</option>
-            </select>
-            <label>مبلغ العملية (USDT)</label>
+            <label>Network</label>
+            <select id="depositNet"><option value="TON">TON</option><option value="TRON">TRON</option></select>
+            <label>Amount (USDT)</label>
             <input id="financeAmt" type="number" value="100" />
             <div class="grid-2" style="margin-top:10px">
-              <button class="btn btn-gold" onclick="upgradeRank()">زر ترقية</button>
-              <button class="btn" onclick="withdrawFunds()">زر سحب</button>
-              <button class="btn btn-buy" style="grid-column:1/-1" onclick="directDeposit()">إيداع مباشر</button>
-              <a class="btn btn-ton" style="grid-column:1/-1" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="recordOp('STON.fi','TON',financeAmt.value+' USDT','فتح STON.fi')">إيداع على STON.fi</a>
+              <button class="btn btn-gold" onclick="upgradeRank()">ترقية / Upgrade</button>
+              <button class="btn" onclick="withdrawFunds()">سحب / Withdraw</button>
+              <button class="btn btn-buy" style="grid-column:1/-1" onclick="directDeposit()">إيداع مباشر / Direct Deposit</button>
+              <a class="btn btn-ton" style="grid-column:1/-1" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="recordOp('STON.fi','TON',financeAmt.value+' USDT','STON.fi')">STON.fi Deposit</a>
             </div>
           </aside>
         </div>
       </section>
 
-      <!-- تبويب العضوية والأشخاص -->
+      <!-- العضوية والأشخاص -->
       <section id="tab-membership" class="tab-panel hidden">
         <div class="card">
-          <div class="card-title"><span>بطاقة العضو والبيانات التفصيلية</span></div>
+          <div class="card-title"><span data-i18n="memberCard">بطاقة العضو / Member Card</span></div>
           <form class="grid-4" onsubmit="saveMember(event)">
-            <div><label>الاسم</label><input id="mName" required /></div>
-            <div>
-              <label>النوع</label>
-              <select id="mGender"><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select>
-            </div>
-            <div><label>الدولة</label><select id="mCountry"></select></div>
-            <div><label>المدينة / المكان</label><input id="mCity" required /></div>
-            <div><label>الوظيفة / الحالة</label><select id="mJob" onchange="toggleDisease()"></select></div>
-            <div id="diseaseBox" class="hidden"><label>نوع المرض</label><select id="mDisease"></select></div>
-            <div id="diseaseNoteBox" class="hidden"><label>تفصيل إضافي للحالة</label><input id="mDiseaseNote" placeholder="اكتب تفاصيل الحالة" /></div>
-            <div style="display:flex;align-items:flex-end">
-              <button class="btn btn-primary" style="width:100%" type="submit">حفظ البيانات</button>
-            </div>
+            <div><label>Name / الاسم</label><input id="mName" required /></div>
+            <div><label>Gender / النوع</label><select id="mGender"><option value="ذكر">ذكر / Male</option><option value="أنثى">أنثى / Female</option></select></div>
+            <div><label>Country / الدولة</label><select id="mCountry"></select></div>
+            <div><label>City / المدينة</label><input id="mCity" required /></div>
+            <div><label>Role / المهنة</label><select id="mJob" onchange="toggleDisease()"></select></div>
+            <div id="diseaseBox" class="hidden"><label>Condition / المرض</label><select id="mDisease"></select></div>
+            <div id="diseaseNoteBox" class="hidden"><label>Details / تفصيل</label><input id="mDiseaseNote" /></div>
+            <div style="display:flex;align-items:flex-end"><button class="btn btn-primary" style="width:100%" type="submit">Save / حفظ</button></div>
           </form>
         </div>
-
         <div class="card">
-          <div class="card-title"><span>الأشخاص (الوظيفة • الرتبة • المكان • الأرباح)</span></div>
+          <div class="card-title"><span data-i18n="peopleTitle">الأشخاص / People (Role • Rank • Location • Earnings)</span></div>
           <div class="grid-4" id="peopleGrid"></div>
         </div>
       </section>
 
-      <!-- تبويب الصور المرفقة فقط -->
+      <!-- الصور المرفقة فقط -->
       <section id="tab-gallery" class="tab-panel hidden">
         <div class="card">
-          <div class="card-title"><span>المعرض البصري (الصور المرفقة فقط)</span></div>
+          <div class="card-title"><span data-i18n="galleryTitle">الصور المرفقة / Attached Images</span></div>
           <div class="grid-4">
-            <div class="gallery-card"><img src="logo.jpg" alt="logo" /><div class="cap">شعار CARE</div></div>
-            <div class="gallery-card"><img src="2.jpg" alt="2" /><div class="cap">خريطة المدينة</div></div>
-            <div class="gallery-card"><img src="3.jpg" alt="3" /><div class="cap">دعم البوت</div></div>
-            <div class="gallery-card"><img src="5.jpg" alt="5" /><div class="cap">الأمان أولًا</div></div>
-            <div class="gallery-card"><img src="6.jpg" alt="6" /><div class="cap">توزيع ميداني</div></div>
-            <div class="gallery-card"><img src="7.jpg" alt="7" /><div class="cap">حماية الحسابات</div></div>
-            <div class="gallery-card"><img src="game1.png" alt="game1" /><div class="cap">واجهة اللعبة</div></div>
-            <div class="gallery-card"><img src="game1 (1).jpg" alt="game1 alt" /><div class="cap">ملصق المدينة</div></div>
+            <div class="gallery-card"><img src="logo.jpg" alt="logo" /><div class="cap">CARE Logo</div></div>
+            <div class="gallery-card"><img src="2.jpg" alt="2" /><div class="cap">City Map / الخريطة</div></div>
+            <div class="gallery-card"><img src="3.jpg" alt="3" /><div class="cap">Bot Support / الدعم</div></div>
+            <div class="gallery-card"><img src="5.jpg" alt="5" /><div class="cap">Safety / الأمان</div></div>
+            <div class="gallery-card"><img src="6.jpg" alt="6" /><div class="cap">Field Impact / الأثر</div></div>
+            <div class="gallery-card"><img src="7.jpg" alt="7" /><div class="cap">Anti-Phishing / الحماية</div></div>
+            <div class="gallery-card"><img src="game1.png" alt="game1" /><div class="cap">Game UI / اللعبة</div></div>
+            <div class="gallery-card"><img src="game1 (1).jpg" alt="game1 alt" /><div class="cap">Poster / ملصق</div></div>
           </div>
         </div>
       </section>
 
-      <!-- تبويب السجل والضغطات -->
+      <!-- السجل والضغطات -->
       <section id="tab-ledger" class="tab-panel hidden">
         <div class="card">
           <div class="card-title">
-            <span>سجل العمليات الكامل</span>
-            <button class="btn btn-gold" onclick="exportJson()">تصدير JSON</button>
+            <span data-i18n="opsTitle">سجل العمليات / Operations Log</span>
+            <button class="btn btn-gold" onclick="exportJson()">Export JSON</button>
           </div>
           <div class="table-wrap">
-            <table><thead><tr><th>الوقت</th><th>النوع</th><th>الشبكة</th><th>القيمة</th><th>الرتبة</th><th>ملاحظة</th></tr></thead><tbody id="opsBody"></tbody></table>
+            <table><thead><tr><th>Time</th><th>Type</th><th>Network</th><th>Amount</th><th>Rank</th><th>Note</th></tr></thead><tbody id="opsBody"></tbody></table>
           </div>
         </div>
         <div class="card">
-          <div class="card-title"><span>سجل كل ضغطة (Click Log)</span></div>
+          <div class="card-title"><span data-i18n="clicksTitle">سجل كل ضغطة / Click Log</span></div>
           <div class="table-wrap">
-            <table><thead><tr><th>الوقت</th><th>العنصر</th><th>الإحداثيات</th></tr></thead><tbody id="clicksBody"></tbody></table>
+            <table><thead><tr><th>Time</th><th>Element</th><th>Coords</th></tr></thead><tbody id="clicksBody"></tbody></table>
           </div>
         </div>
       </section>
 
-      <div class="ad-strip">مساحة إعلانية #2 — جاهزة للتسويق والرعاية</div>
+      <div class="ad-strip" data-i18n="ad2">مساحة إعلانية #2 • Ad Slot #2 — Ready for Sponsors</div>
     </main>
   </div>
 
@@ -365,18 +350,18 @@
       TRON: "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
     };
     const COUNTRIES = [
-      "🇪🇬 مصر (+20)", "🇸🇦 السعودية (+966)", "🇦🇪 الإمارات (+971)", "🇶🇦 قطر (+974)",
-      "🇰🇼 الكويت (+965)", "🇯🇴 الأردن (+962)", "🇲🇦 المغرب (+212)", "🇹🇳 تونس (+216)",
-      "🇺🇸 أمريكا (+1)", "🇬🇧 بريطانيا (+44)", "🇩🇪 ألمانيا (+49)", "🇫🇷 فرنسا (+33)", "🇪🇸 إسبانيا (+34)"
+      "🇪🇬 Egypt / مصر (+20)", "🇸🇦 Saudi Arabia / السعودية (+966)", "🇦🇪 UAE / الإمارات (+971)",
+      "🇶🇦 Qatar / قطر (+974)", "🇰🇼 Kuwait / الكويت (+965)", "🇯🇴 Jordan / الأردن (+962)",
+      "🇺🇸 USA / أمريكا (+1)", "🇬🇧 UK / بريطانيا (+44)", "🇩🇪 Germany / ألمانيا (+49)"
     ];
     const JOBS = [
-      "مريض", "تلميذ", "طالب", "جراحة", "إيجار منزل",
-      "طبيب", "ممرضة", "صيدلي", "محامٍ", "مدرس", "مهندس", "محاسب",
-      "مطور بوتات", "مصمم جرافيك", "محلل رقمي", "صنايعي", "كهربائي", "سباك", "نجار", "متطوع إنساني"
+      "مريض / Patient", "تلميذ / Pupil", "طالب / Student", "جراحة / Surgery", "إيجار منزل / Housing",
+      "طبيب / Doctor", "ممرضة / Nurse", "صيدلي / Pharmacist", "محامٍ / Lawyer", "مدرس / Teacher",
+      "مهندس / Engineer", "محاسب / Accountant", "مطور بوتات / Bot Dev", "مصمم جرافيك / Designer", "صنايعي / Craftsman"
     ];
     const DISEASES = [
-      "السكري", "ارتفاع ضغط الدم", "أمراض القلب", "الربو", "الفشل الكلوي",
-      "أمراض الكبد", "الأنيميا", "الغدة الدرقية", "المفاصل والروماتويد", "أخرى"
+      "Diabetes / السكري", "Hypertension / الضغط", "Heart / القلب", "Asthma / الربو",
+      "Kidney / الكلى", "Liver / الكبد", "Anemia / الأنيميا", "Thyroid / الغدة", "Other / أخرى"
     ];
     const MARKETS = [
       { pair: "CARE/USDT", price: 0.0420, chg: "+6.4%" },
@@ -384,41 +369,38 @@
       { pair: "BTC/USDT",  price: 98450,  chg: "+1.8%" },
       { pair: "SOL/USDT",  price: 214.5,  chg: "-0.9%" }
     ];
-    const RANKS = ["مؤسس L1", "داعم فضي L2", "شريك ذهبي L3", "قائد مدينة L4", "سفير CARE L5"];
+    const RANKS = ["Founder L1", "Silver L2", "Gold L3", "City Lead L4", "CARE Ambassador L5"];
 
     let state = {
-      gender: "ذكر",
-      pair: "CARE/USDT",
-      price: 0.0420,
-      tf: "1H",
-      scenario: "bull",
-      rankIdx: 0,
-      usdt: 2500,
-      care: 12450,
-      member: { name: "عضو مؤسس", gender: "ذكر", country: COUNTRIES[0], city: "القاهرة", job: "مطور بوتات", disease: "", diseaseNote: "" },
+      lang: "ar", gender: "ذكر", pair: "CARE/USDT", price: 0.0420, tf: "1H", scenario: "bull",
+      rankIdx: 0, usdt: 2500, care: 12450,
+      member: { name: "Ahmed Begad", gender: "ذكر", country: COUNTRIES[0], city: "Cairo", job: "مصمم جرافيك / Designer", disease: "", diseaseNote: "" },
       people: [
-        { name: "أحمد بجاد", job: "مصمم ومطور", rank: "مؤسس L3", location: "القاهرة", earnings: 18400 },
-        { name: "د. سارة منصور", job: "طبيب", rank: "داعم فضي L2", location: "الجيزة", earnings: 9200 },
-        { name: "كريم حسن", job: "صيدلي", rank: "مؤسس L2", location: "الإسكندرية", earnings: 7650 }
+        { name: "Ahmed Begad", job: "Designer / مصمم", rank: "Gold L3", location: "Cairo", earnings: 18400 },
+        { name: "Dr. Sara Mansour", job: "Doctor / طبيب", rank: "Silver L2", location: "Giza", earnings: 9200 },
+        { name: "Karim Hassan", job: "Pharmacist / صيدلي", rank: "Founder L1", location: "Alexandria", earnings: 7650 }
       ],
-      ops: [],
-      clicks: []
+      ops: [], clicks: []
     };
 
-    (function loadSaved() {
-      try {
-        const raw = JSON.parse(localStorage.getItem("care_light_single_v1") || "null");
-        if (raw) state = { ...state, ...raw, member: { ...state.member, ...(raw.member || {}) } };
-      } catch (_) {}
-    })();
+    try {
+      const raw = JSON.parse(localStorage.getItem("care_bilingual_v1") || "null");
+      if (raw) state = { ...state, ...raw, member: { ...state.member, ...(raw.member || {}) } };
+    } catch (_) {}
 
-    function saveState() {
-      localStorage.setItem("care_light_single_v1", JSON.stringify(state));
-    }
+    function saveState() { localStorage.setItem("care_bilingual_v1", JSON.stringify(state)); }
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.style.display = "block";
       clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+    function setLang(lang) {
+      state.lang = lang === "en" ? "en" : "ar";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      langArBtn.classList.toggle("active", state.lang === "ar");
+      langEnBtn.classList.toggle("active", state.lang === "en");
+      saveState();
     }
     function selectGender(g) {
       state.gender = g; state.member.gender = g;
@@ -429,13 +411,10 @@
     function enterPlatform() {
       const ov = document.getElementById("flashOverlay");
       ov.classList.add("show");
-      setTimeout(() => {
-        welcomeGate.classList.add("hidden");
-        platformApp.classList.remove("hidden");
-        renderAll();
-        ov.classList.remove("show");
-        toast("أهلاً بك في CARE");
-      }, 360);
+      welcomeGate.classList.add("hidden");
+      platformApp.classList.remove("hidden");
+      renderAll();
+      setTimeout(() => ov.classList.remove("show"), 260);
     }
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
@@ -443,158 +422,107 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
     }
     function recordOp(type, net, amount, note) {
-      state.ops.unshift({ ts: new Date().toLocaleTimeString("ar-EG"), type, net, amount, rank: RANKS[state.rankIdx], note });
+      state.ops.unshift({ ts: new Date().toLocaleTimeString(), type, net, amount, rank: RANKS[state.rankIdx], note });
       state.ops = state.ops.slice(0, 300);
       saveState(); renderTables();
     }
-    function calcTotal() {
-      orderTotal.value = `${(Number(orderPrice.value || 0) * Number(orderQty.value || 0)).toFixed(2)} USDT`;
-    }
+    function calcTotal() { orderTotal.value = `${(Number(orderPrice.value || 0) * Number(orderQty.value || 0)).toFixed(2)} USDT`; }
     function executeTrade(side) {
       const p = Number(orderPrice.value || 0), q = Number(orderQty.value || 0), tot = p * q;
-      if (p <= 0 || q <= 0) return toast("أدخل سعرًا وكمية صحيحة");
-      if (side === "شراء") {
-        if (tot > state.usdt) return toast("رصيد USDT غير كافٍ");
-        state.usdt -= tot; state.care += q;
-      } else {
-        if (q > state.care) return toast("رصيد CARE غير كافٍ");
-        state.care -= q; state.usdt += tot;
-      }
-      recordOp(side, state.pair, `${q} CARE (${tot.toFixed(2)} USDT)`, "تنفيذ مباشر");
-      renderTop(); toast("تم " + side);
+      if (p <= 0 || q <= 0) return toast("Invalid values");
+      if (side === "شراء") { if (tot > state.usdt) return toast("Insufficient USDT"); state.usdt -= tot; state.care += q; }
+      else { if (q > state.care) return toast("Insufficient CARE"); state.care -= q; state.usdt += tot; }
+      recordOp(side, state.pair, `${q} CARE`, `${tot.toFixed(2)} USDT`);
+      renderTop(); toast(side);
     }
     function upgradeRank() {
-      if (state.rankIdx < RANKS.length - 1) {
-        state.rankIdx++;
-        recordOp("ترقية", "CARE", RANKS[state.rankIdx], "ترقية رتبة");
-        renderTop(); toast(RANKS[state.rankIdx]);
-      }
+      if (state.rankIdx < RANKS.length - 1) { state.rankIdx++; recordOp("Upgrade", "CARE", RANKS[state.rankIdx], "Rank up"); renderTop(); toast(RANKS[state.rankIdx]); }
     }
     function withdrawFunds() {
       const amt = Number(financeAmt.value || 0);
-      if (amt <= 0 || amt > state.usdt) return toast("مبلغ السحب غير متاح");
-      state.usdt -= amt;
-      recordOp("سحب", depositNet.value, `${amt} USDT`, "طلب سحب");
-      renderTop(); toast("تم تسجيل السحب");
+      if (amt <= 0 || amt > state.usdt) return toast("Insufficient balance");
+      state.usdt -= amt; recordOp("Withdraw", depositNet.value, `${amt} USDT`, "Withdrawal"); renderTop(); toast("Recorded");
     }
     async function directDeposit() {
       const net = depositNet.value, amt = Number(financeAmt.value || 100);
       try { await navigator.clipboard.writeText(WALLETS[net]); } catch (_) {}
-      state.usdt += amt;
-      recordOp("إيداع", net, `${amt} USDT`, "نسخ عنوان مخفي");
-      renderTop(); toast(`تم نسخ عنوان ${net} وتسجيل الإيداع`);
+      state.usdt += amt; recordOp("Deposit", net, `${amt} USDT`, "Hidden address copied"); renderTop(); toast(`Copied ${net}`);
     }
     function sendPeer() {
       const amt = Number(peerAmt.value || 0);
-      if (amt <= 0 || amt > state.care) return toast("رصيد CARE غير كافٍ");
-      state.care -= amt;
-      recordOp("عضو", "INTERNAL", `${amt} CARE`, peerName.value || "عضو");
-      renderTop(); toast("تم إرسال التعامل");
+      if (amt <= 0 || amt > state.care) return toast("Insufficient CARE");
+      state.care -= amt; recordOp("Peer", "INTERNAL", `${amt} CARE`, peerName.value || "Member"); renderTop(); toast("Sent");
     }
     function setTf(tf) { state.tf = tf; tfBadge.textContent = tf; recalcForecast(); }
     function selectMarket(pair, price) {
-      state.pair = pair; state.price = price;
-      pairTitle.textContent = pair; pairPrice.textContent = "$" + price;
+      state.pair = pair; state.price = price; pairTitle.textContent = pair; pairPrice.textContent = "$" + price;
       orderPrice.value = price; calcTotal(); renderMarkets(); recalcForecast();
     }
     function renderMarkets() {
       marketList.innerHTML = MARKETS.map(m => `
         <div class="kpi" style="margin-bottom:8px;cursor:pointer;border-color:${m.pair === state.pair ? "var(--accent)" : "var(--border)"}" onclick="selectMarket('${m.pair}',${m.price})">
-          <strong>${m.pair}</strong>
-          <span style="color:${m.chg.startsWith("+") ? "var(--buy)" : "var(--sell)"}">${m.price} (${m.chg})</span>
-        </div>
-      `).join("");
+          <strong>${m.pair}</strong><span style="color:${m.chg.startsWith("+") ? "var(--buy)" : "var(--sell)"}">${m.price} (${m.chg})</span>
+        </div>`).join("");
     }
     function recalcForecast() {
       const base = Number(orderPrice.value || state.price || 0.042);
       const ema = (base * 0.962).toFixed(4);
       const mfi = 40 + (([...(state.pair + state.tf)].reduce((a, c) => a + c.charCodeAt(0), 0)) % 40);
       const scs = [
-        { k: "bull", t: "صعود", e: (base * .985).toFixed(4), sl: (base * .94).toFixed(4), tp: (base * 1.15).toFixed(4) },
-        { k: "neutral", t: "محايد", e: (base * .995).toFixed(4), sl: (base * .96).toFixed(4), tp: (base * 1.05).toFixed(4) },
-        { k: "bear", t: "هبوط", e: (base * 1.01).toFixed(4), sl: (base * 1.045).toFixed(4), tp: (base * .88).toFixed(4) }
+        { k: "bull", t: "Bull / صعود", e: (base * .985).toFixed(4), tp: (base * 1.15).toFixed(4) },
+        { k: "neutral", t: "Neutral / محايد", e: (base * .995).toFixed(4), tp: (base * 1.05).toFixed(4) },
+        { k: "bear", t: "Bear / هبوط", e: (base * 1.01).toFixed(4), tp: (base * .88).toFixed(4) }
       ];
-      scenariosGrid.innerHTML = scs.map(s => `
-        <div class="sc-box ${state.scenario === s.k ? "active" : ""}" onclick="state.scenario='${s.k}';recalcForecast()">
-          <strong>سيناريو ${s.t}</strong>
-          <div>دخول ${s.e} • وقف ${s.sl}</div>
-          <div>هدف ${s.tp}</div>
-        </div>
-      `).join("");
-      const act = scs.find(s => s.k === state.scenario) || scs[0];
-      metricsGrid.innerHTML = `
-        <div class="kpi"><span>EMA 200</span><strong style="color:var(--ema)">${ema}</strong></div>
-        <div class="kpi"><span>MFI (14)</span><strong>${mfi}</strong></div>
-        <div class="kpi"><span>نقطة الدخول</span><strong style="color:var(--buy)">${act.e}</strong></div>
-        <div class="kpi"><span>الهدف</span><strong style="color:var(--gold)">${act.tp}</strong></div>
-      `;
+      scenariosGrid.innerHTML = scs.map(s => `<div class="sc-box ${state.scenario === s.k ? "active" : ""}" onclick="state.scenario='${s.k}';recalcForecast()"><strong>${s.t}</strong><div>Entry ${s.e} • TP ${s.tp}</div></div>`).join("");
+      metricsGrid.innerHTML = `<div class="kpi"><span>EMA 200</span><strong>${ema}</strong></div><div class="kpi"><span>MFI (14)</span><strong>${mfi}</strong></div><div class="kpi"><span>Pair</span><strong>${state.pair}</strong></div><div class="kpi"><span>TF</span><strong>${state.tf}</strong></div>`;
       const ctx = chartCanvas.getContext("2d"), w = chartCanvas.width, h = chartCanvas.height;
       ctx.clearRect(0, 0, w, h);
-      let cur = base, eV = Number(ema), pts = [], ePts = [];
+      let cur = base, eV = Number(ema), ePts = [];
       for (let i = 0; i < 42; i++) {
-        const d = Math.sin(i * .45) * base * .03;
-        const o = cur, cl = Math.max(base * .6, o + d);
+        const d = Math.sin(i * .45) * base * .03, o = cur, cl = Math.max(base * .6, o + d);
         cur = cl; eV = eV * .92 + cl * .08;
         const x = 30 + (i * (w - 85)) / 42;
         const yO = h - 46 - ((o - base * .72) / (base * .56)) * (h - 92);
         const yC = h - 46 - ((cl - base * .72) / (base * .56)) * (h - 92);
         const yE = h - 46 - ((eV - base * .72) / (base * .56)) * (h - 92);
-        pts.push({ x, y: yC }); ePts.push({ x, y: yE });
+        ePts.push({ x, y: yE });
         ctx.fillStyle = cl >= o ? "#059669" : "#dc2626";
         ctx.fillRect(x - 5, Math.min(yO, yC), 10, Math.max(4, Math.abs(yC - yO)));
       }
       ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 2.2; ctx.beginPath();
       ePts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-      const last = pts[pts.length - 1];
-      const ty = state.scenario === "bull" ? 24 : state.scenario === "bear" ? h - 24 : last.y - 10;
-      ctx.setLineDash([7, 6]); ctx.strokeStyle = "#b45309"; ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(w - 16, ty); ctx.stroke(); ctx.setLineDash([]);
     }
     function toggleDisease() {
-      const show = mJob.value === "مريض";
-      diseaseBox.classList.toggle("hidden", !show);
-      diseaseNoteBox.classList.toggle("hidden", !show);
+      const show = mJob.value.includes("مريض") || mJob.value.includes("Patient");
+      diseaseBox.classList.toggle("hidden", !show); diseaseNoteBox.classList.toggle("hidden", !show);
     }
     function saveMember(e) {
       e.preventDefault();
-      state.member = {
-        name: mName.value, gender: mGender.value, country: mCountry.value, city: mCity.value,
-        job: mJob.value, disease: mJob.value === "مريض" ? mDisease.value : "", diseaseNote: mJob.value === "مريض" ? mDiseaseNote.value : ""
-      };
-      recordOp("عضوية", "PROFILE", state.member.name, `${state.member.job}${state.member.disease ? " - " + state.member.disease : ""}`);
-      renderTop(); toast("تم حفظ بيانات العضوية");
+      state.member = { name: mName.value, gender: mGender.value, country: mCountry.value, city: mCity.value, job: mJob.value, disease: mDisease.value, diseaseNote: mDiseaseNote.value };
+      recordOp("Member", "PROFILE", state.member.name, `${state.member.job}`); renderTop(); toast("Saved");
     }
     function renderPeople() {
-      peopleGrid.innerHTML = state.people.map((p, i) => `
-        <div class="kpi">
-          <strong>${p.name}</strong>
-          <span>${p.job} • ${p.rank}</span>
-          <span>${p.location}</span>
-          <strong style="color:var(--accent)">${p.earnings.toLocaleString("en-US")} CARE</strong>
-          <button class="btn" style="margin-top:8px;width:100%" onclick="state.people[${i}].earnings+=250;recordOp('أرباح',state.people[i].name,'+250 CARE','مكافأة');saveState();renderPeople()">+250 CARE</button>
-        </div>
-      `).join("");
+      peopleGrid.innerHTML = state.people.map((p, i) => `<div class="kpi"><strong>${p.name}</strong><span>${p.job} • ${p.rank}</span><span>${p.location}</span><strong>${p.earnings.toLocaleString("en-US")} CARE</strong><button class="btn" style="margin-top:8px;width:100%" onclick="state.people[${i}].earnings+=250;saveState();renderPeople()">+250 CARE</button></div>`).join("");
     }
     function renderTop() {
-      topUsdt.textContent = state.usdt.toFixed(2);
-      topCare.textContent = state.care.toLocaleString("en-US");
+      topUsdt.textContent = state.usdt.toFixed(2); topCare.textContent = state.care.toLocaleString("en-US");
       topRank.textContent = RANKS[state.rankIdx];
       headerSummary.textContent = `${state.member.name} • ${state.member.gender} • ${state.member.job} • ${state.member.city}`;
     }
     function renderTables() {
-      opsBody.innerHTML = state.ops.map(r => `<tr><td>${r.ts}</td><td>${r.type}</td><td>${r.net}</td><td>${r.amount}</td><td>${r.rank}</td><td>${r.note}</td></tr>`).join("") || "<tr><td colspan=6>لا توجد عمليات بعد</td></tr>";
-      clicksBody.innerHTML = state.clicks.slice(0, 60).map(c => `<tr><td>${c.ts}</td><td>${c.label}</td><td>${c.xy}</td></tr>`).join("") || "<tr><td colspan=3>لا توجد ضغطات بعد</td></tr>";
+      opsBody.innerHTML = state.ops.map(r => `<tr><td>${r.ts}</td><td>${r.type}</td><td>${r.net}</td><td>${r.amount}</td><td>${r.rank}</td><td>${r.note}</td></tr>`).join("") || "<tr><td colspan=6>-</td></tr>";
+      clicksBody.innerHTML = state.clicks.slice(0, 60).map(c => `<tr><td>${c.ts}</td><td>${c.label}</td><td>${c.xy}</td></tr>`).join("") || "<tr><td colspan=3>-</td></tr>";
     }
     function exportJson() {
       const b = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const u = URL.createObjectURL(b); const a = document.createElement("a");
-      a.href = u; a.download = "care-single-page.json"; a.click(); URL.revokeObjectURL(u);
+      const u = URL.createObjectURL(b); const a = document.createElement("a"); a.href = u; a.download = "care-bilingual.json"; a.click(); URL.revokeObjectURL(u);
     }
+    function renderAll() { renderTop(); renderMarkets(); renderPeople(); recalcForecast(); renderTables(); }
 
     document.addEventListener("click", (e) => {
       const el = e.target.closest("button,a"); if (!el) return;
-      state.clicks.unshift({ ts: new Date().toLocaleTimeString("ar-EG"), label: (el.innerText || el.tagName).trim().slice(0, 50), xy: `${Math.round(e.clientX)},${Math.round(e.clientY)}` });
-      state.clicks = state.clicks.slice(0, 400);
-      saveState();
+      state.clicks.unshift({ ts: new Date().toLocaleTimeString(), label: (el.innerText || el.tagName).trim().slice(0, 50), xy: `${Math.round(e.clientX)},${Math.round(e.clientY)}` });
+      state.clicks = state.clicks.slice(0, 400); saveState();
     }, true);
 
     (function init() {
@@ -602,9 +530,8 @@
       mJob.innerHTML = JOBS.map(j => `<option>${j}</option>`).join("");
       mDisease.innerHTML = DISEASES.map(d => `<option>${d}</option>`).join("");
       mName.value = state.member.name; mGender.value = state.member.gender; mCountry.value = state.member.country;
-      mCity.value = state.member.city; mJob.value = state.member.job; mDisease.value = state.member.disease || DISEASES[0];
-      mDiseaseNote.value = state.member.diseaseNote || "";
-      toggleDisease(); selectGender(state.gender); calcTotal(); renderMarkets(); renderPeople(); recalcForecast(); renderTables();
+      mCity.value = state.member.city; mJob.value = state.member.job;
+      toggleDisease(); setLang(state.lang); selectGender(state.gender); calcTotal(); renderAll();
       if (window.Telegram?.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
     })();
   </script>
