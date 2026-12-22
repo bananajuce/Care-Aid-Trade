@@ -1,194 +1,590 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="pro-dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARE | المدينة الفاضلة</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>CARE PRO | Exchange, Forecast & City Ledger</title>
   <style>
-    :root { --bg:#070d18; --bg-2:#0f1b2e; --card:rgba(15,27,46,.94); --text:#f8fafc; --muted:#94a3b8; --accent:#eab308; --accent-2:#10b981; --border:rgba(234,179,8,.28); --ad-bg:rgba(234,179,8,.08); }
-    html[data-theme="light"] { --bg:#f4f6fa; --bg-2:#e2e8f0; --card:#fff; --text:#0f172a; --muted:#475569; --accent:#0f766e; --accent-2:#b45309; --border:rgba(15,23,42,.16); --ad-bg:rgba(15,118,110,.08); }
-    html[data-theme="dollar"] { --bg:#04160e; --bg-2:#092b1b; --card:rgba(9,43,27,.95); --text:#ecfdf5; --muted:#86efac; --accent:#22c55e; --accent-2:#facc15; --border:rgba(34,197,94,.35); --ad-bg:rgba(34,197,94,.12); }
-    html[data-theme="fire"] { --bg:#170514; --bg-2:#330923; --card:rgba(46,10,32,.95); --text:#fff1f2; --muted:#fda4af; --accent:#ff4d4d; --accent-2:#c026d3; --border:rgba(255,77,77,.38); --ad-bg:rgba(192,38,211,.14); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:radial-gradient(circle at top,var(--bg-2),var(--bg) 70%); color:var(--text); min-height:100vh; line-height:1.65; }
-    .hidden { display:none !important; }
-    .container { max-width:1220px; margin:0 auto; padding:18px; }
-    #introGate { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:22px; }
-    .gate-card { width:100%; max-width:880px; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:30px; text-align:center; }
-    .greetings-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:20px 0; }
-    .greeting-pill { padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border-radius:11px; border:1px solid var(--border); background:rgba(255,255,255,.06); color:var(--text); font-weight:700; cursor:pointer; }
-    .btn:hover,.btn.active { background:var(--accent); color:#07101d; border-color:var(--accent); }
-    .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#061018; border:none; padding:13px 24px; }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.78); display:flex; align-items:center; justify-content:center; padding:16px; z-index:2000; }
-    .modal-card { width:100%; max-width:760px; background:var(--bg-2); border:1px solid var(--border); border-radius:20px; padding:22px; max-height:92vh; overflow-y:auto; }
-    .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:14px 0; }
-    label { display:block; font-size:.84rem; color:var(--muted); margin-bottom:4px; }
-    input,select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
-    .phone-row { display:flex; gap:8px; align-items:center; }
-    .flag-chip { padding:9px; border-radius:10px; border:1px solid var(--border); background:var(--bg); min-width:50px; text-align:center; }
-    header,footer.app-footer,.card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:16px; }
-    .top-bar,.nav-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
-    .nav-bar { justify-content:flex-start; margin-top:12px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
-    .stat-box { padding:14px; border-radius:14px; border:1px solid var(--border); background:rgba(255,255,255,.03); }
-    .stat-box strong { display:block; font-size:1.15rem; color:var(--accent); }
-    .ad-slot { border:1.5px dashed var(--accent); background:var(--ad-bg); border-radius:14px; padding:14px; text-align:center; margin:14px 0; }
-    .wallet-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; margin-top:10px; }
-    .wallet-pick { padding:11px; border-radius:11px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-weight:700; cursor:pointer; }
-    .media-card { border:1px solid var(--border); border-radius:14px; overflow:hidden; }
-    .media-card img { width:100%; height:180px; object-fit:cover; display:block; }
-    video { width:100%; max-height:420px; border-radius:14px; background:#000; }
-    .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--accent-2); color:#061018; padding:10px 20px; border-radius:999px; font-weight:800; z-index:3000; }
+    :root {
+      --bg: #0b0e11;
+      --panel: #141920;
+      --panel-2: #1c232d;
+      --border: #2b3139;
+      --text: #eaecef;
+      --muted: #848e9c;
+      --buy: #0ecb81;
+      --sell: #f6465d;
+      --gold: #f0b90b;
+      --ton: #0098ea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
+    .ticker-strip { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; }
+    .ticker-item strong { color: var(--gold); margin-inline-start: 4px; }
+    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-buy { background: var(--buy); color: #0b0e11; border: none; }
+    .btn-sell { background: var(--sell); color: #fff; border: none; }
+    .btn-gold { background: var(--gold); color: #0b0e11; border: none; }
+    .btn-ton { background: var(--ton); color: #fff; border: none; }
+
+    .pro-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr 330px;
+      gap: 10px;
+      padding: 10px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1150px) {
+      .pro-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .panel-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .market-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .market-row:hover, .market-row.active { background: var(--panel-2); }
+
+    .chart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    canvas#proChart {
+      width: 100%;
+      height: 360px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: block;
+    }
+
+    .forecast-box {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px;
+      font-size: 0.82rem;
+    }
+    .metric span { color: var(--muted); display: block; }
+    .metric strong { font-size: 0.98rem; margin-top: 2px; display: block; }
+
+    .tabs-trade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 8px 0 4px; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0b0e11;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .wallet-actions .full { grid-column: 1 / -1; }
+
+    .ledger-section {
+      max-width: 1600px;
+      margin: 0 auto 18px;
+      padding: 0 10px;
+    }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); background: var(--panel-2); }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .tag-buy { background: rgba(14,203,129,0.16); color: var(--buy); }
+    .tag-sell { background: rgba(246,70,93,0.16); color: var(--sell); }
+    .tag-gold { background: rgba(240,185,11,0.16); color: var(--gold); }
+    .tag-ton { background: rgba(0,152,234,0.18); color: #56c2ff; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #0b0e11;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      z-index: 9999;
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <section id="introGate">
-    <div class="gate-card">
-      <img src="logo.jpg" alt="CARE" style="width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)" />
-      <h1>CARE — المدينة الفاضلة</h1>
-      <div class="greetings-grid">
-        <div class="greeting-pill">السلام عليكم ورحمة الله وبركاته</div>
-        <div class="greeting-pill">سلام المسيح يكون معكم</div>
-        <div class="greeting-pill">شالوم عليخيم</div>
-        <div class="greeting-pill">ناماستي — سلام في قلبك</div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="CARE" />
+      <div>
+        <strong>CARE PRO</strong>
+        <div style="font-size:0.75rem;color:var(--muted)">Care-Aid-Trade Exchange & City</div>
       </div>
-      <p style="color:var(--muted);margin-bottom:18px">أهلاً وسهلاً • Welcome • Bienvenido • Добро пожаловать • Bienvenue • Willkommen</p>
-      <button type="button" class="btn btn-primary" onclick="openProfileModal()">أهلاً وسهلاً (فتح بطاقة الانضمام)</button>
+    </div>
+    <div class="ticker-strip">
+      <div class="ticker-item">الرصيد: <strong id="balUsdt">2,500.00 USDT</strong></div>
+      <div class="ticker-item">CARE: <strong id="balCare">12,450</strong></div>
+      <div class="ticker-item">الرتبة: <strong id="rankBadge">مؤسس L1</strong></div>
+      <div class="ticker-item">المؤسسون: <strong>4,850 / 15,000</strong></div>
+    </div>
+    <div class="actions-bar">
+      <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
+      <button class="btn" onclick="openQuickAction('withdraw')">سحب</button>
+      <button class="btn btn-buy" onclick="directDeposit('TON')">إيداع مباشر</button>
+      <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="logEvent('STON.fi','إيداع على STON.fi','TON',0,'فتح بوابة السيولة')">إيداع على STON.fi</a>
+    </div>
+  </header>
+
+  <main class="pro-grid">
+    <!-- عمود الأسواق والعضوية -->
+    <aside class="panel">
+      <div class="panel-title"><span>الأسواق</span><span>24h</span></div>
+      <div id="marketList"></div>
+
+      <div class="panel-title" style="margin-top:16px"><span>تعامل سريع مع عضو</span></div>
+      <label>معرّف العضو / التخصص</label>
+      <input id="peerId" placeholder="مثال: صيدلي #104" />
+      <label>قيمة التعامل (CARE)</label>
+      <input id="peerAmount" type="number" value="250" />
+      <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="sendPeerTx()">تنفيذ تعامل عضو</button>
+    </aside>
+
+    <!-- عمود الرسم البياني وأداة التوقع -->
+    <section class="panel">
+      <div class="chart-toolbar">
+        <div>
+          <strong id="activePairLabel" style="font-size:1.1rem;color:var(--gold)">CARE / USDT</strong>
+          <span id="activePrice" style="margin-inline-start:10px;color:var(--buy);font-weight:700">$0.0420</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn" onclick="setTf('15m')">15m</button>
+          <button class="btn" onclick="setTf('1H')">1H</button>
+          <button class="btn" onclick="setTf('4H')">4H</button>
+          <button class="btn" onclick="setTf('1D')">1D</button>
+          <button class="btn btn-gold" onclick="recalcForecast()">تحديث التوقع</button>
+        </div>
+      </div>
+
+      <canvas id="proChart" width="900" height="360"></canvas>
+
+      <div class="forecast-box" id="forecastBox"></div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:8px">
+        تنبيه: أداة التوقع نموذجية للمحاكاة والتحليل المبدئي — اعمل بحثك الخاص (DYOR).
+      </p>
+    </section>
+
+    <!-- عمود التنفيذ (شراء / بيع) والمالية -->
+    <aside class="panel">
+      <div class="panel-title"><span>تنفيذ الأوامر</span><span id="tfBadge">1H</span></div>
+      <div class="tabs-trade">
+        <button class="btn btn-buy" id="modeBuyBtn" onclick="setTradeSide('BUY')">شراء</button>
+        <button class="btn" id="modeSellBtn" onclick="setTradeSide('SELL')">بيع</button>
+      </div>
+
+      <label>السعر (USDT)</label>
+      <input id="orderPrice" type="number" step="0.0001" value="0.0420" />
+      <label>الكمية (CARE)</label>
+      <input id="orderQty" type="number" value="1000" />
+      <label>إجمالي التقدير</label>
+      <input id="orderTotal" type="text" readonly />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <button class="btn btn-buy" onclick="submitTrade('BUY')">زر الشراء</button>
+        <button class="btn btn-sell" onclick="submitTrade('SELL')">زر البيع</button>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
+
+      <div class="panel-title"><span>مركز المالية السريع</span></div>
+      <label>مبلغ العملية (USDT)</label>
+      <input id="financeAmt" type="number" value="100" />
+      <div class="wallet-actions">
+        <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
+        <button class="btn" onclick="withdrawFunds()">سحب</button>
+        <button class="btn btn-buy" onclick="directDeposit('TON')">إيداع مباشر (TON)</button>
+        <button class="btn" onclick="directDeposit('TRON')">إيداع مباشر (TRON)</button>
+        <a class="btn btn-ton full" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="logEvent('STON.fi','إيداع على STON.fi','TON',Number(document.getElementById('financeAmt').value||0),'تحويل إلى تجمع السيولة')">إيداع على STON.fi</a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- سجل العمليات الشامل -->
+  <section class="ledger-section">
+    <div class="panel">
+      <div class="panel-title">
+        <span>سجل العمليات (إيداع • سحب • شراء/بيع • أعضاء • رتبة • ترقية)</span>
+        <div class="filters">
+          <button class="btn" onclick="renderLedger('ALL')">الكل</button>
+          <button class="btn" onclick="renderLedger('إيداع')">إيداع</button>
+          <button class="btn" onclick="renderLedger('سحب')">سحب</button>
+          <button class="btn" onclick="renderLedger('شراء')">شراء</button>
+          <button class="btn" onclick="renderLedger('بيع')">بيع</button>
+          <button class="btn" onclick="renderLedger('عضو')">أعضاء</button>
+          <button class="btn" onclick="renderLedger('ترقية')">رتبة/ترقية</button>
+          <button class="btn btn-gold" onclick="exportLedger()">تصدير JSON</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الوقت</th>
+              <th>النوع</th>
+              <th>المرجع / الزوج</th>
+              <th>الشبكة</th>
+              <th>القيمة</th>
+              <th>الرتبة</th>
+              <th>ملاحظة</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <div id="profileModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h2>بطاقة التعارف والانضمام</h2>
-      <form onsubmit="enterCity(event)">
-        <div class="form-grid">
-          <div><label>النوع</label><select id="fGender"><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select></div>
-          <div><label>تاريخ الميلاد</label><input type="date" id="fDob" onchange="calcAgeFromDob()" required /></div>
-          <div><label>السن (1 - 120)</label><select id="fAge"></select></div>
-          <div><label>الدولة (كل الدول بأكوادها)</label><select id="fCountry" onchange="syncCountry()"></select></div>
-          <div><label>المدينة</label><input type="text" id="fCity" required /></div>
-          <div><label>الحي</label><input type="text" id="fDistrict" required /></div>
-          <div><label>البريد الإلكتروني</label><input type="email" id="fEmail" required /></div>
-          <div>
-            <label>التليفون</label>
-            <div class="phone-row">
-              <span id="phoneFlag" class="flag-chip">🇪🇬</span>
-              <input type="text" id="phoneCode" readonly style="max-width:82px" />
-              <input type="tel" id="fPhone" required />
-            </div>
-          </div>
-          <div><label>المهنة (36 مهنة)</label><select id="fJob"></select></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PROJECT_WALLETS = {
+      TON: "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8",
+      TRON: "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
+    };
+
+    const MARKETS = [
+      { pair: "CARE/USDT", price: 0.0420, chg: "+6.4%" },
+      { pair: "TON/USDT",  price: 5.4200, chg: "+3.1%" },
+      { pair: "BTC/USDT",  price: 98450,  chg: "+1.8%" },
+      { pair: "SOL/USDT",  price: 214.5,  chg: "-0.9%" }
+    ];
+
+    const RANKS = ["مؤسس L1", "داعم فضي L2", "شريك ذهبي L3", "قائد مدينة L4", "سفير CARE L5"];
+
+    let state = {
+      pair: "CARE/USDT",
+      tf: "1H",
+      side: "BUY",
+      usdt: 2500,
+      care: 12450,
+      rankIdx: 0,
+      filter: "ALL",
+      ledger: JSON.parse(localStorage.getItem("care_pro_ledger") || "[]")
+    };
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    function logEvent(type, ref, network, amount, note) {
+      const entry = {
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        type,
+        ref,
+        network,
+        amount,
+        rank: RANKS[state.rankIdx],
+        note
+      };
+      state.ledger.unshift(entry);
+      localStorage.setItem("care_pro_ledger", JSON.stringify(state.ledger.slice(0, 200)));
+      renderLedger(state.filter);
+    }
+
+    function updateHeader() {
+      document.getElementById("balUsdt").textContent = `${state.usdt.toFixed(2)} USDT`;
+      document.getElementById("balCare").textContent = state.care.toLocaleString("en-US");
+      document.getElementById("rankBadge").textContent = RANKS[state.rankIdx];
+    }
+
+    function renderMarkets() {
+      document.getElementById("marketList").innerHTML = MARKETS.map(m => `
+        <div class="market-row ${m.pair === state.pair ? "active" : ""}" onclick="selectMarket('${m.pair}', ${m.price})">
+          <strong>${m.pair}</strong>
+          <span style="color:${m.chg.startsWith("+") ? "var(--buy)" : "var(--sell)"}">${m.price} (${m.chg})</span>
         </div>
-        <div style="display:flex;gap:8px;justify-content:flex-end">
-          <button type="button" class="btn" onclick="closeProfileModal()">رجوع</button>
-          <button type="submit" class="btn btn-primary">المدينة الفاضلة ترحب بكم</button>
-        </div>
-      </form>
-    </div>
-  </div>
+      `).join("");
+    }
 
-  <div id="appShell" class="container hidden">
-    <header>
-      <div class="top-bar">
-        <div><strong id="memberSummary">CARE</strong></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn" onclick="setLang('ar')">العربية</button>
-          <button class="btn" onclick="setLang('en')">EN</button>
-          <button class="btn" onclick="setLang('es')">ES</button>
-          <button class="btn" onclick="setLang('ru')">RU</button>
-          <button class="btn" onclick="setTheme('light')">فاتح</button>
-          <button class="btn" onclick="setTheme('dark')">غامق</button>
-          <button class="btn" onclick="setTheme('dollar')">أخضر دولاري</button>
-          <button class="btn" onclick="setTheme('fire')">أحمر أرجواني ناري</button>
-        </div>
-      </div>
-      <nav class="nav-bar" id="topNav"></nav>
-    </header>
+    function selectMarket(pair, price) {
+      state.pair = pair;
+      document.getElementById("activePairLabel").textContent = pair;
+      document.getElementById("activePrice").textContent = `$${price}`;
+      document.getElementById("orderPrice").value = price;
+      calcTotal();
+      renderMarkets();
+      recalcForecast();
+    }
 
-    <div class="ad-slot" id="adTop"></div>
+    function setTf(tf) {
+      state.tf = tf;
+      document.getElementById("tfBadge").textContent = tf;
+      recalcForecast();
+    }
 
-    <section id="tab-home" class="card tab-panel">
-      <div class="grid-2">
-        <div>
-          <h2>المدينة الفاضلة ترحب بكم</h2>
-          <p style="color:var(--muted);margin:8px 0">مجتمع مغلق ينفتح في أغسطس عند 15,000 مشترك مؤسس مع توزيع 100,000,000 عملة.</p>
-          <video controls playsinline preload="metadata" poster="2.jpg"><source src="ki.mp4" type="video/mp4" /></video>
-        </div>
-        <div class="ad-slot" id="adSide"></div>
-      </div>
-    </section>
+    function setTradeSide(side) {
+      state.side = side;
+      document.getElementById("modeBuyBtn").className = side === "BUY" ? "btn btn-buy" : "btn";
+      document.getElementById("modeSellBtn").className = side === "SELL" ? "btn btn-sell" : "btn";
+    }
 
-    <section id="tab-media" class="card tab-panel hidden">
-      <h2>1 - المكتبة المرئية</h2>
-      <div class="grid-3" style="margin-top:12px">
-        <div class="media-card"><img src="2.jpg" alt="2" /></div>
-        <div class="media-card"><img src="3.jpg" alt="3" /></div>
-        <div class="media-card"><img src="5.jpg" alt="5" /></div>
-        <div class="media-card"><img src="6.jpg" alt="6" /></div>
-        <div class="media-card"><img src="7.jpg" alt="7" /></div>
-        <div class="media-card"><img src="game1.png" alt="game1" /></div>
-        <div class="media-card"><img src="game1 (1).jpg" alt="game1 alt" /></div>
-      </div>
-    </section>
+    function calcTotal() {
+      const p = Number(document.getElementById("orderPrice").value || 0);
+      const q = Number(document.getElementById("orderQty").value || 0);
+      document.getElementById("orderTotal").value = `${(p * q).toFixed(2)} USDT`;
+    }
 
-    <section id="tab-membership" class="card tab-panel hidden">
-      <h2>2 - العضوية</h2>
-      <div class="grid-3" style="margin-top:12px">
-        <div class="stat-box"><span>العضو</span><strong id="mName">—</strong></div>
-        <div class="stat-box"><span>الموقع</span><strong id="mLocation">—</strong></div>
-        <div class="stat-box"><span>الإيداعات</span><strong id="mDeposits">0 USDT</strong></div>
-      </div>
-    </section>
+    function submitTrade(side) {
+      const p = Number(document.getElementById("orderPrice").value || 0);
+      const q = Number(document.getElementById("orderQty").value || 0);
+      const total = p * q;
+      if (p <= 0 || q <= 0) return toast("أدخل سعرًا وكمية صحيحة");
+      if (side === "BUY") {
+        if (total > state.usdt) return toast("رصيد USDT غير كافٍ");
+        state.usdt -= total;
+        state.care += q;
+        logEvent("شراء", state.pair, "SPOT", `${q} (${total.toFixed(2)} USDT)`, "تنفيذ أمر شراء");
+        toast(`تم الشراء: ${q} من ${state.pair}`);
+      } else {
+        if (q > state.care) return toast("رصيد CARE غير كافٍ");
+        state.care -= q;
+        state.usdt += total;
+        logEvent("بيع", state.pair, "SPOT", `${q} (${total.toFixed(2)} USDT)`, "تنفيذ أمر بيع");
+        toast(`تم البيع: ${q} من ${state.pair}`);
+      }
+      updateHeader();
+    }
 
-    <section id="tab-finance" class="card tab-panel hidden">
-      <h2>3 - المالية وربط المحافظ</h2>
-      <div class="grid-2" style="margin-top:12px">
-        <div class="stat-box">
-          <input type="number" id="txAmount" placeholder="المبلغ" style="margin-bottom:8px" />
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" onclick="recordTx('إيداع')">إيداع</button>
-            <button class="btn" onclick="recordTx('سحب')">سحب</button>
-            <button class="btn" onclick="copyProjectWallet('TON')">نسخ محفظة TON</button>
-            <button class="btn" onclick="copyProjectWallet('TRON')">نسخ محفظة TRON</button>
-          </div>
-          <p id="txStatus" style="color:var(--accent-2);margin-top:8px"></p>
-        </div>
-        <div class="stat-box">
-          <strong>ربط محافظ الأعضاء</strong>
-          <div class="wallet-grid" id="walletConnectGrid"></div>
-          <p id="walletConnStatus" style="color:var(--accent);margin-top:8px"></p>
-        </div>
-      </div>
-    </section>
+    async function directDeposit(net) {
+      const amt = Number(document.getElementById("financeAmt").value || 100);
+      try { await navigator.clipboard.writeText(PROJECT_WALLETS[net]); } catch (_) {}
+      state.usdt += amt;
+      updateHeader();
+      logEvent("إيداع", `محفظة المشروع (${net})`, net, `${amt} USDT`, "تم نسخ العنوان وتسجيل الإيداع");
+      toast(`تم نسخ عنوان ${net} وتسجيل إيداع ${amt} USDT`);
+    }
 
-    <section id="tab-about" class="card tab-panel hidden">
-      <h2>4 - من نحن</h2>
-      <p style="margin-top:8px">تعدين + تداول داخلي بعملة CARE بين التخصصات لدعم الحالات الإنسانية.</p>
-    </section>
+    function withdrawFunds() {
+      const amt = Number(document.getElementById("financeAmt").value || 0);
+      if (amt <= 0 || amt > state.usdt) return toast("مبلغ السحب غير متاح");
+      state.usdt -= amt;
+      updateHeader();
+      logEvent("سحب", "طلب سحب للمحفظة", "TON/TRON", `${amt} USDT`, "قيد المراجعة الأمنية");
+      toast(`تم تسجيل سحب ${amt} USDT`);
+    }
 
-    <section id="tab-communities" class="card tab-panel hidden">
-      <h2>5 - مجتمعات المدينة الفاضلة</h2>
-      <div class="grid-3" id="communitiesGrid" style="margin-top:12px"></div>
-    </section>
+    function upgradeRank() {
+      if (state.rankIdx < RANKS.length - 1) {
+        state.rankIdx += 1;
+        updateHeader();
+        logEvent("ترقية", "رتبة مؤسس", "CARE", RANKS[state.rankIdx], "ترقية الحساب داخل المجتمع");
+        toast(`تمت الترقية إلى ${RANKS[state.rankIdx]}`);
+      } else {
+        toast("وصلت إلى أعلى رتبة متاحة");
+      }
+    }
 
-    <section id="tab-analyzer" class="card tab-panel hidden">
-      <h2>6 - المحلل الرقمي</h2>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <input type="text" id="coinInput" placeholder="رمز العملة (TON, BTC, SOL...)" />
-        <button class="btn btn-primary" onclick="runAnalyzer()">تحليل (3 إشارات)</button>
-      </div>
-      <div id="analyzerResult" style="margin-top:12px"></div>
-      <p style="color:var(--accent-2);margin-top:8px">اعمل بحثك الخاص (DYOR) — ويوجد قسم اشتراك بمحفظة خاصة عبر أزرار النسخ في المالية.</p>
-    </section>
+    function sendPeerTx() {
+      const peer = (document.getElementById("peerId").value || "عضو").trim();
+      const amt = Number(document.getElementById("peerAmount").value || 0);
+      if (amt <= 0 || amt > state.care) return toast("رصيد CARE غير كافٍ");
+      state.care -= amt;
+      updateHeader();
+      logEvent("عضو", peer, "INTERNAL", `${amt} CARE`, "تداول داخلي بين الأعضاء");
+      toast(`تم إرسال ${amt} CARE إلى ${peer}`);
+    }
 
-    <div class="ad-slot" id="adBottom"></div>
-    <footer class="app-footer"><nav class="nav-bar" id="bottomNav" style="margin-top:0"></nav></footer>
-  </div>
+    function recalcForecast() {
+      const base = Number(document.getElementById("orderPrice").value || 0.042);
+      const seed = [...(state.pair + state.tf)].reduce((a, c) => a + c.charCodeAt(0), 0);
+      const bias = seed % 3 === 0 ? "صعودي (Bullish)" : seed % 3 === 1 ? "محايد / تجميع" : "حذر / جني أرباح";
+      const entry = (base * 0.985).toFixed(4);
+      const sl = (base * 0.94).toFixed(4);
+      const tp = (base * 1.12).toFixed(4);
+      const mfi = 42 + (seed % 34);
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+      document.getElementById("forecastBox").innerHTML = `
+        <div class="metric"><span>السيناريو المتوقع</span><strong style="color:var(--buy)">${bias}</strong></div>
+        <div class="metric"><span>منطقة الدخول</span><strong>${entry}</strong></div>
+        <div class="metric"><span>وقف الخسارة</span><strong style="color:var(--sell)">${sl}</strong></div>
+        <div class="metric"><span>الهدف الأول</span><strong style="color:var(--gold)">${tp}</strong></div>
+        <div class="metric"><span>MFI (14)</span><strong>${mfi}</strong></div>
+      `;
+      drawChart(base);
+    }
+
+    function drawChart(base) {
+      const canvas = document.getElementById("proChart");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // شبكة خلفية
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      for (let x = 0; x < w; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // شموع + خط توقع
+      const n = 42;
+      const pts = [];
+      let cur = base;
+      for (let i = 0; i < n; i++) {
+        const delta = Math.sin(i * 0.45) * base * 0.03 + Math.cos(i * 0.18) * base * 0.015;
+        const open = cur;
+        const close = Math.max(base * 0.6, open + delta);
+        cur = close;
+        const x = 30 + (i * (w - 80)) / n;
+        const yOpen = h - 50 - ((open - base * 0.75) / (base * 0.5)) * (h - 100);
+        const yClose = h - 50 - ((close - base * 0.75) / (base * 0.5)) * (h - 100);
+        pts.push({ x, yClose });
+        ctx.fillStyle = close >= open ? "#0ecb81" : "#f6465d";
+        ctx.fillRect(x - 5, Math.min(yOpen, yClose), 10, Math.max(4, Math.abs(yClose - yOpen)));
+      }
+
+      // خط التوقع المستقبلي
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = "#f0b90b";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      const last = pts[pts.length - 1];
+      ctx.moveTo(last.x, last.yClose);
+      ctx.lineTo(w - 20, Math.max(30, last.yClose - 55));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function renderLedger(filter = "ALL") {
+      state.filter = filter;
+      const rows = state.ledger.filter(r => filter === "ALL" || r.type.includes(filter));
+      document.getElementById("ledgerBody").innerHTML = rows.length ? rows.map(r => {
+        const cls = r.type === "شراء" || r.type === "إيداع" ? "tag-buy"
+                  : r.type === "بيع" || r.type === "سحب" ? "tag-sell"
+                  : r.type === "STON.fi" ? "tag-ton" : "tag-gold";
+        return `<tr>
+          <td>${r.time}</td>
+          <td><span class="tag ${cls}">${r.type}</span></td>
+          <td>${r.ref}</td>
+          <td>${r.network}</td>
+          <td>${r.amount}</td>
+          <td>${r.rank}</td>
+          <td>${r.note}</td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد عمليات مسجلة بعد</td></tr>`;
+    }
+
+    function exportLedger() {
+      const blob = new Blob([JSON.stringify(state.ledger, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "care-ledger.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openQuickAction(kind) {
+      if (kind === "withdraw") withdrawFunds();
+    }
+
+    document.getElementById("orderPrice").addEventListener("input", calcTotal);
+    document.getElementById("orderQty").addEventListener("input", calcTotal);
+
+    (function init() {
+      if (!state.ledger.length) {
+        logEvent("ترقية", "تسجيل مؤسس", "SYSTEM", RANKS[0], "تفعيل الحساب الأولي");
+      }
+      updateHeader();
+      renderMarkets();
+      calcTotal();
+      recalcForecast();
+      renderLedger("ALL");
+    })();
+  </script>
 </body>
 </html>
