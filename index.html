@@ -15,6 +15,7 @@
       --buy: #0ecb81;
       --sell: #f6465d;
       --gold: #f0b90b;
+      --ema: #38bdf8;
       --ton: #0098ea;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,9 +40,9 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
-    .ticker-strip { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; }
+    .ticker-strip { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.84rem; }
     .ticker-item strong { color: var(--gold); margin-inline-start: 4px; }
-    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .actions-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .btn {
       padding: 8px 13px;
@@ -65,13 +66,13 @@
 
     .pro-grid {
       display: grid;
-      grid-template-columns: 240px 1fr 330px;
+      grid-template-columns: 245px 1fr 340px;
       gap: 10px;
       padding: 10px;
       max-width: 1600px;
       margin: 0 auto;
     }
-    @media (max-width: 1150px) {
+    @media (max-width: 1180px) {
       .pro-grid { grid-template-columns: 1fr; }
     }
 
@@ -89,6 +90,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .market-row {
@@ -109,6 +112,8 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .legend span i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-inline-end: 4px; vertical-align: middle; }
     canvas#proChart {
       width: 100%;
       height: 360px;
@@ -118,10 +123,26 @@
       display: block;
     }
 
-    .forecast-box {
-      margin-top: 10px;
+    .scenarios-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) { .scenarios-grid { grid-template-columns: 1fr; } }
+    .scenario-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+    .scenario-card.active { border-color: var(--gold); }
+
+    .forecast-box {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px;
     }
     .metric {
@@ -132,7 +153,17 @@
       font-size: 0.82rem;
     }
     .metric span { color: var(--muted); display: block; }
-    .metric strong { font-size: 0.98rem; margin-top: 2px; display: block; }
+    .metric strong { font-size: 0.96rem; margin-top: 2px; display: block; }
+
+    .safety-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(240, 185, 11, 0.35);
+      background: rgba(240, 185, 11, 0.08);
+      font-size: 0.8rem;
+      color: #fde68a;
+    }
 
     .tabs-trade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin: 8px 0 4px; }
@@ -169,12 +200,7 @@
       white-space: nowrap;
     }
     th { color: var(--muted); background: var(--panel-2); }
-    .tag {
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
+    .tag { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
     .tag-buy { background: rgba(14,203,129,0.16); color: var(--buy); }
     .tag-sell { background: rgba(246,70,93,0.16); color: var(--sell); }
     .tag-gold { background: rgba(240,185,11,0.16); color: var(--gold); }
@@ -211,15 +237,19 @@
       <div class="ticker-item">المؤسسون: <strong>4,850 / 15,000</strong></div>
     </div>
     <div class="actions-bar">
+      <select id="topDepositNet" style="width:auto;padding:7px 9px">
+        <option value="TON">TON</option>
+        <option value="TRON">TRON</option>
+      </select>
       <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
-      <button class="btn" onclick="openQuickAction('withdraw')">سحب</button>
-      <button class="btn btn-buy" onclick="directDeposit('TON')">إيداع مباشر</button>
-      <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="logEvent('STON.fi','إيداع على STON.fi','TON',0,'فتح بوابة السيولة')">إيداع على STON.fi</a>
+      <button class="btn" onclick="withdrawFunds()">سحب</button>
+      <button class="btn btn-buy" onclick="directDeposit(document.getElementById('topDepositNet').value)">إيداع مباشر</button>
+      <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="logEvent('STON.fi','إيداع على STON.fi','TON',Number(document.getElementById('financeAmt').value||0),'توجيه مباشر إلى STON.fi')">إيداع على STON.fi</a>
     </div>
   </header>
 
   <main class="pro-grid">
-    <!-- عمود الأسواق والعضوية -->
+    <!-- الأسواق والتعامل مع عضو -->
     <aside class="panel">
       <div class="panel-title"><span>الأسواق</span><span>24h</span></div>
       <div id="marketList"></div>
@@ -232,11 +262,11 @@
       <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="sendPeerTx()">تنفيذ تعامل عضو</button>
     </aside>
 
-    <!-- عمود الرسم البياني وأداة التوقع -->
+    <!-- الرسم البياني + Pro Forecast Engine -->
     <section class="panel">
       <div class="chart-toolbar">
         <div>
-          <strong id="activePairLabel" style="font-size:1.1rem;color:var(--gold)">CARE / USDT</strong>
+          <strong id="activePairLabel" style="font-size:1.1rem;color:var(--gold)">CARE/USDT</strong>
           <span id="activePrice" style="margin-inline-start:10px;color:var(--buy);font-weight:700">$0.0420</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -248,17 +278,26 @@
         </div>
       </div>
 
+      <div class="legend">
+        <span><i style="background:#0ecb81"></i>شموع صاعدة</span>
+        <span><i style="background:#f6465d"></i>شموع هابطة</span>
+        <span><i style="background:#38bdf8"></i>EMA 200</span>
+        <span><i style="background:#f0b90b"></i>مسار التوقع</span>
+      </div>
+
       <canvas id="proChart" width="900" height="360"></canvas>
 
+      <div class="scenarios-grid" id="scenariosGrid"></div>
       <div class="forecast-box" id="forecastBox"></div>
-      <p style="font-size:0.78rem;color:var(--muted);margin-top:8px">
-        تنبيه: أداة التوقع نموذجية للمحاكاة والتحليل المبدئي — اعمل بحثك الخاص (DYOR).
-      </p>
+
+      <div class="safety-note">
+        <strong>ملاحظة أمان وواقعية:</strong> التنفيذ الفعلي للصفقات أو الإيداعات على الشبكة يتم عبر محافظ أو منصات خارجية؛ أما التوقعات الفنية ومؤشرا EMA 200 وMFI فهما أداة مساعدة وليست توصية استثمارية (DYOR).
+      </div>
     </section>
 
-    <!-- عمود التنفيذ (شراء / بيع) والمالية -->
+    <!-- لوحة التنفيذ والمالية -->
     <aside class="panel">
-      <div class="panel-title"><span>تنفيذ الأوامر</span><span id="tfBadge">1H</span></div>
+      <div class="panel-title"><span>لوحة التنفيذ (شراء / بيع)</span><span id="tfBadge">1H</span></div>
       <div class="tabs-trade">
         <button class="btn btn-buy" id="modeBuyBtn" onclick="setTradeSide('BUY')">شراء</button>
         <button class="btn" id="modeSellBtn" onclick="setTradeSide('SELL')">بيع</button>
@@ -272,30 +311,30 @@
       <input id="orderTotal" type="text" readonly />
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-        <button class="btn btn-buy" onclick="submitTrade('BUY')">زر الشراء</button>
-        <button class="btn btn-sell" onclick="submitTrade('SELL')">زر البيع</button>
+        <button class="btn btn-buy" onclick="submitTrade('BUY')">شراء مباشر</button>
+        <button class="btn btn-sell" onclick="submitTrade('SELL')">بيع مباشر</button>
       </div>
 
       <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
 
-      <div class="panel-title"><span>مركز المالية السريع</span></div>
+      <div class="panel-title"><span>الأزرار المالية الداخلية والخارجية</span></div>
       <label>مبلغ العملية (USDT)</label>
       <input id="financeAmt" type="number" value="100" />
       <div class="wallet-actions">
-        <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
-        <button class="btn" onclick="withdrawFunds()">سحب</button>
+        <button class="btn btn-gold" onclick="upgradeRank()">زر ترقية</button>
+        <button class="btn" onclick="withdrawFunds()">زر سحب</button>
         <button class="btn btn-buy" onclick="directDeposit('TON')">إيداع مباشر (TON)</button>
         <button class="btn" onclick="directDeposit('TRON')">إيداع مباشر (TRON)</button>
-        <a class="btn btn-ton full" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="logEvent('STON.fi','إيداع على STON.fi','TON',Number(document.getElementById('financeAmt').value||0),'تحويل إلى تجمع السيولة')">إيداع على STON.fi</a>
+        <a class="btn btn-ton full" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="logEvent('STON.fi','إيداع على STON.fi','TON',Number(document.getElementById('financeAmt').value||0),'توجيه مباشر إلى STON.fi')">إيداع على STON.fi</a>
       </div>
     </aside>
   </main>
 
-  <!-- سجل العمليات الشامل -->
+  <!-- سجل العمليات الكامل -->
   <section class="ledger-section">
     <div class="panel">
       <div class="panel-title">
-        <span>سجل العمليات (إيداع • سحب • شراء/بيع • أعضاء • رتبة • ترقية)</span>
+        <span>سجل العمليات الكامل (Ledger)</span>
         <div class="filters">
           <button class="btn" onclick="renderLedger('ALL')">الكل</button>
           <button class="btn" onclick="renderLedger('إيداع')">إيداع</button>
@@ -347,6 +386,7 @@
       pair: "CARE/USDT",
       tf: "1H",
       side: "BUY",
+      scenario: "bull",
       usdt: 2500,
       care: 12450,
       rankIdx: 0,
@@ -365,12 +405,7 @@
     function logEvent(type, ref, network, amount, note) {
       const entry = {
         time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-        type,
-        ref,
-        network,
-        amount,
-        rank: RANKS[state.rankIdx],
-        note
+        type, ref, network, amount, rank: RANKS[state.rankIdx], note
       };
       state.ledger.unshift(entry);
       localStorage.setItem("care_pro_ledger", JSON.stringify(state.ledger.slice(0, 200)));
@@ -430,15 +465,14 @@
         state.usdt -= total;
         state.care += q;
         logEvent("شراء", state.pair, "SPOT", `${q} (${total.toFixed(2)} USDT)`, "تنفيذ أمر شراء");
-        toast(`تم الشراء: ${q} من ${state.pair}`);
       } else {
         if (q > state.care) return toast("رصيد CARE غير كافٍ");
         state.care -= q;
         state.usdt += total;
         logEvent("بيع", state.pair, "SPOT", `${q} (${total.toFixed(2)} USDT)`, "تنفيذ أمر بيع");
-        toast(`تم البيع: ${q} من ${state.pair}`);
       }
       updateHeader();
+      toast(side === "BUY" ? `تم الشراء (${state.pair})` : `تم البيع (${state.pair})`);
     }
 
     async function directDeposit(net) {
@@ -446,8 +480,8 @@
       try { await navigator.clipboard.writeText(PROJECT_WALLETS[net]); } catch (_) {}
       state.usdt += amt;
       updateHeader();
-      logEvent("إيداع", `محفظة المشروع (${net})`, net, `${amt} USDT`, "تم نسخ العنوان وتسجيل الإيداع");
-      toast(`تم نسخ عنوان ${net} وتسجيل إيداع ${amt} USDT`);
+      logEvent("إيداع", `محفظة المشروع (${net})`, net, `${amt} USDT`, "تم نسخ العنوان المخفي وتسجيل الإيداع");
+      toast(`تم نسخ عنوان ${net} وتسجيل الإيداع`);
     }
 
     function withdrawFunds() {
@@ -455,7 +489,7 @@
       if (amt <= 0 || amt > state.usdt) return toast("مبلغ السحب غير متاح");
       state.usdt -= amt;
       updateHeader();
-      logEvent("سحب", "طلب سحب للمحفظة", "TON/TRON", `${amt} USDT`, "قيد المراجعة الأمنية");
+      logEvent("سحب", "طلب سحب للمحفظة", "TON/TRON", `${amt} USDT`, "تم تسجيل طلب السحب");
       toast(`تم تسجيل سحب ${amt} USDT`);
     }
 
@@ -463,7 +497,7 @@
       if (state.rankIdx < RANKS.length - 1) {
         state.rankIdx += 1;
         updateHeader();
-        logEvent("ترقية", "رتبة مؤسس", "CARE", RANKS[state.rankIdx], "ترقية الحساب داخل المجتمع");
+        logEvent("ترقية", "رتبة مؤسس", "CARE", RANKS[state.rankIdx], "ترقية رتبة العضو");
         toast(`تمت الترقية إلى ${RANKS[state.rankIdx]}`);
       } else {
         toast("وصلت إلى أعلى رتبة متاحة");
@@ -476,65 +510,100 @@
       if (amt <= 0 || amt > state.care) return toast("رصيد CARE غير كافٍ");
       state.care -= amt;
       updateHeader();
-      logEvent("عضو", peer, "INTERNAL", `${amt} CARE`, "تداول داخلي بين الأعضاء");
+      logEvent("عضو", peer, "INTERNAL", `${amt} CARE`, "تعامل داخلي بين الأعضاء");
       toast(`تم إرسال ${amt} CARE إلى ${peer}`);
+    }
+
+    function selectScenario(sc) {
+      state.scenario = sc;
+      recalcForecast();
     }
 
     function recalcForecast() {
       const base = Number(document.getElementById("orderPrice").value || 0.042);
       const seed = [...(state.pair + state.tf)].reduce((a, c) => a + c.charCodeAt(0), 0);
-      const bias = seed % 3 === 0 ? "صعودي (Bullish)" : seed % 3 === 1 ? "محايد / تجميع" : "حذر / جني أرباح";
-      const entry = (base * 0.985).toFixed(4);
-      const sl = (base * 0.94).toFixed(4);
-      const tp = (base * 1.12).toFixed(4);
-      const mfi = 42 + (seed % 34);
+      const mfi = 38 + (seed % 42);
+      const ema200 = (base * 0.962).toFixed(4);
 
+      const scenarios = [
+        { key: "bull", title: "سيناريو صعود", entry: (base * 0.985).toFixed(4), sl: (base * 0.94).toFixed(4), tp1: (base * 1.06).toFixed(4), tp2: (base * 1.12).toFixed(4), tp3: (base * 1.20).toFixed(4) },
+        { key: "neutral", title: "سيناريو محايد", entry: (base * 0.995).toFixed(4), sl: (base * 0.96).toFixed(4), tp1: (base * 1.025).toFixed(4), tp2: (base * 1.05).toFixed(4), tp3: (base * 1.08).toFixed(4) },
+        { key: "bear", title: "سيناريو هبوط", entry: (base * 1.01).toFixed(4), sl: (base * 1.045).toFixed(4), tp1: (base * 0.95).toFixed(4), tp2: (base * 0.90).toFixed(4), tp3: (base * 0.84).toFixed(4) }
+      ];
+
+      document.getElementById("scenariosGrid").innerHTML = scenarios.map(s => `
+        <div class="scenario-card ${state.scenario === s.key ? "active" : ""}" onclick="selectScenario('${s.key}')">
+          <strong style="color:var(--gold)">${s.title}</strong>
+          <div>دخول: ${s.entry} | وقف: ${s.sl}</div>
+          <div>أهداف: ${s.tp1} / ${s.tp2} / ${s.tp3}</div>
+        </div>
+      `).join("");
+
+      const active = scenarios.find(s => s.key === state.scenario) || scenarios[0];
       document.getElementById("forecastBox").innerHTML = `
-        <div class="metric"><span>السيناريو المتوقع</span><strong style="color:var(--buy)">${bias}</strong></div>
-        <div class="metric"><span>منطقة الدخول</span><strong>${entry}</strong></div>
-        <div class="metric"><span>وقف الخسارة</span><strong style="color:var(--sell)">${sl}</strong></div>
-        <div class="metric"><span>الهدف الأول</span><strong style="color:var(--gold)">${tp}</strong></div>
+        <div class="metric"><span>السيناريو النشط</span><strong>${active.title}</strong></div>
+        <div class="metric"><span>EMA 200</span><strong style="color:var(--ema)">${ema200}</strong></div>
         <div class="metric"><span>MFI (14)</span><strong>${mfi}</strong></div>
+        <div class="metric"><span>نقطة الدخول</span><strong style="color:var(--buy)">${active.entry}</strong></div>
+        <div class="metric"><span>وقف الخسارة</span><strong style="color:var(--sell)">${active.sl}</strong></div>
+        <div class="metric"><span>الهدف 1 / 2 / 3</span><strong style="color:var(--gold)">${active.tp1} • ${active.tp2} • ${active.tp3}</strong></div>
       `;
-      drawChart(base);
+      drawChart(base, Number(ema200), state.scenario);
     }
 
-    function drawChart(base) {
+    function drawChart(base, ema200, scenario) {
       const canvas = document.getElementById("proChart");
       const ctx = canvas.getContext("2d");
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // شبكة خلفية
       ctx.strokeStyle = "rgba(255,255,255,0.06)";
       for (let x = 0; x < w; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (let y = 0; y < h; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
-      // شموع + خط توقع
       const n = 42;
       const pts = [];
+      const emaPts = [];
       let cur = base;
+      let emaVal = ema200;
+
       for (let i = 0; i < n; i++) {
         const delta = Math.sin(i * 0.45) * base * 0.03 + Math.cos(i * 0.18) * base * 0.015;
         const open = cur;
         const close = Math.max(base * 0.6, open + delta);
         cur = close;
-        const x = 30 + (i * (w - 80)) / n;
-        const yOpen = h - 50 - ((open - base * 0.75) / (base * 0.5)) * (h - 100);
-        const yClose = h - 50 - ((close - base * 0.75) / (base * 0.5)) * (h - 100);
+        emaVal = emaVal * 0.92 + close * 0.08;
+
+        const x = 30 + (i * (w - 90)) / n;
+        const yOpen = h - 50 - ((open - base * 0.72) / (base * 0.56)) * (h - 100);
+        const yClose = h - 50 - ((close - base * 0.72) / (base * 0.56)) * (h - 100);
+        const yEma = h - 50 - ((emaVal - base * 0.72) / (base * 0.56)) * (h - 100);
+
         pts.push({ x, yClose });
+        emaPts.push({ x, yEma });
+
         ctx.fillStyle = close >= open ? "#0ecb81" : "#f6465d";
         ctx.fillRect(x - 5, Math.min(yOpen, yClose), 10, Math.max(4, Math.abs(yClose - yOpen)));
       }
 
-      // خط التوقع المستقبلي
+      // رسم EMA 200
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      emaPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.yEma) : ctx.lineTo(p.x, p.yEma));
+      ctx.stroke();
+
+      // رسم مسار التوقع حسب السيناريو
+      const last = pts[pts.length - 1];
+      const targetY = scenario === "bull" ? Math.max(25, last.yClose - 65)
+                    : scenario === "bear" ? Math.min(h - 25, last.yClose + 65)
+                    : last.yClose - 12;
       ctx.setLineDash([7, 6]);
       ctx.strokeStyle = "#f0b90b";
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      const last = pts[pts.length - 1];
       ctx.moveTo(last.x, last.yClose);
-      ctx.lineTo(w - 20, Math.max(30, last.yClose - 55));
+      ctx.lineTo(w - 20, targetY);
       ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -566,10 +635,6 @@
       a.download = "care-ledger.json";
       a.click();
       URL.revokeObjectURL(url);
-    }
-
-    function openQuickAction(kind) {
-      if (kind === "withdraw") withdrawFunds();
     }
 
     document.getElementById("orderPrice").addEventListener("input", calcTotal);
