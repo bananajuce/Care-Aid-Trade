@@ -1,0 +1,10 @@
+{
+  "botHandles": ["@Egyptcoiner", "@warriorchat", "@Ahmed_Begad"],
+  "webAppUrl": "https://bananajuce.github.io/Care-Aid-Trade/",
+  "menuButtonText": "دخول المدينة الفاضلة CARE",
+  "airdrop": {
+    "capMembers": 15000,
+    "poolTokens": 100000000,
+    "unlockMonth": "August"
+  }
+}
