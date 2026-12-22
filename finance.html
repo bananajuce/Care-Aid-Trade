@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARE | المالية</title>
+  <style>
+    body { font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:#060b14; color:#eef6ff; padding:18px; }
+    .nav,.row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .btn { padding:10px 16px; border-radius:10px; border:1px solid rgba(0,212,255,.35); background:#0d1626; color:#fff; text-decoration:none; font-weight:700; cursor:pointer; }
+    input { padding:10px; border-radius:8px; border:1px solid #2b3f5c; background:#0d1626; color:#fff; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="btn" href="index.html">الرئيسية</a>
+    <a class="btn" href="people.html">الأشخاص</a>
+    <a class="btn" href="finance.html">المالية</a>
+    <a class="btn" href="ledger.html">السجل</a>
+  </nav>
+  <h1 style="color:#f5b942;margin-bottom:10px">المالية والمحافظ</h1>
+  <input id="amt" type="number" value="100" />
+  <div class="row" style="margin-top:12px">
+    <button class="btn" onclick="copyHidden('TON')">إيداع مباشر (نسخ TON)</button>
+    <button class="btn" onclick="copyHidden('TRON')">إيداع مباشر (نسخ TRON)</button>
+    <button class="btn" onclick="doAction('سحب')">سحب</button>
+    <button class="btn" onclick="doAction('ترقية')">ترقية</button>
+    <a class="btn" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="addLedgerEntry('STON.fi','عضو',amt.value,'فتح STON.fi')">إيداع على STON.fi</a>
+  </div>
+  <div id="msg" style="color:#38bdf8"></div>
+  <script src="tracker.js"></script>
+  <script>
+    const W = {
+      TON: "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8",
+      TRON: "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
+    };
+    async function copyHidden(net) {
+      try { await navigator.clipboard.writeText(W[net]); } catch (_) {}
+      addLedgerEntry("إيداع", net, amt.value + " USDT", "نسخ عنوان مخفي");
+      msg.textContent = `تم نسخ عنوان ${net} وتسجيل الإيداع.`;
+    }
+    function doAction(type) {
+      addLedgerEntry(type, "عضو", amt.value + " USDT", "تنفيذ " + type);
+      msg.textContent = `تم تسجيل ${type}.`;
+    }
+  </script>
+</body>
+</html>
