@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARE | السجل والضغطات</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="btn" href="index.html">الرئيسية</a><a class="btn" href="membership.html">العضوية</a>
+    <a class="btn" href="exchange.html">التداول والمالية</a><a class="btn active" href="ledger.html">السجل والضغطات</a>
+  </nav>
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-title"><span>سجل العمليات</span><button class="btn btn-gold" onclick="exp()">تصدير JSON</button></div>
+      <div class="table-wrap"><table><thead><tr><th>الوقت</th><th>النوع</th><th>الشبكة</th><th>القيمة</th><th>ملاحظة</th></tr></thead><tbody id="opsT"></tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>سجل كل ضغطة</span></div>
+      <div class="table-wrap"><table><thead><tr><th>الوقت</th><th>الصفحة</th><th>العنصر</th><th>الإحداثيات</th></tr></thead><tbody id="clkT"></tbody></table></div>
+    </section>
+  </main>
+  <script src="assets/core.js"></script>
+  <script>
+    const s = careLoad();
+    opsT.innerHTML = s.ops.map(r=>`<tr><td>${r.ts}</td><td>${r.type}</td><td>${r.net}</td><td>${r.amount}</td><td>${r.note}</td></tr>`).join("") || "<tr><td colspan=5>لا يوجد</td></tr>";
+    clkT.innerHTML = s.clicks.map(c=>`<tr><td>${c.ts}</td><td>${c.page}</td><td>${c.label}</td><td>${c.xy}</td></tr>`).join("") || "<tr><td colspan=4>لا يوجد</td></tr>";
+    function exp(){ const b=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download="care-multi-audit.json"; a.click(); URL.revokeObjectURL(u); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARE | التداول والمالية</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="btn" href="index.html">الرئيسية</a><a class="btn" href="membership.html">العضوية</a>
+    <a class="btn active" href="exchange.html">التداول والمالية</a><a class="btn" href="ledger.html">السجل والضغطات</a>
+  </nav>
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-title"><span>Pro Forecast (EMA 200 • MFI • 3 سيناريوهات)</span><button class="btn btn-gold" onclick="draw()">تحديث</button></div>
+      <canvas id="chart" width="960" height="300" style="width:100%;background:#070c16;border-radius:10px"></canvas>
+      <div class="grid-3" style="margin-top:10px" id="scBox"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>الأزرار المالية الداخلية والخارجية</span></div>
+      <input id="amt" type="number" value="100" style="max-width:240px;margin-bottom:10px" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="careUpgrade()">ترقية</button>
+        <button class="btn" onclick="careWithdraw(amt.value)">سحب</button>
+        <button class="btn btn-buy" onclick="careDirectDeposit('TON',amt.value)">إيداع مباشر (TON)</button>
+        <button class="btn" onclick="careDirectDeposit('TRON',amt.value)">إيداع مباشر (TRON)</button>
+        <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="careRecordOp('STON.fi','TON',amt.value,'فتح STON.fi')">إيداع على STON.fi</a>
+      </div>
+    </section>
+  </main>
+  <script src="assets/core.js"></script>
+  <script>
+    function draw(){
+      const base=0.042, ema=base*0.962;
+      scBox.innerHTML=`<div class="kpi"><strong>صعود</strong><div>دخول ${(base*.985).toFixed(4)} • هدف ${(base*1.12).toFixed(4)}</div></div><div class="kpi"><strong>محايد</strong><div>دخول ${(base*.995).toFixed(4)} • هدف ${(base*1.05).toFixed(4)}</div></div><div class="kpi"><strong>هبوط</strong><div>دخول ${(base*1.01).toFixed(4)} • هدف ${(base*.9).toFixed(4)}</div></div>`;
+      const ctx=chart.getContext("2d"),w=chart.width,h=chart.height; ctx.clearRect(0,0,w,h);
+      let cur=base,eV=ema,pts=[],ePts=[];
+      for(let i=0;i<40;i++){ const d=Math.sin(i*.45)*base*.03,o=cur,cl=Math.max(base*.6,o+d); cur=cl; eV=eV*.92+cl*.08; const x=28+(i*(w-80))/40,yO=h-45-((o-base*.72)/(base*.56))*(h-90),yC=h-45-((cl-base*.72)/(base*.56))*(h-90),yE=h-45-((eV-base*.72)/(base*.56))*(h-90); pts.push({x,y:yC}); ePts.push({x,y:yE}); ctx.fillStyle=cl>=o?"#0ecb81":"#f6465d"; ctx.fillRect(x-5,Math.min(yO,yC),10,Math.max(4,Math.abs(yC-yO))); }
+      ctx.strokeStyle="#00e5ff"; ctx.lineWidth=2; ctx.beginPath(); ePts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
+    }
+    draw();
+  </script>
+</body>
+</html>

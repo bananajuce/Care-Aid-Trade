@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARE | صفحة التوقع التفاعلية</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="btn" href="index.html">الرئيسية</a>
+    <a class="btn" href="membership.html">العضوية</a>
+    <a class="btn" href="exchange.html">التداول والمالية</a>
+    <a class="btn active" href="forecast.html">صفحة التوقع</a>
+    <a class="btn" href="ledger.html">السجل والضغطات</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-title">
+        <span>محرك التوقع المربوط (EMA 200 • MFI • 3 سيناريوهات)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <select id="fPair" style="width:auto" onchange="syncForecast()">
+            <option>CARE/USDT</option><option>TON/USDT</option><option>BTC/USDT</option><option>SOL/USDT</option>
+          </select>
+          <select id="fTf" style="width:auto" onchange="syncForecast()">
+            <option>15m</option><option>1H</option><option>4H</option><option>1D</option>
+          </select>
+          <button class="btn btn-gold" onclick="syncForecast()">تحديث</button>
+        </div>
+      </div>
+
+      <canvas id="fChart" width="980" height="320" style="width:100%;background:#060c18;border-radius:12px;border:1px solid var(--border)"></canvas>
+
+      <div class="grid-3" style="margin-top:10px" id="fScenarios"></div>
+      <div class="grid-4" style="margin-top:10px" id="fMetrics"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-buy" onclick="commitSignal('دخول شراء')">اعتماد إشارة شراء</button>
+        <button class="btn btn-sell" onclick="commitSignal('دخول بيع')">اعتماد إشارة بيع</button>
+        <a class="btn btn-gold" href="exchange.html">الانتقال للتنفيذ في التداول</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/core.js"></script>
+  <script>
+    const PRICES = { "CARE/USDT": 0.042, "TON/USDT": 5.42, "BTC/USDT": 98450, "SOL/USDT": 214.5 };
+
+    function syncForecast() {
+      const s = careLoad();
+      if (fPair.dataset.init) { s.pair = fPair.value; s.tf = fTf.value; }
+      else { fPair.value = s.pair; fTf.value = s.tf; fPair.dataset.init = "1"; }
+      const base = PRICES[s.pair] || 0.042;
+      s.price = base;
+      careSave(s);
+
+      const ema = (base * 0.962).toFixed(4);
+      const mfi = 40 + (([...(s.pair + s.tf)].reduce((a, c) => a + c.charCodeAt(0), 0)) % 40);
+      const scs = [
+        { k: "bull", t: "صعود", e: (base * .985).toFixed(4), sl: (base * .94).toFixed(4), tp: (base * 1.15).toFixed(4) },
+        { k: "neutral", t: "محايد", e: (base * .995).toFixed(4), sl: (base * .96).toFixed(4), tp: (base * 1.05).toFixed(4) },
+        { k: "bear", t: "هبوط", e: (base * 1.01).toFixed(4), sl: (base * 1.045).toFixed(4), tp: (base * .88).toFixed(4) }
+      ];
+
+      fScenarios.innerHTML = scs.map(x => `
+        <div class="kpi" style="cursor:pointer;border-color:${s.scenario === x.k ? "var(--gold)" : "var(--border)"}" onclick="pickSc('${x.k}')">
+          <strong>سيناريو ${x.t}</strong>
+          <div>دخول: ${x.e} | وقف: ${x.sl}</div>
+          <div>هدف: ${x.tp}</div>
+        </div>
+      `).join("");
+
+      const act = scs.find(x => x.k === s.scenario) || scs[0];
+      fMetrics.innerHTML = `
+        <div class="kpi"><span>الزوج / الإطار</span><strong>${s.pair} • ${s.tf}</strong></div>
+        <div class="kpi"><span>EMA 200</span><strong>${ema}</strong></div>
+        <div class="kpi"><span>MFI (14)</span><strong>${mfi}</strong></div>
+        <div class="kpi"><span>الهدف النشط</span><strong>${act.tp}</strong></div>
+      `;
+
+      const ctx = fChart.getContext("2d"), w = fChart.width, h = fChart.height;
+      ctx.clearRect(0, 0, w, h);
+      let cur = base, eV = Number(ema), pts = [], ePts = [];
+      for (let i = 0; i < 44; i++) {
+        const d = Math.sin(i * .45) * base * .03;
+        const o = cur, cl = Math.max(base * .6, o + d);
+        cur = cl; eV = eV * .92 + cl * .08;
+        const x = 30 + (i * (w - 85)) / 44;
+        const yO = h - 46 - ((o - base * .72) / (base * .56)) * (h - 92);
+        const yC = h - 46 - ((cl - base * .72) / (base * .56)) * (h - 92);
+        const yE = h - 46 - ((eV - base * .72) / (base * .56)) * (h - 92);
+        pts.push({ x, y: yC }); ePts.push({ x, y: yE });
+        ctx.fillStyle = cl >= o ? "#0ecb81" : "#f6465d";
+        ctx.fillRect(x - 5, Math.min(yO, yC), 10, Math.max(4, Math.abs(yC - yO)));
+      }
+      ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 2.2; ctx.beginPath();
+      ePts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+      const last = pts[pts.length - 1];
+      const ty = s.scenario === "bull" ? 26 : s.scenario === "bear" ? h - 26 : last.y - 10;
+      ctx.setLineDash([7, 6]); ctx.strokeStyle = "#f5b942"; ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(w - 16, ty); ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    function pickSc(k) { const s = careLoad(); s.scenario = k; careSave(s); careRecordOp("توقع", s.pair, k.toUpperCase(), "تغيير السيناريو"); syncForecast(); }
+    function commitSignal(side) { const s = careLoad(); careRecordOp("توقع", s.pair, side, `${s.tf} • ${s.scenario}`); careToast("تم تسجيل " + side); }
+
+    syncForecast();
+  </script>
+</body>
+</html>

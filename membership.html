@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARE | العضوية</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="btn" href="index.html">الرئيسية</a><a class="btn active" href="membership.html">العضوية</a>
+    <a class="btn" href="exchange.html">التداول والمالية</a><a class="btn" href="ledger.html">السجل والضغطات</a>
+  </nav>
+  <main class="wrap">
+    <section class="panel"><div class="panel-title"><span>بطاقة العضو</span></div><div class="grid-4" id="kpis"></div></section>
+    <section class="panel">
+      <div class="panel-title"><span>تحديث الهوية والوظيفة والمكان</span></div>
+      <form class="grid-4" onsubmit="saveMember(event)">
+        <input id="mName" placeholder="الاسم" required />
+        <select id="mGender"><option>ذكر</option><option>أنثى</option></select>
+        <input id="mCity" placeholder="المدينة" required />
+        <select id="mJob"></select>
+        <button class="btn btn-buy" type="submit">حفظ العضوية</button>
+      </form>
+    </section>
+    <section class="panel"><div class="panel-title"><span>المجتمعات المهنية</span></div><div class="grid-4" id="jobsGrid"></div></section>
+  </main>
+  <script src="assets/core.js"></script>
+  <script>
+    const s = careLoad();
+    mJob.innerHTML = CARE_JOBS.map(j=>`<option>${j}</option>`).join("");
+    mName.value = s.member.name; mGender.value = s.member.gender; mCity.value = s.member.city; mJob.value = s.member.job;
+    function render(){
+      const st = careLoad();
+      kpis.innerHTML = `<div class="kpi"><span>الاسم والنوع</span><strong>${st.member.name} (${st.member.gender})</strong></div><div class="kpi"><span>الوظيفة والمكان</span><strong>${st.member.job} • ${st.member.city}</strong></div><div class="kpi"><span>الرتبة</span><strong>${CARE_RANKS[st.rankIdx]}</strong></div><div class="kpi"><span>الأرباح</span><strong>${st.care.toLocaleString("en-US")} CARE</strong></div>`;
+      jobsGrid.innerHTML = CARE_JOBS.map(j=>`<div class="kpi"><strong>${j}</strong><button class="btn" style="margin-top:8px" onclick="reqJob('${j}')">طلب (100 CARE)</button></div>`).join("");
+    }
+    function saveMember(e){ e.preventDefault(); const st=careLoad(); st.member={...st.member,name:mName.value,gender:mGender.value,city:mCity.value,job:mJob.value}; careRecordOp("عضوية","PROFILE",st.member.name,"تحديث بيانات"); careSave(st); render(); careToast("تم الحفظ"); }
+    function reqJob(j){ const st=careLoad(); if(st.care<100)return careToast("رصيد غير كافٍ"); st.care-=100; careRecordOp("عضو",j,"100 CARE","طلب خدمة"); careSave(st); render(); }
+    render();
+  </script>
+</body>
+</html>
