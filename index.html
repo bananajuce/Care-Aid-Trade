@@ -3,59 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARE | البوابة الرئيسية</title>
+  <title>CARE HUD | البوابة الرئيسية (main)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* ستايل احتياطي مدمج لضمان عمل الصفحة حتى لو لم يُرفع assets/style.css بعد */
+    :root {
+      --bg: #040914; --panel: rgba(9, 18, 36, 0.94); --panel-2: #10203c;
+      --border: rgba(0, 229, 255, 0.3); --neon: #00e5ff; --gold: #f5b942;
+      --buy: #0ecb81; --text: #eef6ff; --muted: #8fa8c8;
+    }
+    html[data-theme="light"] { --bg: #eef3fa; --panel: #fff; --panel-2: #e2e8f0; --border: rgba(2,132,199,.25); --neon: #0284c7; --gold: #b45309; --text: #0f172a; --muted: #475569; }
+    html[data-theme="dollar"] { --bg: #02140c; --panel: rgba(6,36,22,.95); --panel-2: #0c3b25; --border: rgba(34,197,94,.38); --neon: #22c55e; --gold: #facc15; --text: #ecfdf5; --muted: #86efac; }
+    html[data-theme="fire"] { --bg: #130312; --panel: rgba(36,8,28,.95); --panel-2: #4a1038; --border: rgba(232,121,249,.4); --neon: #e879f9; --gold: #ff4d4d; --text: #fff1f2; --muted: #fda4af; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: radial-gradient(circle at 50% 0%, rgba(139,92,246,.18), var(--bg) 60%); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+    .hidden { display: none !important; }
+    .wrap { max-width: 1480px; margin: 0 auto; padding: 12px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:60; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:1.5px solid var(--neon); }
+    .nav { display:flex; gap:6px; flex-wrap:wrap; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--border); }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:12px; }
+    .panel-title { color:var(--gold); font-weight:800; font-size:.92rem; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .btn { padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); font-weight:700; font-size:.82rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn.active, .btn:hover { border-color:var(--neon); }
+    .btn-gold { background:var(--gold); color:#050913; border:none; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .main-split { display:grid; grid-template-columns:1.3fr .7fr; gap:12px; align-items:start; }
+    @media (max-width:980px) { .main-split { grid-template-columns:1fr; } }
+    .kpi { background:var(--panel-2); border:1px solid var(--border); border-radius:12px; padding:12px; }
+    .kpi strong { display:block; color:var(--gold); margin-top:6px; }
+    input, select { width:100%; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.88rem; }
+    label { display:block; font-size:.78rem; color:var(--muted); margin:6px 0 4px; }
+    .ad-banner { border:1.5px dashed var(--gold); background:rgba(245,185,66,.08); border-radius:12px; padding:10px; text-align:center; margin-bottom:12px; font-size:.84rem; }
+    .reel-stage { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .phone-reel { width:min(340px, 92vw); aspect-ratio:9/16; border-radius:30px; padding:10px; background:linear-gradient(145deg, rgba(0,229,255,.45), rgba(139,92,246,.35), rgba(245,185,66,.35)); }
+    .phone-reel video { width:100%; height:100%; object-fit:cover; border-radius:22px; background:#000; display:block; }
+    #flashWarp { position:fixed; inset:0; z-index:5000; pointer-events:none; opacity:0; background:radial-gradient(circle,#fff 0%,rgba(0,229,255,.85) 35%,rgba(245,185,66,.4) 65%,#040914 100%); transform:scale(.2); transition:opacity .35s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+    #flashWarp.active { opacity:1; transform:scale(2.8); }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--gold); color:#050913; padding:10px 20px; border-radius:999px; font-weight:800; z-index:9999; display:none; }
+  </style>
 </head>
 <body>
+  <div id="flashWarp"></div>
+
   <header class="topbar">
-    <div class="brand"><img src="logo.jpg" alt="CARE" /><div><strong>CARE</strong><div style="font-size:.75rem;color:var(--muted)">أغسطس • 15,000 مؤسس</div></div></div>
+    <div class="brand">
+      <img src="logo.jpg" alt="CARE" onerror="this.style.display='none'" />
+      <div><strong>CARE HUD</strong><div style="font-size:.75rem;color:var(--muted)">main/index.html • أغسطس • 15,000 مؤسس</div></div>
+    </div>
     <div style="display:flex;gap:5px;flex-wrap:wrap">
-      <button class="btn" onclick="careSetLang('ar')">AR</button><button class="btn" onclick="careSetLang('en')">EN</button>
-      <button class="btn" onclick="careSetTheme('dark')">غامق</button><button class="btn" onclick="careSetTheme('light')">فاتح</button>
-      <button class="btn" onclick="careSetTheme('dollar')">دولاري</button><button class="btn" onclick="careSetTheme('fire')">ناري</button>
+      <button class="btn" onclick="careSetLang('ar')">AR</button>
+      <button class="btn" onclick="careSetLang('en')">EN</button>
+      <button class="btn" onclick="careSetTheme('dark')">HUD</button>
+      <button class="btn" onclick="careSetTheme('dollar')">دولاري</button>
+      <button class="btn" onclick="careSetTheme('fire')">ناري</button>
+      <button class="btn" onclick="careSetTheme('light')">فاتح</button>
     </div>
   </header>
+
   <nav class="nav">
     <a class="btn active" href="index.html">الرئيسية</a>
     <a class="btn" href="membership.html">العضوية</a>
     <a class="btn" href="exchange.html">التداول والمالية</a>
+    <a class="btn" href="forecast.html">صفحة التوقع</a>
     <a class="btn" href="ledger.html">السجل والضغطات</a>
   </nav>
 
   <main class="wrap">
     <div class="ad-banner">مساحة إعلانية #1 — رعاية بوابة CARE • توزيع 100,000,000 عملة لأول 15,000 مساهم</div>
-    <section class="panel" style="text-align:center">
-      <h1 style="color:var(--gold)">المدينة الفاضلة — Care-Aid-Trade</h1>
-      <div class="grid-3" style="margin:14px 0">
-        <div class="kpi"><strong>الإسلام:</strong> السلام عليكم ورحمة الله وبركاته</div>
-        <div class="kpi"><strong>المسيحية:</strong> سلام المسيح يكون معكم</div>
-        <div class="kpi"><strong>اليهودية:</strong> شالوم عليخيم</div>
-        <div class="kpi"><strong>البوذية:</strong> سلام ويقظة للجميع</div>
-        <div class="kpi"><strong>الهندوسية:</strong> ناماستي — السلام في قلبك</div>
-        <div class="kpi"><strong>إنساني:</strong> سلام ومحبة لكل البشر</div>
-      </div>
-      <div style="display:flex;justify-content:center;gap:10px;margin:12px 0">
-        <button class="btn active" id="gM" onclick="pickG('ذكر')">ذكر • Male</button>
-        <button class="btn" id="gF" onclick="pickG('أنثى')">أنثى • Female</button>
-      </div>
-      <button class="btn btn-gold" onclick="careFlashNav('membership.html')">أهلاً وسهلاً • دخول المدينة (Flash)</button>
-    </section>
 
-    <section class="panel">
-      <div class="panel-title"><span>المكتبة المرئية</span></div>
-      <video controls playsinline preload="metadata" poster="2.jpg" style="width:100%;max-height:320px;border-radius:10px;margin-bottom:10px"><source src="ki.mp4" type="video/mp4" /></video>
-      <div class="grid-3">
-        <div class="kpi"><img src="2.jpg" style="width:100%;height:150px;object-fit:cover;border-radius:8px" /><strong>خريطة المدينة</strong></div>
-        <div class="kpi"><img src="3.jpg" style="width:100%;height:150px;object-fit:cover;border-radius:8px" /><strong>دعم البوت</strong></div>
-        <div class="kpi"><img src="6.jpg" style="width:100%;height:150px;object-fit:cover;border-radius:8px" /><strong>أثر ميداني</strong></div>
-      </div>
-    </section>
+    <div class="main-split">
+      <section class="panel">
+        <div class="panel-title"><span>التحيات وبطاقة الانضمام (قوائم منسدلة)</span></div>
+        <div class="grid-3" style="margin-bottom:12px">
+          <div class="kpi"><strong>الإسلام:</strong> السلام عليكم ورحمة الله وبركاته</div>
+          <div class="kpi"><strong>المسيحية:</strong> سلام المسيح يكون معكم</div>
+          <div class="kpi"><strong>اليهودية:</strong> شالوم عليخيم</div>
+        </div>
+
+        <form class="grid-3" onsubmit="saveQuick(event)">
+          <div><label>الاسم</label><input id="qName" required placeholder="الاسم الكامل" /></div>
+          <div>
+            <label>النوع (ذكر / أنثى)</label>
+            <select id="qGender">
+              <option value="ذكر">ذكر</option>
+              <option value="أنثى">أنثى</option>
+            </select>
+          </div>
+          <div><label>الدولة</label><select id="qCountry"></select></div>
+          <div><label>الوظيفة / الحالة</label><select id="qJob" onchange="toggleDiseaseBox()"></select></div>
+          <div id="diseaseWrap" class="hidden"><label>نوع المرض</label><select id="qDisease"></select></div>
+          <div id="diseaseNoteWrap" class="hidden"><label>تفصيل إضافي</label><input id="qDiseaseNote" placeholder="اكتب تفاصيل الحالة" /></div>
+          <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn btn-gold" type="submit">حفظ ودخول المدينة (Flash)</button>
+            <a class="btn" href="forecast.html">فتح التوقع التفاعلي</a>
+          </div>
+        </form>
+
+        <div class="grid-3" style="margin-top:16px">
+          <div class="kpi"><img src="2.jpg" alt="2" style="width:100%;height:125px;object-fit:cover;border-radius:8px" /><strong>خريطة المدينة</strong></div>
+          <div class="kpi"><img src="3.jpg" alt="3" style="width:100%;height:125px;object-fit:cover;border-radius:8px" /><strong>دعم البوت</strong></div>
+          <div class="kpi"><img src="6.jpg" alt="6" style="width:100%;height:125px;object-fit:cover;border-radius:8px" /><strong>أثر ميداني</strong></div>
+        </div>
+      </section>
+
+      <section class="panel reel-stage">
+        <div class="panel-title" style="width:100%"><span>Reel موبايل (9:16)</span><span id="reelTitle">ki.mp4</span></div>
+        <div class="phone-reel">
+          <video id="reelVideo" controls autoplay muted loop playsinline preload="metadata" poster="2.jpg">
+            <source src="ki.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="assets/core.js"></script>
   <script>
-    function pickG(g){ const s=careLoad(); s.gender=g; s.member.gender=g; careSave(s); gM.classList.toggle("active",g==="ذكر"); gF.classList.toggle("active",g==="أنثى"); careToast("النوع: "+g); }
+    if (typeof careLoad === "function") {
+      const s = careLoad();
+      qCountry.innerHTML = CARE_COUNTRIES.map(c => `<option value="${c.name}|${c.dial}">${c.flag} ${c.name} (${c.dial})</option>`).join("");
+      qJob.innerHTML = CARE_JOBS.map(j => `<option value="${j}">${j}</option>`).join("");
+      qDisease.innerHTML = CARE_DISEASES.map(d => `<option value="${d}">${d}</option>`).join("");
+      qName.value = s.member.name;
+      qGender.value = careNormalizeGender(s.member.gender);
+      qJob.value = s.member.job || "مريض";
+      qDisease.value = s.member.disease || CARE_DISEASES[0];
+      qDiseaseNote.value = s.member.diseaseNote || "";
+    }
+    function toggleDiseaseBox() {
+      const isPatient = qJob.value === "مريض";
+      diseaseWrap.classList.toggle("hidden", !isPatient);
+      diseaseNoteWrap.classList.toggle("hidden", !isPatient);
+    }
+    toggleDiseaseBox();
+    function saveQuick(e) {
+      e.preventDefault();
+      if (typeof careLoad !== "function") return;
+      const [country, dial] = qCountry.value.split("|");
+      const st = careLoad();
+      st.member = {
+        ...st.member,
+        name: qName.value,
+        gender: careNormalizeGender(qGender.value),
+        country, dial,
+        job: qJob.value,
+        disease: qJob.value === "مريض" ? qDisease.value : "",
+        diseaseNote: qJob.value === "مريض" ? qDiseaseNote.value : ""
+      };
+      careRecordOp("عضوية", "PROFILE", st.member.name, `${st.member.job}${st.member.disease ? " - " + st.member.disease : ""}`);
+      careSave(st);
+      careFlashNav("membership.html");
+    }
   </script>
 </body>
 </html>
