@@ -1,505 +1,143 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARE SOVEREIGN | Care-Aid-Trade — المدينة الفاضلة</title>
+  <title>CARE HUD | البوابة الرئيسية</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: #050913;
-      --panel: rgba(12, 20, 36, 0.92);
-      --panel-2: #132038;
-      --border: rgba(240, 185, 11, 0.28);
-      --neon: #00e5ff;
-      --gold: #f0b90b;
-      --buy: #0ecb81;
-      --sell: #f6465d;
-      --ton: #0098ea;
-      --text: #f3f6fb;
-      --muted: #94a3b8;
-    }
-    html[data-theme="light"] {
-      --bg: #f3f6fb; --panel: #ffffff; --panel-2: #eef2f7; --border: rgba(15,23,42,.15);
-      --neon: #0284c7; --gold: #b45309; --text: #0f172a; --muted: #475569;
-    }
-    html[data-theme="dollar"] {
-      --bg: #03140c; --panel: rgba(7,38,23,.94); --panel-2: #0d3b25; --border: rgba(34,197,94,.38);
-      --neon: #22c55e; --gold: #facc15; --text: #ecfdf5; --muted: #86efac;
-    }
-    html[data-theme="fire"] {
-      --bg: #140412; --panel: rgba(38,9,29,.94); --panel-2: #4c113a; --border: rgba(255,77,77,.42);
-      --neon: #e879f9; --gold: #ff4d4d; --text: #fff1f2; --muted: #fda4af;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at 50% 0%, rgba(0,229,255,.12), var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    .hidden { display: none !important; }
-
-    /* انتقال فلاش تفاعلي لدخول المدينة */
-    #flashWarp {
-      position: fixed;
-      inset: 0;
-      z-index: 5000;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(0,229,255,.85) 35%, rgba(240,185,11,.4) 65%, rgba(5,9,19,1) 100%);
-      transform: scale(0.2);
-      transition: opacity .35s ease, transform .75s cubic-bezier(.16,1,.3,1);
-    }
-    #flashWarp.active { opacity: 1; transform: scale(2.8); }
-
-    /* صفحة البداية */
-    #introGate {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .gate-card {
-      width: 100%;
-      max-width: 980px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 30px;
-      box-shadow: 0 30px 90px rgba(0,0,0,.55);
-      text-align: center;
-    }
-    .greetings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-      margin: 18px 0;
-    }
-    .greet-box {
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      font-size: .9rem;
-    }
-    .gender-pick {
-      display: inline-flex;
-      gap: 10px;
-      margin: 10px 0 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .gender-btn {
-      padding: 12px 24px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .gender-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--neon));
-      color: #050913;
-      border-color: transparent;
-    }
-    .welcome-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: .88rem;
-      margin-bottom: 18px;
-    }
-
-    /* نافذة التسجيل */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.82);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 3000;
-    }
-    .modal-card {
-      width: 100%; max-width: 820px; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px; max-height: 92vh; overflow-y: auto;
-    }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
-    label { display: block; font-size: .78rem; color: var(--muted); margin: 6px 0 4px; }
-    input, select {
-      width: 100%; padding: 9px 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: .88rem;
-    }
-    .phone-row { display: flex; gap: 8px; align-items: center; }
-    .flag-chip { padding: 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); min-width: 52px; text-align: center; }
-
-    /* المنصة */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 60;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
-    .nav-bar { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); }
-    .wrap { max-width: 1560px; margin: 0 auto; padding: 12px; }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .panel-title { font-size: .92rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .ad-banner { border: 1.5px dashed var(--gold); background: rgba(240,185,11,.08); border-radius: 12px; padding: 10px; text-align: center; margin-bottom: 12px; font-size: .85rem; }
-
-    .btn {
-      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2);
-      color: var(--text); font-weight: 700; font-size: .82rem; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn:hover, .btn.active { border-color: var(--neon); box-shadow: 0 0 14px rgba(0,229,255,.18); }
-    .btn-gold { background: var(--gold); color: #050913; border: none; }
-    .btn-buy { background: var(--buy); color: #050913; border: none; }
-    .btn-sell { background: var(--sell); color: #fff; border: none; }
-    .btn-ton { background: var(--ton); color: #fff; border: none; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .kpi span { font-size: .78rem; color: var(--muted); display: block; }
-    .kpi strong { font-size: 1.15rem; color: var(--gold); margin-top: 4px; display: block; }
-
-    .pro-grid { display: grid; grid-template-columns: 245px 1fr 340px; gap: 10px; }
-    @media (max-width: 1180px) { .pro-grid { grid-template-columns: 1fr; } }
-    canvas#proChart { width: 100%; height: 320px; background: #070c16; border: 1px solid var(--border); border-radius: 10px; display: block; }
-    .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    @media (max-width: 700px) { .scenarios { grid-template-columns: 1fr; } }
-    .sc-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px; font-size: .8rem; cursor: pointer; }
-    .sc-card.active { border-color: var(--gold); }
-
-    .media-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
-    .media-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
-    .media-card .b { padding: 10px; font-size: .84rem; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: .8rem; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-    th { background: var(--panel-2); color: var(--gold); }
-
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #050913; padding: 10px 20px; border-radius: 999px; font-weight: 800; z-index: 9999; display: none; }
-  </style>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <div id="flashWarp"></div>
-
-  <!-- 1. البداية: التحيات الدينية + اختيار النوع + أهلاً وسهلاً -->
-  <section id="introGate">
-    <div class="gate-card">
-      <img src="logo.jpg" alt="CARE" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:8px" />
-      <h1 style="color:var(--gold)">CARE SOVEREIGN — المدينة الفاضلة</h1>
-      <p style="color:var(--muted);margin-top:4px">قالب سيادي متكامل • Care-Aid-Trade • تصميم : ahmed begad</p>
-
-      <div class="greetings-grid">
-        <div class="greet-box"><strong>الإسلام:</strong> السلام عليكم ورحمة الله وبركاته</div>
-        <div class="greet-box"><strong>المسيحية:</strong> سلام المسيح يكون معكم</div>
-        <div class="greet-box"><strong>اليهودية:</strong> شالوم عليخيم</div>
-        <div class="greet-box"><strong>البوذية:</strong> سلام ويقظة للجميع</div>
-        <div class="greet-box"><strong>الهندوسية:</strong> ناماستي — السلام في قلبك</div>
-        <div class="greet-box"><strong>إنساني:</strong> سلام ومحبة لكل البشر</div>
-      </div>
-
-      <div class="gender-pick">
-        <button type="button" class="gender-btn active" id="gMale" onclick="pickGender('ذكر')">ذكر • Male</button>
-        <button type="button" class="gender-btn" id="gFemale" onclick="pickGender('أنثى')">أنثى • Female</button>
-      </div>
-
-      <div class="welcome-strip">
-        <span>أهلاً وسهلاً</span> • <span>Welcome</span> • <span>Bienvenido</span> • <span>Добро пожаловать</span> • <span>Bienvenue</span> • <span>Willkommen</span>
-      </div>
-
-      <button type="button" class="btn btn-gold" style="padding:13px 26px;font-size:1rem" onclick="openSignup()">أهلاً وسهلاً • إكمال البطاقة ودخول المدينة</button>
-      <button type="button" class="btn" style="padding:13px 20px" onclick="flashEnterCity()">دخول فلاش مباشر</button>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="CARE" />
+      <div><strong>CARE HUD</strong><div style="font-size:.75rem;color:var(--muted)">أغسطس • 15,000 مؤسس</div></div>
     </div>
-  </section>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <button class="btn" onclick="careSetLang('ar')">AR</button>
+      <button class="btn" onclick="careSetLang('en')">EN</button>
+      <button class="btn" onclick="careSetTheme('dark')">HUD</button>
+      <button class="btn" onclick="careSetTheme('dollar')">دولاري</button>
+      <button class="btn" onclick="careSetTheme('fire')">ناري</button>
+      <button class="btn" onclick="careSetTheme('light')">فاتح</button>
+    </div>
+  </header>
 
-  <!-- 2. نافذة التسجيل الكاملة -->
-  <div id="signupModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="panel-title"><span>بطاقة العضوية والتعارف</span><button class="btn" onclick="closeSignup()">إغلاق</button></div>
-      <form onsubmit="submitSignup(event)">
-        <div class="form-grid">
-          <div><label>الاسم</label><input id="fName" required placeholder="أحمد بجاد" /></div>
-          <div><label>النوع</label><select id="fGender"><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select></div>
-          <div><label>تاريخ الميلاد</label><input type="date" id="fDob" onchange="calcAge()" required /></div>
-          <div><label>السن (1 - 120)</label><select id="fAge"></select></div>
-          <div><label>الدولة (كود + علم)</label><select id="fCountry" onchange="syncCountry()"></select></div>
-          <div><label>المدينة</label><input id="fCity" required placeholder="القاهرة" /></div>
-          <div><label>الحي</label><input id="fDistrict" required placeholder="الوايلي" /></div>
-          <div><label>البريد الإلكتروني</label><input type="email" id="fEmail" required placeholder="user@example.com" /></div>
+  <nav class="nav">
+    <a class="btn active" href="index.html">الرئيسية</a>
+    <a class="btn" href="membership.html">العضوية</a>
+    <a class="btn" href="exchange.html">التداول والمالية</a>
+    <a class="btn" href="forecast.html">صفحة التوقع</a>
+    <a class="btn" href="ledger.html">السجل والضغطات</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="ad-banner">مساحة إعلانية #1 — رعاية بوابة CARE • توزيع 100,000,000 عملة لأول 15,000 مساهم</div>
+
+    <div class="grid-3" style="grid-template-columns:1.3fr .7fr;align-items:start">
+      <section class="panel">
+        <div class="panel-title"><span>بطاقة الانضمام السريع (قوائم منسدلة)</span></div>
+        <form class="grid-3" onsubmit="saveQuick(event)">
+          <div><label>الاسم</label><input id="qName" required placeholder="الاسم الكامل" /></div>
           <div>
-            <label>التليفون</label>
-            <div class="phone-row">
-              <span id="phoneFlag" class="flag-chip">🇪🇬</span>
-              <input id="phoneCode" readonly style="max-width:80px" />
-              <input id="fPhone" required placeholder="10xxxxxxxx" />
-            </div>
+            <label>النوع (ذكر / أنثى)</label>
+            <select id="qGender">
+              <option value="ذكر">ذكر</option>
+              <option value="أنثى">أنثى</option>
+            </select>
           </div>
-          <div><label>المهنة (36 تخصصًا)</label><select id="fJob"></select></div>
+          <div>
+            <label>الدولة (قائمة منسدلة)</label>
+            <select id="qCountry"></select>
+          </div>
+          <div>
+            <label>الوظيفة / الحالة (قائمة منسدلة)</label>
+            <select id="qJob" onchange="toggleDiseaseBox()"></select>
+          </div>
+          <div id="diseaseWrap" class="hidden">
+            <label>نوع المرض (قائمة منسدلة)</label>
+            <select id="qDisease"></select>
+          </div>
+          <div id="diseaseNoteWrap" class="hidden">
+            <label>إضافة تفصيل المرض</label>
+            <input id="qDiseaseNote" placeholder="اكتب تفاصيل الحالة أو الدواء" />
+          </div>
+          <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn btn-gold" type="submit">حفظ ودخول المدينة (Flash)</button>
+            <a class="btn" href="forecast.html">فتح التوقع التفاعلي</a>
+          </div>
+        </form>
+
+        <div class="grid-3" style="margin-top:16px">
+          <div class="kpi"><img src="2.jpg" alt="2" style="width:100%;height:130px;object-fit:cover;border-radius:8px" /><strong>خريطة المدينة</strong></div>
+          <div class="kpi"><img src="3.jpg" alt="3" style="width:100%;height:130px;object-fit:cover;border-radius:8px" /><strong>دعم البوت</strong></div>
+          <div class="kpi"><img src="5.jpg" alt="5" style="width:100%;height:130px;object-fit:cover;border-radius:8px" /><strong>الأمان أولًا</strong></div>
+          <div class="kpi"><img src="6.jpg" alt="6" style="width:100%;height:130px;object-fit:cover;border-radius:8px" /><strong>توزيع ميداني</strong></div>
+          <div class="kpi"><img src="7.jpg" alt="7" style="width:100%;height:130px;object-fit:cover;border-radius:8px" /><strong>مكافحة التصيّد</strong></div>
+          <div class="kpi"><img src="game1.png" alt="game1" style="width:100%;height:130px;object-fit:cover;border-radius:8px" /><strong>اللعبة والمجتمع</strong></div>
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px">
-          <button type="submit" class="btn btn-buy">المدينة الفاضلة ترحب بكم (Flash Entry)</button>
+      </section>
+
+      <section class="panel reel-stage">
+        <div class="panel-title" style="width:100%"><span>Reel موبايل (9:16)</span><span id="reelTitle">ki.mp4</span></div>
+        <div class="phone-reel">
+          <video id="reelVideo" controls autoplay muted loop playsinline preload="metadata" poster="2.jpg">
+            <source src="ki.mp4" type="video/mp4" />
+          </video>
         </div>
-      </form>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+          <button class="btn" onclick="switchReel('ki.mp4','2.jpg','حالة المدينة')">Reel 1</button>
+          <button class="btn" onclick="switchReel('ki.mp4','6.jpg','أثر ميداني')">Reel 2</button>
+        </div>
+      </section>
     </div>
-  </div>
+  </main>
 
-  <!-- 3. المنصة المتكاملة -->
-  <div id="appShell" class="hidden">
-    <header class="topbar">
-      <div class="brand">
-        <img src="logo.jpg" alt="CARE" />
-        <div>
-          <strong>CARE SOVEREIGN</strong>
-          <div id="headerMember" style="font-size:.75rem;color:var(--muted)">عضو مؤسس • أغسطس (15,000)</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-        <button class="btn" onclick="setLang('ar')">AR</button>
-        <button class="btn" onclick="setLang('en')">EN</button>
-        <button class="btn" onclick="setLang('es')">ES</button>
-        <button class="btn" onclick="setLang('ru')">RU</button>
-        <button class="btn" onclick="setTheme('dark')">غامق</button>
-        <button class="btn" onclick="setTheme('light')">فاتح</button>
-        <button class="btn" onclick="setTheme('dollar')">دولاري</button>
-        <button class="btn" onclick="setTheme('fire')">ناري</button>
-        <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
-        <button class="btn" onclick="withdrawTx()">سحب</button>
-        <button class="btn btn-buy" onclick="directDeposit('TON')">إيداع مباشر</button>
-        <a class="btn btn-ton" href="https://app.ston.fi/" target="_blank" rel="noopener noreferrer" onclick="recordOp('STON.fi','TON',Number(finAmt.value||0),'فتح STON.fi')">إيداع على STON.fi</a>
-      </div>
-    </header>
-
-    <nav class="nav-bar" id="navBar"></nav>
-
-    <div class="wrap">
-      <div class="ad-banner">مساحة إعلانية سيادية #1 — رعاية بوابة CARE • توزيع 100,000,000 عملة لأول 15,000 مساهم</div>
-
-      <!-- قسم العضوية -->
-      <section id="sec-membership" class="panel sec-tab">
-        <div class="panel-title"><span>العضوية وخط العمل</span><button class="btn" onclick="openSignup()">تعديل بياناتي</button></div>
-        <div class="grid-4" id="memberKpis"></div>
-      </section>
-
-      <!-- قسم التداول والتوقع -->
-      <section id="sec-exchange" class="sec-tab hidden">
-        <div class="pro-grid">
-          <aside class="panel">
-            <div class="panel-title"><span>تعامل مباشر مع عضو</span></div>
-            <label>اسم/معرّف العضو</label><input id="peerName" placeholder="صيدلي #104" />
-            <label>المبلغ (CARE)</label><input id="peerAmt" type="number" value="250" />
-            <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="sendPeer()">تنفيذ تعامل عضو</button>
-          </aside>
-          <section class="panel">
-            <div class="panel-title">
-              <span>Pro Forecast Engine (EMA 200 • MFI • 3 سيناريوهات)</span>
-              <button class="btn btn-gold" onclick="recalcForecast()">تحديث التوقع</button>
-            </div>
-            <canvas id="proChart" width="900" height="320"></canvas>
-            <div class="scenarios" id="scenariosBox"></div>
-          </section>
-          <aside class="panel">
-            <div class="panel-title"><span>تنفيذ ومالية</span></div>
-            <label>السعر (USDT)</label><input id="oPrice" type="number" step="0.0001" value="0.0420" />
-            <label>الكمية (CARE)</label><input id="oQty" type="number" value="1000" />
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
-              <button class="btn btn-buy" onclick="trade('شراء')">شراء</button>
-              <button class="btn btn-sell" onclick="trade('بيع')">بيع</button>
-            </div>
-            <hr style="border:0;border-top:1px solid var(--border);margin:12px 0" />
-            <label>مبلغ مالي (USDT)</label><input id="finAmt" type="number" value="100" />
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
-              <button class="btn btn-gold" onclick="upgradeRank()">ترقية</button>
-              <button class="btn" onclick="withdrawTx()">سحب</button>
-              <button class="btn btn-buy" onclick="directDeposit('TON')">إيداع TON</button>
-              <button class="btn" onclick="directDeposit('TRON')">إيداع TRON</button>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- المكتبة المرئية -->
-      <section id="sec-media" class="panel sec-tab hidden">
-        <div class="panel-title"><span>المكتبة المرئية (حالات واقعية بدون وجوه)</span></div>
-        <video controls playsinline preload="metadata" poster="2.jpg" style="width:100%;max-height:340px;border-radius:10px;margin-bottom:12px"><source src="ki.mp4" type="video/mp4" /></video>
-        <div class="grid-3">
-          <div class="media-card"><img src="2.jpg" alt="2" /><div class="b">خريطة المدينة</div></div>
-          <div class="media-card"><img src="3.jpg" alt="3" /><div class="b">دعم البوت</div></div>
-          <div class="media-card"><img src="5.jpg" alt="5" /><div class="b">الأمان أولًا</div></div>
-          <div class="media-card"><img src="6.jpg" alt="6" /><div class="b">أثر ميداني</div></div>
-          <div class="media-card"><img src="7.jpg" alt="7" /><div class="b">مكافحة التصيّد</div></div>
-          <div class="media-card"><img src="game1.png" alt="game1" /><div class="b">اللعبة والميني-تطبيق</div></div>
-          <div class="media-card"><img src="game1 (1).jpg" alt="game1 alt" /><div class="b">ملصق إضافي</div></div>
-        </div>
-      </section>
-
-      <!-- المجتمعات -->
-      <section id="sec-communities" class="panel sec-tab hidden">
-        <div class="panel-title"><span>مجتمعات المدينة الفاضلة (36 تخصصًا)</span></div>
-        <div class="grid-4" id="commGrid"></div>
-      </section>
-
-      <!-- سجل العمليات والضغطات -->
-      <section id="sec-ledger" class="panel sec-tab hidden">
-        <div class="panel-title">
-          <span>سجل العمليات وكل ضغطة</span>
-          <button class="btn btn-gold" onclick="exportAudit()">تصدير JSON</button>
-        </div>
-        <div class="table-wrap">
-          <table><thead><tr><th>الوقت</th><th>النوع</th><th>الشبكة</th><th>القيمة</th><th>ملاحظة</th></tr></thead><tbody id="opsBody"></tbody></table>
-        </div>
-        <div class="panel-title" style="margin-top:16px"><span>سجل الضغطات (Click Audit)</span></div>
-        <div class="table-wrap">
-          <table><thead><tr><th>الوقت</th><th>العنصر</th><th>الإحداثيات</th></tr></thead><tbody id="clicksBody"></tbody></table>
-        </div>
-      </section>
-
-      <div class="ad-banner">مساحة إعلانية سيادية #2 — جاهزة للتسويق والرعاية</div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
+  <script src="assets/core.js"></script>
   <script>
-    const WALLETS = {
-      TON: "UQDnyDuFLKyxXNZk-cQZUmZiDK9QRfEM8PpwMMfkG0Jab1B8",
-      TRON: "TEowJSokuwv43nPYbYD7J7ff5xZdodBPtE"
-    };
-    const COUNTRIES = [
-      {flag:"🇪🇬",ar:"مصر",dial:"+20"},{flag:"🇸🇦",ar:"السعودية",dial:"+966"},{flag:"🇦🇪",ar:"الإمارات",dial:"+971"},
-      {flag:"🇺🇸",ar:"أمريكا",dial:"+1"},{flag:"🇪🇸",ar:"إسبانيا",dial:"+34"},{flag:"🇷🇺",ar:"روسيا",dial:"+7"},
-      {flag:"🇩🇪",ar:"ألمانيا",dial:"+49"},{flag:"🇫🇷",ar:"فرنسا",dial:"+33"},{flag:"🇬🇧",ar:"بريطانيا",dial:"+44"}
-    ];
-    const JOBS = [
-      "طبيب","ممرضة","صيدلي","جراح","محامٍ","مدرس","مهندس","محاسب","صنايعي","كهربائي","سباك","نجار",
-      "مطور بوتات","مصمم جرافيك","محلل رقمي","متطوع إنساني","مستشار قانوني","طالب / باحث"
-    ];
-    const RANKS = ["مؤسس L1","داعم فضي L2","شريك ذهبي L3","قائد مدينة L4","سفير CARE L5"];
+    const s = careLoad();
+    qCountry.innerHTML = CARE_COUNTRIES.map(c => `<option value="${c.name}|${c.dial}">${c.flag} ${c.name} (${c.dial})</option>`).join("");
+    qJob.innerHTML = CARE_JOBS.map(j => `<option value="${j}">${j}</option>`).join("");
+    qDisease.innerHTML = CARE_DISEASES.map(d => `<option value="${d}">${d}</option>`).join("");
 
-    let S = {
-      gender: "ذكر",
-      rankIdx: 0,
-      usdt: 2500,
-      care: 12450,
-      scenario: "bull",
-      member: JSON.parse(localStorage.getItem("care_member") || "null") || {
-        name:"عضو مؤسس", gender:"ذكر", age:35, dob:"1991-01-01", country:"مصر", city:"القاهرة", district:"الوايلي", job:"مطور بوتات"
-      },
-      ops: JSON.parse(localStorage.getItem("care_ops") || "[]"),
-      clicks: JSON.parse(localStorage.getItem("care_clicks") || "[]")
-    };
+    qName.value = s.member.name;
+    qGender.value = careNormalizeGender(s.member.gender);
+    qJob.value = s.member.job || "مريض";
+    qDisease.value = s.member.disease || CARE_DISEASES[0];
+    qDiseaseNote.value = s.member.diseaseNote || "";
 
-    function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.style.display="block"; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display="none",2300); }
-    function setTheme(t){ document.documentElement.setAttribute("data-theme",t); localStorage.setItem("care_theme",t); }
-    function setLang(l){ document.documentElement.lang=l; document.documentElement.dir=l==="ar"?"rtl":"ltr"; localStorage.setItem("care_lang",l); }
-
-    function pickGender(g){
-      S.gender = g;
-      document.getElementById("fGender").value = g;
-      document.getElementById("gMale").classList.toggle("active", g==="ذكر");
-      document.getElementById("gFemale").classList.toggle("active", g==="أنثى");
+    function toggleDiseaseBox() {
+      const isPatient = qJob.value === "مريض";
+      diseaseWrap.classList.toggle("hidden", !isPatient);
+      diseaseNoteWrap.classList.toggle("hidden", !isPatient);
     }
-    function openSignup(){ document.getElementById("signupModal").classList.remove("hidden"); }
-    function closeSignup(){ document.getElementById("signupModal").classList.add("hidden"); }
+    toggleDiseaseBox();
 
-    function flashEnterCity(){
-      closeSignup();
-      const warp = document.getElementById("flashWarp");
-      warp.classList.add("active");
-      setTimeout(() => {
-        document.getElementById("introGate").classList.add("hidden");
-        document.getElementById("appShell").classList.remove("hidden");
-        renderAll();
-        warp.classList.remove("active");
-        toast("المدينة الفاضلة ترحب بكم");
-      }, 420);
+    function switchReel(src, poster, title) {
+      reelVideo.poster = poster;
+      reelVideo.src = src;
+      reelTitle.textContent = title;
+      reelVideo.play().catch(() => {});
     }
 
-    function submitSignup(e){
+    function saveQuick(e) {
       e.preventDefault();
-      const c = COUNTRIES[Number(document.getElementById("fCountry").value||0)];
-      S.member = {
-        name: fName.value, gender: fGender.value, age: fAge.value, dob: fDob.value,
-        country: c.ar, city: fCity.value, district: fDistrict.value, job: fJob.value
+      const [country, dial] = qCountry.value.split("|");
+      const st = careLoad();
+      st.member = {
+        ...st.member,
+        name: qName.value,
+        gender: careNormalizeGender(qGender.value),
+        country,
+        dial,
+        job: qJob.value,
+        disease: qJob.value === "مريض" ? qDisease.value : "",
+        diseaseNote: qJob.value === "مريض" ? qDiseaseNote.value : ""
       };
-      localStorage.setItem("care_member", JSON.stringify(S.member));
-      recordOp("عضوية", "PROFILE", S.member.name, `${S.member.job} • ${S.member.city}`);
-      flashEnterCity();
+      careRecordOp("عضوية", "PROFILE", st.member.name, `${st.member.job}${st.member.disease ? " - " + st.member.disease : ""}`);
+      careSave(st);
+      careFlashNav("membership.html");
     }
-
-    function calcAge(){ const d=new Date(fDob.value); if(isNaN(d))return; const a=new Date().getFullYear()-d.getFullYear(); if(a>=1&&a<=120) fAge.value=String(a); }
-    function syncCountry(){ const c=COUNTRIES[Number(fCountry.value||0)]; phoneFlag.textContent=c.flag; phoneCode.value=c.dial; }
-
-    function recordOp(type, net, amount, note){
-      S.ops.unshift({ ts:new Date().toLocaleTimeString("ar-EG"), type, net, amount, note });
-      localStorage.setItem("care_ops", JSON.stringify(S.ops.slice(0,300)));
-      renderTables();
-    }
-
-    function upgradeRank(){ if(S.rankIdx<RANKS.length-1){ S.rankIdx++; recordOp("ترقية","CARE",RANKS[S.rankIdx],"ترقية رتبة"); renderAll(); toast(RANKS[S.rankIdx]); } }
-    function withdrawTx(){ const a=Number(finAmt.value||0); if(a<=0||a>S.usdt)return toast("رصيد غير كافٍ"); S.usdt-=a; recordOp("سحب","TON/TRON",`${a} USDT`,"طلب سحب"); renderAll(); }
-    async function directDeposit(net){ const a=Number(finAmt.value||100); try{await navigator.clipboard.writeText(WALLETS[net]);}catch(_){} S.usdt+=a; recordOp("إيداع",net,`${a} USDT`,"نسخ عنوان مخفي"); renderAll(); toast(`تم نسخ ${net}`); }
-    function trade(side){ const p=Number(oPrice.value||0),q=Number(oQty.value||0),tot=p*q; if(side==="شراء"){if(tot>S.usdt)return toast("رصيد USDT غير كافٍ"); S.usdt-=tot; S.care+=q;}else{if(q>S.care)return toast("رصيد CARE غير كافٍ"); S.care-=q; S.usdt+=tot;} recordOp(side,"SPOT",`${q} CARE`,`${tot.toFixed(2)} USDT`); renderAll(); }
-    function sendPeer(){ const a=Number(peerAmt.value||0); if(a<=0||a>S.care)return toast("رصيد CARE غير كافٍ"); S.care-=a; recordOp("عضو","INTERNAL",`${a} CARE`,peerName.value||"عضو"); renderAll(); }
-
-    function recalcForecast(){
-      const base=Number(oPrice.value||0.042), ema=(base*.962).toFixed(4);
-      const scs=[{k:"bull",t:"صعود",e:(base*.985).toFixed(4),tp:(base*1.12).toFixed(4)},{k:"neutral",t:"محايد",e:(base*.995).toFixed(4),tp:(base*1.05).toFixed(4)},{k:"bear",t:"هبوط",e:(base*1.01).toFixed(4),tp:(base*.90).toFixed(4)}];
-      scenariosBox.innerHTML = scs.map(s=>`<div class="sc-card ${S.scenario===s.k?"active":""}" onclick="S.scenario='${s.k}';recalcForecast()"><strong style="color:var(--gold)">${s.t}</strong><div>دخول ${s.e} • هدف ${s.tp} • EMA200 ${ema}</div></div>`).join("");
-      const c=proChart,ctx=c.getContext("2d"),w=c.width,h=c.height; ctx.clearRect(0,0,w,h);
-      let cur=base,eVal=Number(ema),pts=[],ePts=[];
-      for(let i=0;i<40;i++){ const d=Math.sin(i*.45)*base*.03,o=cur,cl=Math.max(base*.6,o+d); cur=cl; eVal=eVal*.92+cl*.08; const x=28+(i*(w-80))/40,yO=h-48-((o-base*.72)/(base*.56))*(h-96),yC=h-48-((cl-base*.72)/(base*.56))*(h-96),yE=h-48-((eVal-base*.72)/(base*.56))*(h-96); pts.push({x,y:yC}); ePts.push({x,y:yE}); ctx.fillStyle=cl>=o?"#0ecb81":"#f6465d"; ctx.fillRect(x-5,Math.min(yO,yC),10,Math.max(4,Math.abs(yC-yO))); }
-      ctx.strokeStyle="#00e5ff"; ctx.lineWidth=2; ctx.beginPath(); ePts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.stroke();
-      const last=pts[pts.length-1], ty=S.scenario==="bull"?26:S.scenario==="bear"?h-26:last.y-12;
-      ctx.setLineDash([7,6]); ctx.strokeStyle="#f0b90b"; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(w-18,ty); ctx.stroke(); ctx.setLineDash([]);
-    }
-
-    function renderAll(){
-      headerMember.textContent = `${S.member.name} (${S.member.gender}) • ${S.member.job} • ${S.member.city}`;
-      memberKpis.innerHTML = `
-        <div class="kpi"><span>العضو والنوع</span><strong>${S.member.name} (${S.member.gender})</strong></div>
-        <div class="kpi"><span>الوظيفة والمكان</span><strong>${S.member.job} • ${S.member.city}</strong></div>
-        <div class="kpi"><span>الرتبة</span><strong>${RANKS[S.rankIdx]}</strong></div>
-        <div class="kpi"><span>الأرباح / الرصيد</span><strong>${S.care.toLocaleString("en-US")} CARE • ${S.usdt.toFixed(0)} USDT</strong></div>`;
-      commGrid.innerHTML = JOBS.map(j=>`<div class="kpi"><strong>${j}</strong><button class="btn" style="margin-top:8px" onclick="S.care-=100;recordOp('عضو',j,'100 CARE','طلب خدمة');renderAll()">طلب (100 CARE)</button></div>`).join("");
-      recalcForecast(); renderTables();
-    }
-
-    function renderTables(){
-      opsBody.innerHTML = S.ops.map(r=>`<tr><td>${r.ts}</td><td>${r.type}</td><td>${r.net}</td><td>${r.amount}</td><td>${r.note}</td></tr>`).join("") || "<tr><td colspan=5>لا يوجد</td></tr>";
-      clicksBody.innerHTML = S.clicks.slice(0,50).map(c=>`<tr><td>${c.ts}</td><td>${c.label}</td><td>${c.xy}</td></tr>`).join("") || "<tr><td colspan=3>لا يوجد</td></tr>";
-    }
-
-    function exportAudit(){ const b=new Blob([JSON.stringify({member:S.member,ops:S.ops,clicks:S.clicks},null,2)],{type:"application/json"}); const u=URL.createObjectURL(b); const a=document.createElement("a"); a.href=u; a.download="care-sovereign-audit.json"; a.click(); URL.revokeObjectURL(u); }
-
-    function switchTab(id){
-      document.querySelectorAll(".sec-tab").forEach(s=>s.classList.add("hidden"));
-      document.getElementById("sec-"+id).classList.remove("hidden");
-      document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.t===id));
-    }
-
-    document.addEventListener("click",(e)=>{
-      const el=e.target.closest("button,a"); if(!el)return;
-      S.clicks.unshift({ts:new Date().toLocaleTimeString("ar-EG"),label:(el.innerText||el.tagName).trim().slice(0,50),xy:`${Math.round(e.clientX)},${Math.round(e.clientY)}`});
-      localStorage.setItem("care_clicks",JSON.stringify(S.clicks.slice(0,400)));
-    },true);
-
-    (function init(){
-      setTheme(localStorage.getItem("care_theme")||"dark");
-      setLang(localStorage.getItem("care_lang")||"ar");
-      fAge.innerHTML = Array.from({length:120},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join(""); fAge.value="35";
-      fJob.innerHTML = JOBS.map(j=>`<option value="${j}">${j}</option>`).join("");
-      fCountry.innerHTML = COUNTRIES.map((c,i)=>`<option value="${i}">${c.flag} ${c.ar} (${c.dial})</option>`).join(""); syncCountry();
-      const tabs=[{id:"membership",l:"العضوية"},{id:"exchange",l:"التداول والتوقع"},{id:"media",l:"المكتبة المرئية"},{id:"communities",l:"المجتمعات"},{id:"ledger",l:"سجل العمليات والضغطات"}];
-      navBar.innerHTML = tabs.map(t=>`<button class="btn nav-btn" data-t="${t.id}" onclick="switchTab('${t.id}')">${t.l}</button>`).join("");
-      switchTab("membership");
-      if(window.Telegram?.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
-    })();
   </script>
 </body>
 </html>
