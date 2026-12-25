@@ -1,0 +1,4 @@
+project_id = "care-aid-trade"
+
+[functions.care-bot]
+verify_jwt = false
